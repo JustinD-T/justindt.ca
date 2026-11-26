@@ -1,0 +1,6 @@
+# Keep every text file LF in the repo and the working tree, whatever core.autocrlf says
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.pdf binary

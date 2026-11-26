@@ -1,0 +1,22 @@
+---
+// HTML shell shared by every page. M1 adds the header, footer and canvas; M2 the theme bootstrap; M4 the meta tags.
+import "../styles/fonts.css";
+
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="mode-dark">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>{title}</title>
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>

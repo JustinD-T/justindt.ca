@@ -1,0 +1,12 @@
+/*
+ * Self-hosted fonts (both SIL OFL), bundled from @fontsource as woff2 with font-display: swap.
+ * Each file declares unicode-range subsets, so browsers fetch only the subsets a page uses.
+ * Libre Franklin italic is deliberately not loaded: the prototype only loaded the upright
+ * weights, so the logbook role line uses the browser's synthesized italic. Keep it that way for parity.
+ */
+@import "@fontsource/old-standard-tt/400.css";
+@import "@fontsource/old-standard-tt/700.css";
+@import "@fontsource/old-standard-tt/400-italic.css";
+@import "@fontsource/libre-franklin/400.css";
+@import "@fontsource/libre-franklin/500.css";
+@import "@fontsource/libre-franklin/600.css";
