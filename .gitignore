@@ -12,3 +12,4 @@ playwright/.cache/
 
 # Generated from design/tokens.json by npm run tokens
 src/styles/tokens.css
+public/favicon.svg

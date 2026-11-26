@@ -45,6 +45,7 @@ export function findPending(root: string): PendingItem[] {
 		if (reason) out.push({ file, field, value: value.trim(), reason });
 	};
 	const site = frontmatter(join(root, "content/site.md"));
+	check("content/site.md", "site_url", site.site_url);
 	check("content/site.md", "footer_photography_url", site.footer_photography_url);
 	(site.footer_links as { url?: unknown }[] | undefined)?.forEach((l, i) =>
 		check("content/site.md", `footer_links[${i}].url`, l?.url),

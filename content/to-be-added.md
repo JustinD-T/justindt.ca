@@ -50,4 +50,4 @@
 ## Launch
 
 - [ ] Hosting provider (Netlify, Cloudflare Pages, or GitHub Pages)
-- [ ] Domain name
+- [ ] Domain name. Where: `site.md` → `site_url` (replace `TBA` with the address, e.g. `https://example.com`). Until then link previews show no image, and pages have no canonical address or sitemap entries.

@@ -70,6 +70,14 @@ const site = defineCollection({
 		meta_title: text,
 		meta_title_suffix: z.string(),
 		meta_description: text,
+		// the site's address (https://…, no path), or TBA until the domain is known
+		site_url: z
+			.string()
+			.trim()
+			.refine(
+				(v) => v === TBA || /^https?:\/\/[^/\s]+\/?$/.test(v),
+				"must be the site's address like https://example.com (no path), or TBA",
+			),
 		nav_label: text,
 		nav_about: text,
 		nav_research: text,

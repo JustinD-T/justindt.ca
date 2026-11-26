@@ -25,15 +25,17 @@ npm run test:e2e:install    # one-time: download the Chromium build Playwright u
 
 ## Commands
 
-| Command            | What it does                                                                |
-| ------------------ | --------------------------------------------------------------------------- |
-| `npm run dev`      | Dev server with live reload at <http://localhost:4321>                      |
-| `npm run build`    | Production build into `dist/`                                               |
-| `npm run preview`  | Serve the production build locally                                          |
-| `npm run check`    | Type check, lint, formatting check, and unit tests; run before every commit |
-| `npm test`         | Unit tests only (Vitest); `npm test -- --watch` to keep running             |
-| `npm run test:e2e` | Build, serve, and run the browser tests (Playwright)                        |
-| `npm run format`   | Rewrite code files with the project formatting (tabs)                       |
+| Command            | What it does                                                                 |
+| ------------------ | ---------------------------------------------------------------------------- |
+| `npm run dev`      | Dev server with live reload at <http://localhost:4321>                       |
+| `npm run build`    | Production build into `dist/`                                                |
+| `npm run preview`  | Serve the production build locally                                           |
+| `npm run check`    | Type check, lint, formatting check, and unit tests; run before every commit  |
+| `npm test`         | Unit tests only (Vitest); `npm test -- --watch` to keep running              |
+| `npm run test:e2e` | Build, serve, and run the browser tests (Playwright)                         |
+| `npm run format`   | Rewrite code files with the project formatting (tabs)                        |
+| `npm run tba`      | List everything still marked TBA or missing (see `content/to-be-added.md`)   |
+| `npm run og`       | Build, then regenerate the link-preview image and PNG/ICO icons in `public/` |
 
 `content/`, `design/`, `docs/`, and `reference/` are never reformatted, so their comments and alignment stay as written.
 

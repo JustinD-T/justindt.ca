@@ -24,7 +24,8 @@
 		"prebuild": "npm run tokens",
 		"colors": "node scripts/check-colors.ts",
 		"text-lint": "node scripts/check-astro-text.ts",
-		"tba": "node scripts/tba.ts"
+		"tba": "node scripts/tba.ts",
+		"og": "npm run build && node scripts/og-image.ts"
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",

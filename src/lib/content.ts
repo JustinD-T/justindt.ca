@@ -65,6 +65,10 @@ export interface SiteContent {
 	logbook: { title: string; path: string; entries: LogEntry[] };
 	// The landing page's path
 	home: string;
+	// The site's address (https://…), or undefined while site_url is TBA
+	siteUrl: string | undefined;
+	// Every page's path, landing first (sitemap.xml)
+	pagePaths: string[];
 	skyText: SkyText;
 	// Every URL and the body it opens, for the canvas router (the one place slugs meet body ids)
 	routes: SkyRoutes;
@@ -76,6 +80,8 @@ const ROOT = process.cwd();
 const BASE = import.meta.env.BASE_URL.replace(/\/+$/, "");
 const HOME = BASE || "/";
 const pagePath = (p: string) => BASE + p;
+// A file in public/ as a site path (favicons, the link-preview image)
+export const publicPath = (p: string): string => BASE + p;
 // URL path of each kind of page (01-BRIEF.md "Routing")
 const ABOUT_PATH = "/about";
 const CV_PATH = "/cv";
@@ -245,6 +251,8 @@ async function load(): Promise<SiteContent> {
 	return {
 		site,
 		home: HOME,
+		siteUrl: usable(site.site_url),
+		pagePaths: [HOME, about.path, ...researchSections.map((r) => r.path), cv.path, logPath],
 		routes: {
 			home: HOME,
 			pages: pagesByPath,

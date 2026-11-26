@@ -11,7 +11,8 @@ import Footer from "../components/Footer.astro";
 import NameSlip from "../components/NameSlip.astro";
 import Nav from "../components/Nav.astro";
 import TouchSwitch from "../components/TouchSwitch.astro";
-import { loadContent } from "../lib/content.ts";
+import { loadContent, publicPath } from "../lib/content.ts";
+import { pageMeta } from "../lib/seo.ts";
 import { THEME_STORAGE_KEY } from "../sky/theme.ts";
 
 interface Props {
@@ -22,9 +23,10 @@ interface Props {
 	// A section page: the panel slot holds its article, and the page starts zoomed in with the panel open
 	section?: boolean;
 }
-const { title, description, section = false } = Astro.props;
+const { title, description, path, section = false } = Astro.props;
 const c = await loadContent();
 const S = c.site;
+const meta = pageMeta({ siteUrl: c.siteUrl, path, title, description, siteName: S.name });
 
 const research = c.research.map((s) => ({
 	title: s.title,
@@ -55,6 +57,17 @@ const skyRoutesJson = json(c.routes);
 		{/* Per-page head elements carry data-page-meta, so the router can swap them on in-place navigation */}
 		<title>{title}</title>
 		<meta name="description" content={description} data-page-meta />
+		{meta.canonical && <link rel="canonical" href={meta.canonical} data-page-meta />}
+		{meta.og.map(([property, content]) => (
+			<meta property={property} content={content} data-page-meta />
+		))}
+		{meta.twitter.map(([name, content]) => (
+			<meta name={name} content={content} data-page-meta />
+		))}
+		{/* Icons: favicon.svg comes from design/tokens.json (npm run tokens); the PNG and ICO from npm run og */}
+		<link rel="icon" href={publicPath("/favicon.svg")} type="image/svg+xml" />
+		<link rel="icon" href={publicPath("/favicon.ico")} sizes="32x32" />
+		<link rel="apple-touch-icon" href={publicPath("/apple-touch-icon.png")} />
 	</head>
 	{/* A section page is served already zoomed: no entry glide, and the slip and nav shown without the fade */}
 	<body class:list={{ zoomed: section, ready: section }}>
