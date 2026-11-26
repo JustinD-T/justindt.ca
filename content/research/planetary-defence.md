@@ -26,6 +26,8 @@ readings:
 
 outputs: []
 tools: Python, orbit propagation, MPC and JPL data
+pdf:                                # optional full report (PDF) shown after the Outputs line, e.g. /files/research/planetary-defence.pdf (put the file in public/files/research/); empty hides it
+pdf_link_text: Full report (PDF)    # the words shown as the link
 
 figure:
   image:

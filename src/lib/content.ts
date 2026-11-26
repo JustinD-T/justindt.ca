@@ -33,6 +33,10 @@ export interface Section {
 	figure: { image: string | undefined; caption: string };
 	// The CV's "The full CV is [available as a PDF]." sentence
 	pdf?: { before: string; linkText: string; after: string; url: string | undefined };
+	// Words in the lede that jump down to the PDF sentence (CV)
+	ledeLink?: string;
+	// Research: a full-report PDF shown after the Outputs sentence (url undefined while TBA or missing)
+	report?: { linkText: string; url: string | undefined };
 	Content: RenderedBody;
 }
 
@@ -89,14 +93,18 @@ async function toSection(
 		figure: { image: usable(d.figure.image), caption: d.figure.caption },
 		Content,
 	};
-	if ("pdf_link_text" in d && d.pdf_link_text && d.pdf_sentence_before) {
+	if ("pdf_sentence_before" in d && d.pdf_link_text && d.pdf_sentence_before) {
 		section.pdf = {
 			before: d.pdf_sentence_before,
 			linkText: d.pdf_link_text,
 			after: d.pdf_sentence_after ?? "",
 			url: usable(d.pdf),
 		};
+		if (d.lede_link_text) section.ledeLink = d.lede_link_text;
 	}
+	// research: an optional full report after the Outputs sentence, hidden while pdf is empty
+	if ("body" in d && d.pdf && d.pdf_link_text)
+		section.report = { linkText: d.pdf_link_text, url: usable(d.pdf) };
 	return section;
 }
 

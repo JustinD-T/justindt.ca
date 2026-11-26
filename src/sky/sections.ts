@@ -76,6 +76,16 @@ export function createSections(sky: Sky, dom: SkyDom, objs: Objects): Sections {
 	};
 
 	addEventListener("hashchange", route);
+	// In-panel jump links (e.g. the CV lede's "my CV" → the download sentence) scroll the panel instead of
+	// changing the #hash, which in this single-page setup would close the section
+	dom.panel.addEventListener("click", (e) => {
+		const link = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>("a[data-jump]") : null;
+		const id = link?.getAttribute("href")?.slice(1);
+		const target = id ? link?.closest("article")?.querySelector<HTMLElement>(`#${CSS.escape(id)}`) : null;
+		if (!target) return;
+		e.preventDefault();
+		target.scrollIntoView({ behavior: sky.reduceMotion ? "auto" : "smooth", block: "center" });
+	});
 	// deep links open after the entry glide finishes
 	if (location.hash && location.hash !== "#" + LANDING) {
 		setTimeout(route, sky.reduceMotion ? 0 : DEEP_LINK_DELAY_MS);

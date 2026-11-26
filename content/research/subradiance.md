@@ -27,6 +27,8 @@ outputs:
   - 3rd place, Western Student Research Conference 2026
   - Scholars Electives research report
 tools: Python, PyVISA, PySerial, optical alignment, high-vacuum systems
+pdf:                                # optional full report (PDF) shown after the Outputs line, e.g. /files/research/subradiance.pdf (put the file in public/files/research/); empty hides it
+pdf_link_text: Full report (PDF)    # the words shown as the link
 
 figure:
   image:

@@ -112,21 +112,39 @@ const pages = defineCollection({
 			pdf_sentence_before: optionalText,
 			pdf_link_text: optionalText,
 			pdf_sentence_after: z.string().nullish(),
+			// words in the lede that link down to the PDF sentence (owner request, CV)
+			lede_link_text: optionalText,
 		})
 		.refine(
 			(p) => (p.pdf_link_text === undefined) === (p.pdf_sentence_before === undefined),
 			"pdf_sentence_before and pdf_link_text go together",
-		),
+		)
+		.refine((p) => !p.lede_link_text || p.lede.includes(p.lede_link_text), {
+			message: "lede_link_text must be words that appear in the lede",
+			path: ["lede_link_text"],
+		})
+		.refine((p) => !p.lede_link_text || p.pdf_link_text, {
+			message: "lede_link_text links to the PDF sentence, so the page needs one",
+			path: ["lede_link_text"],
+		}),
 });
 
 const research = defineCollection({
 	loader: glob({ pattern: "research/*.md", base: "./content" }),
-	schema: z.strictObject({
-		...section,
-		// must match a research body id in src/config/bodies.ts (checked in src/lib/content.ts)
-		body: text,
-		order: z.number().int().positive(),
-	}),
+	schema: z
+		.strictObject({
+			...section,
+			// must match a research body id in src/config/bodies.ts (checked in src/lib/content.ts)
+			body: text,
+			order: z.number().int().positive(),
+			// optional full report after the Outputs sentence (owner request); empty hides it
+			pdf: file,
+			pdf_link_text: optionalText,
+		})
+		.refine((r) => !r.pdf || r.pdf_link_text, {
+			message: "a research pdf needs pdf_link_text (the words shown as the link)",
+			path: ["pdf_link_text"],
+		}),
 });
 
 const logEntry = z

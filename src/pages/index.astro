@@ -19,6 +19,8 @@ const labels = {
 	outputs: S.label_outputs,
 	tools: S.label_tools,
 	figurePrefix: S.figure_prefix,
+	tba: S.tba_label,
+	tbaTitle: S.tba_title,
 };
 const backHref = "#sky";
 const sections = [c.about, ...c.research, c.cv];
@@ -40,6 +42,8 @@ const logInk = BODIES.find((b) => b.type === "log")?.ink ?? "log";
 				subclass={s.subclass}
 				observers={s.observers}
 				lede={s.lede}
+				ledeLink={s.ledeLink}
+				report={s.report}
 				readings={s.readings}
 				outputs={s.outputs}
 				tools={s.tools}
@@ -50,12 +54,12 @@ const logInk = BODIES.find((b) => b.type === "log")?.ink ?? "log";
 				<s.Content />
 				{s.pdf &&
 					(s.pdf.url ? (
-						<p>
+						<p id="pdf">
 							{s.pdf.before} <a href={s.pdf.url}>{s.pdf.linkText}</a>
 							{s.pdf.after}
 						</p>
 					) : (
-						<p>
+						<p id="pdf">
 							{s.pdf.before} {s.pdf.linkText}
 							{s.pdf.after}
 							<span class="tba" title={S.tba_title}>

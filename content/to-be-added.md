@@ -26,6 +26,10 @@
 ## Files
 
 - [ ] CV PDF. Where: put the file at `public/files/Justin-Domagala-Tang-CV.pdf`, then set `cv.md` → `pdf: /files/Justin-Domagala-Tang-CV.pdf` (replace `TBA`)
+- [ ] Full report PDF for Planetary defence (optional; hidden until set). Where: put the file at `public/files/research/planetary-defence.pdf`, then set `research/planetary-defence.md` → `pdf: /files/research/planetary-defence.pdf`
+- [ ] Full report PDF for Contrail winds (optional; hidden until set). Where: `public/files/research/contrails.pdf`, then `research/contrails.md` → `pdf`
+- [ ] Full report PDF for Quantum subradiance (optional; hidden until set). Where: `public/files/research/subradiance.pdf`, then `research/subradiance.md` → `pdf`
+- [ ] Full report PDF for Faint meteors (optional; hidden until set). Where: `public/files/research/meteors.pdf`, then `research/meteors.md` → `pdf`
 - [ ] Link-preview image (1200×630). Where: `public/og.png`; the agent generates a default from the landing view, replace it if you want a custom one
 - [ ] Figure photo for About. Where: `about.md` → `figure.image`, file in `public/images/`
 - [ ] Figure photo for Faint meteors. Where: `research/meteors.md` → `figure.image`

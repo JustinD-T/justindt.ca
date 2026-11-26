@@ -16,6 +16,7 @@ pdf: TBA                                    # TBA until the file exists; then /f
 pdf_sentence_before: The full CV is         # rendered as: "The full CV is [available as a PDF]."
 pdf_link_text: available as a PDF
 pdf_sentence_after: .
+lede_link_text: my CV                       # words in the lede that link down to the PDF sentence (must appear in the lede); leave empty for no link
 
 readings:
   - label: Papers

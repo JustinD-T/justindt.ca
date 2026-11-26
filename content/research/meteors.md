@@ -30,6 +30,8 @@ outputs:                            # joined with semicolons into one sentence a
   - results presented to NASA’s Meteoroid Environment Office
   - co-author on a new iron-meteoroid entry model (JGR Planets, in review)
 tools: Python, OpenCV, PySwarms, NumPy, SciPy, Astropy
+pdf:                                # optional full report (PDF) shown after the Outputs line, e.g. /files/research/meteors.pdf (put the file in public/files/research/); empty hides it
+pdf_link_text: Full report (PDF)    # the words shown as the link
 
 figure:
   image:                            # e.g. /images/research/meteors.jpg

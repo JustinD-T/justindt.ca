@@ -2,6 +2,7 @@
 // One section's panel content: back link, title, then the record table, readings, prose, figure, and notes.
 // The prose goes in the default slot (run-in paragraphs). See panel.css for the one- and two-column order.
 import Figure from "./Figure.astro";
+import LinkOrPending from "./LinkOrPending.astro";
 import Readings from "./Readings.astro";
 import RecordTable, { type RecordLabels } from "./RecordTable.astro";
 
@@ -10,6 +11,8 @@ export interface SectionLabels extends RecordLabels {
 	outputs: string;
 	tools: string;
 	figurePrefix: string;
+	tba: string;
+	tbaTitle: string;
 }
 interface Props {
 	view: string;
@@ -23,14 +26,24 @@ interface Props {
 	subclass?: string | undefined;
 	observers?: string | undefined;
 	lede: string;
+	// words in the lede that jump down to the PDF sentence (id "pdf")
+	ledeLink?: string | undefined;
 	readings: { label: string; value: string }[];
 	outputs: string[];
+	// research: full-report PDF after the Outputs sentence
+	report?: { linkText: string; url: string | undefined } | undefined;
 	tools?: string | undefined;
 	figureCaption: string;
 	figureImage?: string | undefined;
 	hidden?: boolean;
 }
 const p = Astro.props;
+const at = p.ledeLink ? p.lede.indexOf(p.ledeLink) : -1;
+const lede =
+	at >= 0 && p.ledeLink
+		? { before: p.lede.slice(0, at), link: p.ledeLink, after: p.lede.slice(at + p.ledeLink.length) }
+		: null;
+const showOutputs = p.outputs.length > 0 || p.report !== undefined;
 ---
 
 <article data-view={p.view} hidden={p.hidden} style={`--tint: var(--${p.ink})`}>
@@ -49,14 +62,37 @@ const p = Astro.props;
 		/>
 		<Readings readings={p.readings} />
 		<div class="main">
-			<p class="lede">{p.lede}</p>
+			{lede ? (
+				<p class="lede">
+					{lede.before}
+					<a href="#pdf" data-jump>
+						{lede.link}
+					</a>
+					{lede.after}
+				</p>
+			) : (
+				<p class="lede">{p.lede}</p>
+			)}
 			<slot />
 			<Figure prefix={p.labels.figurePrefix} caption={p.figureCaption} image={p.figureImage} />
 		</div>
 		<div class="notes">
-			{p.outputs.length > 0 && (
+			{showOutputs && (
 				<p class="small">
-					<span class="run">{p.labels.outputs}.</span> {p.outputs.join("; ")}.
+					<span class="run">{p.labels.outputs}.</span>
+					{p.outputs.length > 0 && <> {p.outputs.join("; ")}.</>}
+					{p.report && (
+						<>
+							{" "}
+							<LinkOrPending
+								label={p.report.linkText}
+								url={p.report.url}
+								tbaLabel={p.labels.tba}
+								tbaTitle={p.labels.tbaTitle}
+							/>
+							{"."}
+						</>
+					)}
 				</p>
 			)}
 			{p.tools && (

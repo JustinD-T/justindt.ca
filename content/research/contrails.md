@@ -27,6 +27,8 @@ readings:
 outputs:
   - presented at the London Contrail Workshop 2026
 tools: Python, CuPy, xarray, pyproj, ERA5, ADS-B
+pdf:                                # optional full report (PDF) shown after the Outputs line, e.g. /files/research/contrails.pdf (put the file in public/files/research/); empty hides it
+pdf_link_text: Full report (PDF)    # the words shown as the link
 
 figure:
   image:
