@@ -40,6 +40,14 @@ Owner rulings and agent reasoning that are not obvious from the code. Newest las
 - **Spec change inside M1.** Below 1100 px the record table comes first (owner ruling). That changes the phone panel, so phone section parity shots mask the panel.
 - **Responsive fixes are a separate step (M1.9)**, after parity passes. This proves the faithful port first, then changes layout as a logged deviation. Once M1.9 lands, the phone landing parity case is retired (moving the slip changes the landing scale by design) and replaced with geometric no-overlap tests across many viewport sizes.
 
+## 2026-11-26: M2 notes (agent)
+
+- **Font stacks come from the tokens too.** `tokens.json` holds the font choices, so the generator emits `--font-display` and `--font-text` (family plus fallback), and both CSS and the canvas annotation use them. The prototype's extra fallbacks (Bodoni 72, Didot, Franklin Gothic) are dropped; they only mattered if the self-hosted fonts failed to load. Changing a family in `tokens.json` also requires changing the `@fontsource` imports in `src/styles/fonts.css`.
+- **White and black shading endpoints** (highlight toward white, rim toward black, as the token names say) are emitted by the generator as `--shade-toward-light` and `--shade-toward-dark`, so no colour value, not even 255,255,255, lives in `src/`.
+- **Colour roles derive from `src/config/bodies.ts`.** Both the generator (which validates that every body ink has a colour) and `theme.ts` (which reads them) use the body list, so adding a research project needs no edit to theme code.
+- **No-flash toggle label.** The button contains both labels and CSS shows the right one, rather than JavaScript swapping the text after load. The theme toggle re-runs layout, so the grid knockout follows the label's width.
+- **Colour check scope.** It flags hex colours, colour functions whose first argument isn't `var(` or a template substitution, named colours in CSS values and in canvas/DOM style assignments, raw triplet strings, and hand-written triplet variables. Font stacks are exempt. Its unit tests show it would have caught the M1 temporary palette.
+
 ## Layout deviations from the prototype
 
 ### M1.9 (2026-11-26): what changed, where, and why
