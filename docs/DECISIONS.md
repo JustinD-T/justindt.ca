@@ -31,4 +31,14 @@ Owner rulings and agent reasoning that are not obvious from the code. Newest las
 
 ## Layout deviations from the prototype
 
-(None yet. Added as M1.6 and later fix responsive issues.)
+(None implemented yet. Each fix is logged here when it lands.)
+
+### Planned for M1.6, from the pre-M0 screenshots (1440×900, 1024×768, 390×844)
+
+Root causes found so far, to fix during the port. Each will be checked with screenshots at phone (360, 390, 430 wide), tablet (768, 1024), laptop (1280, 1440), and wide (1920+), in both themes.
+
+1. **Panel collides with the name slip at mid widths.** The panel's top is a fixed 78 px, but the slip's bottom snaps to a grid line: 101 px at 1440×900 and about 104 px at 1024×768. At 1024 the panel starts at 40vw + 8 = 418 px while the slip reaches 512 px, so the tagline sits on top of the panel. This is the "overlapped text" in wide-screen sections. Plan: put the panel's top below the slip's measured bottom (plus a gap), and its left edge past the slip whenever the two would overlap.
+2. **Research menu stays open over the panel.** On hover devices, CSS `:hover` keeps the menu open after an item is chosen because the pointer hasn't moved, so it covers the record table. Plan: close it on selection and suppress hover-open until the pointer leaves the dropdown.
+3. **Phone name slip is too tall and uneven.** At 390 px the tagline wraps to 5 lines and the slip's bottom snaps to the next whole 34 px grid cell, leaving up to a cell of empty panel colour below the text. The slip's right edge also runs into the nav. Plan: tighten how the tagline wraps and fits beside the nav, and snap the bottom to the nearest grid line that still clears the text, not always the next one down.
+4. **Phone sections: object hidden behind the slip.** The section object is centred at 0.25 H (211 px at 844 high), but the slip ends near 156 px and the object's extent reaches above that. Plan: centre the object in the band between the slip's bottom and the bottom sheet's top.
+5. **Phone footer wraps to two rows** and the touch switch sits close above it. Check that the hint, switch, and footer never overlap at 360 px wide.

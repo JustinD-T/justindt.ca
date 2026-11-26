@@ -122,4 +122,4 @@ The full list lives in `content/to-be-added.md`. Never invent a URL, file, capti
 
 Add one dated line per session: what was finished, what is next, and any questions for the owner.
 
-- YYYY-MM-DD:
+- 2026-11-26: **M0 complete.** Restructured the handoff into the repo root, ran `git init` on `main`, and recorded the owner's pre-M0 rulings in `docs/DECISIONS.md`. Astro 7 project (TypeScript strict, static, file-format pages), ESLint and Prettier with tabs, Vitest and Playwright with one smoke test each, self-hosted fonts (verified at exact weight and style, same origin, woff2), and the repo README. On a clean clone, `dev`, `build`, `check`, and `test:e2e` all pass. Notable: TypeScript pinned to ~6.0 (tool support); `npm test` uses a wrapper for a Windows lowercase-drive bug in Vitest. Next: M1.1 (projection, sim, camera, and config constants). Responsive fixes planned for M1.6 are listed in DECISIONS.md. No open questions.
