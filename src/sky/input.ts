@@ -2,6 +2,7 @@
 // On the landing view a hovering mouse (or a held finger) is a mass, dragging across empty space aims a comet,
 // and clicking a body opens it. In a section, dragging rotates the object and a click off it returns.
 import { AIM_START_PX, ROTATE_PER_PX, TAP_MAX_PX, THROW_MIN_PX } from "../config/interaction.ts";
+import { PHONE_TOUCH_QUERY } from "../config/layout.ts";
 import { bodyAt } from "./bodies-draw.ts";
 import { objectRadius } from "./camera.ts";
 import { spawnComet } from "./comets.ts";
@@ -130,15 +131,29 @@ export function initInput(sky: Sky, dom: SkyDom, text: SkyText): void {
 	initTouchSwitch(sky, dom, text);
 }
 
-// Phones only: a held finger either pulls the system (Gravity) or aims a comet (Comet)
+// Phones only: a held finger either pulls the system (Gravity) or aims a comet (Comet).
+// Whether this is a phone can change (a phone rotated past 760 px wide), so it is tracked, not read once.
 function initTouchSwitch(sky: Sky, dom: SkyDom, text: SkyText): void {
 	const buttons = [...dom.touchSwitch.querySelectorAll<HTMLButtonElement>("button[data-mode]")];
+	const hint = () => {
+		const h = text.hints;
+		dom.hint.textContent = !sky.coarse
+			? h.desktop
+			: sky.touchMode === "pull"
+				? h.touchPull
+				: h.touchThrow;
+	};
 	const set = (m: TouchMode) => {
 		sky.touchMode = m;
 		for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.mode === m));
-		if (sky.coarse) dom.hint.textContent = m === "pull" ? text.hints.touchPull : text.hints.touchThrow;
+		hint();
 	};
 	for (const b of buttons)
 		b.addEventListener("click", () => set(b.dataset.mode === "throw" ? "throw" : "pull"));
 	set("pull");
+	const phone = matchMedia(PHONE_TOUCH_QUERY);
+	phone.addEventListener("change", () => {
+		sky.coarse = phone.matches;
+		hint();
+	});
 }

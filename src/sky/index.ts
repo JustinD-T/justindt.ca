@@ -42,9 +42,14 @@ export function boot(): void {
 	});
 	initTheme(sky, dom, () => layout(sky, dom));
 
+	// Layout (grid, slip, knockouts, landing band, panel and object fits) is measured again whenever the
+	// page geometry can change: resize, orientation change, fonts arriving (the first set and any later ones),
+	// and theme changes (initTheme above, since the toggle label changes width)
 	resize(sky, dom, ctx);
 	document.fonts?.ready.then(() => resize(sky, dom, ctx));
+	document.fonts?.addEventListener("loadingdone", () => layout(sky, dom));
 	addEventListener("resize", () => resize(sky, dom, ctx));
+	addEventListener("orientationchange", () => resize(sky, dom, ctx));
 
 	// built after the bodies, in a fixed random-number order (see objects/index.ts)
 	const objs = createObjects();
