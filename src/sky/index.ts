@@ -1,0 +1,64 @@
+// Boots the canvas app and runs the frame loop. Order of setup and of each frame matches the prototype.
+import { AUTO_ROTATE_SPEED, HINT_DELAY, READY_DELAY_MS } from "../config/interaction.ts";
+import { PHONE_TOUCH_QUERY } from "../config/layout.ts";
+import { drawBodies } from "./bodies-draw.ts";
+import { updateCamera } from "./camera.ts";
+import { drawAim, drawComets } from "./comets.ts";
+import { getDom } from "./dom.ts";
+import { drawGrid } from "./grid.ts";
+import { initInput } from "./input.ts";
+import { resize } from "./layout.ts";
+import { initMenu } from "./menu.ts";
+import { createObjects, drawObject } from "./objects/index.ts";
+import { createSections } from "./sections.ts";
+import { advance } from "./sim.ts";
+import { createSky } from "./state.ts";
+import { readSkyText } from "./text.ts";
+import { initTheme } from "./theme.ts";
+
+export function boot(): void {
+	const dom = getDom();
+	const ctx = dom.canvas.getContext("2d");
+	if (!ctx) return;
+	const text = readSkyText();
+	const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+	const sky = createSky({ reduceMotion, coarse: matchMedia(PHONE_TOUCH_QUERY).matches });
+	initTheme(sky, dom, text);
+
+	resize(sky, dom, ctx);
+	document.fonts?.ready.then(() => resize(sky, dom, ctx));
+	addEventListener("resize", () => resize(sky, dom, ctx));
+
+	// built after the bodies, in a fixed random-number order (see objects/index.ts)
+	const objs = createObjects();
+
+	let hintShown: boolean | null = null;
+	let last = performance.now();
+	const frame = (now: number) => {
+		const raw = advance(sky, (now - last) / 1000);
+		last = now;
+		updateCamera(sky, raw);
+		if (!sky.dragging) sky.rotY += raw * AUTO_ROTATE_SPEED;
+		const { w, h } = sky.view;
+		ctx.clearRect(0, 0, w, h);
+		drawGrid(ctx, sky);
+		drawComets(ctx, sky);
+		drawBodies(ctx, sky, text.bodies);
+		drawAim(ctx, sky);
+		drawObject(ctx, sky, objs, raw);
+		// idle hint: after a few seconds on the landing view with no pointer movement
+		const show = !sky.hasMoved && sky.t > HINT_DELAY && sky.mode === "land";
+		if (show !== hintShown) {
+			hintShown = show;
+			dom.hint.style.opacity = show ? "1" : "0";
+		}
+		requestAnimationFrame(frame);
+	};
+	requestAnimationFrame(frame);
+	// the name slip and nav fade in (CSS transitions on body.ready)
+	setTimeout(() => document.body.classList.add("ready"), READY_DELAY_MS);
+
+	initInput(sky, dom, text);
+	createSections(sky, dom, objs);
+	initMenu(dom);
+}
