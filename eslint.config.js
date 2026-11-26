@@ -24,6 +24,9 @@ export default tseslint.config(
 			],
 			// Type-only imports keep runtime bundles free of type modules (matches verbatimModuleSyntax)
 			"@typescript-eslint/consistent-type-imports": "error",
+			// tsconfig enables noUncheckedIndexedAccess, so `list[i]` inside a bounds-checked index loop is
+			// typed `T | undefined`. The simulation's hot loops index arrays directly; `list[i]!` is the honest fix.
+			"@typescript-eslint/no-non-null-assertion": "off",
 		},
 	},
 );
