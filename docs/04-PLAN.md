@@ -65,7 +65,7 @@ Goal: the landing page and section zooms behave exactly like the prototype, spli
 
 - [x] M4.1 Pages for `/`, `/about`, `/cv`, `/logbook`, and `/research/[slug]` (slug = file name), each server-rendering its full panel content.
 - [x] M4.2 `router.ts`: intercept internal navigation, update the URL with the History API, and run the zoom and panel transitions in place; handle Back and Forward with the reverse transitions; direct visits to a section URL boot already zoomed in.
-- [ ] M4.3 `/logbook#<id>` highlights and scrolls to the entry; log bodies link there.
+- [x] M4.3 `/logbook#<id>` highlights and scrolls to the entry; log bodies link there.
 - [ ] M4.4 Per-page `<title>` (title + `meta_title_suffix`), meta description, canonical URL, Open Graph and Twitter tags, a generated 1200×630 link-preview image of the landing view, favicons, `sitemap.xml`, and `robots.txt`.
 - [ ] M4.5 No-JavaScript check: every page is readable and navigable with JavaScript disabled.
 

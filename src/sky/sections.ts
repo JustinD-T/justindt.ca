@@ -26,8 +26,7 @@ export function createSections(sky: Sky, dom: SkyDom, objs: Objects): Sections {
 
 	const showPanel = (route: Route, instant: boolean) => {
 		const entries = [...dom.panel.querySelectorAll<HTMLElement>(".entry")];
-		for (const el of entries)
-			el.classList.toggle("hit", !!route.entry && el.dataset.entry === route.entry);
+		for (const el of entries) el.classList.toggle("hit", !!route.entry && el.id === route.entry);
 		dom.panel.classList.add("open");
 		dom.panel.scrollTop = 0;
 		// on phones the bottom sheet height depends on this section, and the object sits above it

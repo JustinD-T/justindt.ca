@@ -1,5 +1,5 @@
 // M3.6 internal link check: crawl the built site from / and fail on any internal page, link, or asset that
-// does not load. External links are only reported by `npm run tba` (warnings), so a slow third-party site
+// does not load, or any page with a repeated id (M4.3). External links are only reported by `npm run tba` (warnings), so a slow third-party site
 // never breaks the build.
 import { expect, test } from "@playwright/test";
 
@@ -22,6 +22,12 @@ test("no internal link or asset 404s", async ({ page, baseURL }) => {
 		const res = await page.goto(path);
 		expect(res?.status(), path).toBeLessThan(400);
 		await page.evaluate(() => document.fonts.ready);
+		// ids are link targets (/logbook#<id>, #pdf), so a logbook entry id must never repeat an element id
+		const dupes = await page.evaluate(() => {
+			const ids = [...document.querySelectorAll("[id]")].map((el) => el.id);
+			return ids.filter((id, i) => ids.indexOf(id) !== i);
+		});
+		expect(dupes, `duplicate ids on ${path}`).toEqual([]);
 		const refs = await page.evaluate(() =>
 			[...document.querySelectorAll<HTMLElement>("a[href], link[href], script[src], img[src]")].map(
 				(el) => el.getAttribute("href") ?? el.getAttribute("src") ?? "",
