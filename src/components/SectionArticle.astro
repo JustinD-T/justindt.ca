@@ -35,6 +35,7 @@ interface Props {
 	tools?: string | undefined;
 	figureCaption: string;
 	figureImage?: string | undefined;
+	figureSize?: { width: number; height: number } | undefined;
 }
 const p = Astro.props;
 const at = p.ledeLink ? p.lede.indexOf(p.ledeLink) : -1;
@@ -73,7 +74,12 @@ const showOutputs = p.outputs.length > 0 || p.report !== undefined;
 				<p class="lede">{p.lede}</p>
 			)}
 			<slot />
-			<Figure prefix={p.labels.figurePrefix} caption={p.figureCaption} image={p.figureImage} />
+			<Figure
+				prefix={p.labels.figurePrefix}
+				caption={p.figureCaption}
+				image={p.figureImage}
+				size={p.figureSize}
+			/>
 		</div>
 		<div class="notes">
 			{showOutputs && (

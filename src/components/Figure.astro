@@ -1,16 +1,29 @@
 ---
-// A mounted 4:3 print with its caption. Shows the image when content provides one (alt text from the caption),
-// otherwise a flat ink-tinted placeholder print.
+// A mounted 4:3 print with its caption. Shows the image when content provides one, otherwise a flat ink-tinted
+// placeholder print. The image loads lazily, its alt text is the caption, and its width and height (read from the
+// file at build time) let the browser reserve its box; CSS crops it to the 4:3 print.
 interface Props {
 	prefix: string;
 	caption: string;
 	image?: string | undefined;
+	size?: { width: number; height: number } | undefined;
 }
-const { prefix, caption, image } = Astro.props;
+const { prefix, caption, image, size } = Astro.props;
 ---
 
 <figure class="plate">
-	<div class="print">{image && <img src={image} alt={caption} loading="lazy" decoding="async" />}</div>
+	<div class="print">
+		{image && (
+			<img
+				src={image}
+				alt={caption}
+				width={size?.width}
+				height={size?.height}
+				loading="lazy"
+				decoding="async"
+			/>
+		)}
+	</div>
 	<figcaption>
 		{prefix} {caption}
 	</figcaption>

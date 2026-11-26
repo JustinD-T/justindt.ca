@@ -1,9 +1,11 @@
 // The content layer: loads content/ once, cross-checks it against src/config/bodies.ts, resolves unfinished
 // (TBA) links and files, and exposes typed text to the pages and the #sky-text JSON for the canvas.
+import { join } from "node:path";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import { BODIES, type BodyDef } from "../config/bodies.ts";
 import type { SkyRoutes } from "../sky/routes.ts";
 import type { SkyText } from "../sky/text.ts";
+import { imageSize, type Size } from "./image-size.ts";
 import { findPending, formatPending, pendingReason } from "./pending.ts";
 
 type Site = CollectionEntry<"site">["data"];
@@ -33,7 +35,8 @@ export interface Section {
 	readings: { label: string; value: string }[];
 	outputs: string[];
 	tools: string | undefined;
-	figure: { image: string | undefined; caption: string };
+	// size: the image file's own width and height (px), for the img attributes
+	figure: { image: string | undefined; caption: string; size: Size | undefined };
 	// The CV's "The full CV is [available as a PDF]." sentence
 	pdf?: { before: string; linkText: string; after: string; url: string | undefined };
 	// Words in the lede that jump down to the PDF sentence (CV)
@@ -93,6 +96,12 @@ function usable(value: string | undefined): string | undefined {
 	return value && !pendingReason(ROOT, value) ? value : undefined;
 }
 
+// A figure's image, if it is ready (not TBA, file present), with its size read from the file in public/
+function figureOf(f: { image?: string | undefined; caption: string }): Section["figure"] {
+	const image = usable(f.image);
+	return { image, caption: f.caption, size: image ? imageSize(join(ROOT, "public", image)) : undefined };
+}
+
 async function toSection(
 	entry: CollectionEntry<"pages"> | CollectionEntry<"research">,
 	body: BodyDef,
@@ -119,7 +128,7 @@ async function toSection(
 		readings: d.readings,
 		outputs: d.outputs,
 		tools: d.tools,
-		figure: { image: usable(d.figure.image), caption: d.figure.caption },
+		figure: figureOf(d.figure),
 		Content,
 	};
 	if ("pdf_sentence_before" in d && d.pdf_link_text && d.pdf_sentence_before) {

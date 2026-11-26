@@ -11,7 +11,7 @@ All text lives in `content/`. The `#` comments in each file say where each value
 - **Hide an optional row:** leave the field empty, for example `subclass:`.
 - **Not ready yet:** set a link or file to `TBA`, and it shows as "Coming soon". Run `npm run tba` to list everything still pending.
 - **Domain:** once the site has one, set `site_url` in `content/site.md` (for example `https://example.com`). Link previews, the canonical address, and `sitemap.xml` use it.
-- **Photos and PDFs:** put photos in `public/images/` and PDFs in `public/files/`, then reference them with a path starting with `/`, for example `figure.image: /images/meteors.jpg`. A research project's `pdf:` adds a "Full report (PDF)" link after its Outputs line.
+- **Photos and PDFs:** put photos in `public/images/` and PDFs in `public/files/`, then reference them with a path starting with `/`, for example `figure.image: /images/meteors.jpg`. Photos (JPEG, PNG, WebP or GIF) are shown in a 4:3 frame and cropped to fit, so a landscape photo about 1200 px wide works best. The caption doubles as the photo's description for screen readers. A research project's `pdf:` adds a "Full report (PDF)" link after its Outputs line.
 
 ## Add an object
 
