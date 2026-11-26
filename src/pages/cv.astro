@@ -1,0 +1,13 @@
+---
+// /cv: the CV section, server-rendered in the panel; the canvas boots zoomed into the CV body.
+import SectionPanel from "../components/SectionPanel.astro";
+import Base from "../layouts/Base.astro";
+import { loadContent } from "../lib/content.ts";
+
+const c = await loadContent();
+const s = c.cv;
+---
+
+<Base title={s.title + c.site.meta_title_suffix} description={s.lede} path={s.path} section>
+	<SectionPanel section={s} />
+</Base>

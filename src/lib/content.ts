@@ -2,6 +2,7 @@
 // (TBA) links and files, and exposes typed text to the pages and the #sky-text JSON for the canvas.
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import { BODIES, type BodyDef } from "../config/bodies.ts";
+import type { SkyRoutes } from "../sky/routes.ts";
 import type { SkyText } from "../sky/text.ts";
 import { findPending, formatPending, pendingReason } from "./pending.ts";
 
@@ -15,10 +16,12 @@ export interface Link {
 }
 
 export interface Section {
-	// Which body this section belongs to; its id is also the M1–M3 #hash
+	// Which body this section belongs to
 	body: BodyDef;
-	// File name without .md (research pages become /research/<slug> in M4)
+	// File name without .md (research pages are /research/<slug>)
 	slug: string;
+	// The page's URL path, e.g. /about or /research/meteors
+	path: string;
 	title: string;
 	hoverName: string;
 	designation: string;
@@ -59,11 +62,25 @@ export interface SiteContent {
 	cv: Section;
 	// In dropdown order (the `order` field)
 	research: Section[];
-	logbook: { title: string; entries: LogEntry[] };
+	logbook: { title: string; path: string; entries: LogEntry[] };
+	// The landing page's path
+	home: string;
 	skyText: SkyText;
+	// Every URL and the body it opens, for the canvas router (the one place slugs meet body ids)
+	routes: SkyRoutes;
 }
 
 const ROOT = process.cwd();
+
+// Site paths honour Astro's base (astro.config.mjs), which is "/" unless the site is served from a sub-folder
+const BASE = import.meta.env.BASE_URL.replace(/\/+$/, "");
+const HOME = BASE || "/";
+const pagePath = (p: string) => BASE + p;
+// URL path of each kind of page (01-BRIEF.md "Routing")
+const ABOUT_PATH = "/about";
+const CV_PATH = "/cv";
+const LOGBOOK_PATH = "/logbook";
+const RESEARCH_PREFIX = "/research/";
 
 // A link or file value, or undefined if it is TBA or a missing local file
 function usable(value: string | undefined): string | undefined {
@@ -76,9 +93,15 @@ async function toSection(
 ): Promise<Section> {
 	const d = entry.data;
 	const { Content } = await render(entry);
+	const slug = entry.id.replace(/^research\//, "");
+	const path =
+		body.type === "research"
+			? pagePath(RESEARCH_PREFIX + slug)
+			: pagePath(body.type === "about" ? ABOUT_PATH : CV_PATH);
 	const section: Section = {
 		body,
-		slug: entry.id.replace(/^research\//, ""),
+		slug,
+		path,
 		title: d.title,
 		hoverName: "hover_name" in d ? d.hover_name : d.title,
 		designation: d.designation,
@@ -203,14 +226,37 @@ async function load(): Promise<SiteContent> {
 		if (e.body && e.hoverName && e.designation)
 			labels[e.body.id] = { name: e.hoverName, designation: e.designation };
 
+	// Routes: section pages by path; log bodies open /logbook#<entry id>
+	const logPath = pagePath(LOGBOOK_PATH);
+	const firstLog = BODIES.find((b) => b.type === "log");
+	if (!firstLog) throw new Error("src/config/bodies.ts needs at least one log body for /logbook");
+	const pagesByPath: Record<string, string> = {};
+	const bodyUrls: Record<string, string> = {};
+	for (const s of [about, cv, ...researchSections]) {
+		pagesByPath[s.path] = s.body.id;
+		bodyUrls[s.body.id] = s.path;
+	}
+	const logEntries: Record<string, string | null> = {};
+	for (const e of entries) {
+		logEntries[e.id] = e.body?.id ?? null;
+		if (e.body) bodyUrls[e.body.id] = `${logPath}#${e.id}`;
+	}
+
 	return {
 		site,
+		home: HOME,
+		routes: {
+			home: HOME,
+			pages: pagesByPath,
+			logbook: { path: logPath, body: firstLog.id, entries: logEntries },
+			bodies: bodyUrls,
+		},
 		photography: { label: site.footer_photography_label, url: usable(site.footer_photography_url) },
 		footerLinks: site.footer_links.map((l) => ({ label: l.label, url: usable(l.url) })),
 		about,
 		cv,
 		research: researchSections,
-		logbook: { title: logEntry.data.title, entries },
+		logbook: { title: logEntry.data.title, path: logPath, entries },
 		skyText: {
 			bodies: labels,
 			hints: {

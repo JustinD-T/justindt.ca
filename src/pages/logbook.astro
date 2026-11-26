@@ -1,0 +1,17 @@
+---
+// /logbook: every logbook entry, server-rendered in the panel. /logbook#<id> names one entry (router.ts).
+import LogbookPanel from "../components/LogbookPanel.astro";
+import Base from "../layouts/Base.astro";
+import { loadContent } from "../lib/content.ts";
+
+const c = await loadContent();
+---
+
+<Base
+	title={c.logbook.title + c.site.meta_title_suffix}
+	description={c.site.meta_description}
+	path={c.logbook.path}
+	section
+>
+	<LogbookPanel />
+</Base>

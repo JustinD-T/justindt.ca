@@ -1,0 +1,65 @@
+---
+// The panel article for one section page (About, CV, or a research project): the record, prose, figure and
+// notes, plus the CV's PDF sentence (id "pdf", the target of the lede's jump link).
+import type { Section } from "../lib/content.ts";
+import { loadContent } from "../lib/content.ts";
+import SectionArticle from "./SectionArticle.astro";
+
+interface Props {
+	section: Section;
+}
+const { section: s } = Astro.props;
+const c = await loadContent();
+const S = c.site;
+const labels = {
+	back: S.back_label,
+	designation: S.label_designation,
+	discovered: S.label_discovered,
+	class: S.label_class,
+	subclass: S.label_subclass,
+	observers: S.label_observers,
+	outputs: S.label_outputs,
+	tools: S.label_tools,
+	figurePrefix: S.figure_prefix,
+	tba: S.tba_label,
+	tbaTitle: S.tba_title,
+};
+---
+
+<SectionArticle
+	view={s.body.id}
+	ink={s.body.ink}
+	backHref={c.home}
+	labels={labels}
+	title={s.title}
+	designation={s.designation}
+	discovered={s.discovered}
+	cls={s.cls}
+	subclass={s.subclass}
+	observers={s.observers}
+	lede={s.lede}
+	ledeLink={s.ledeLink}
+	report={s.report}
+	readings={s.readings}
+	outputs={s.outputs}
+	tools={s.tools}
+	figureCaption={s.figure.caption}
+	figureImage={s.figure.image}
+>
+	<s.Content />
+	{s.pdf &&
+		(s.pdf.url ? (
+			<p id="pdf">
+				{s.pdf.before} <a href={s.pdf.url}>{s.pdf.linkText}</a>
+				{s.pdf.after}
+			</p>
+		) : (
+			<p id="pdf">
+				{s.pdf.before} {s.pdf.linkText}
+				{s.pdf.after}
+				<span class="tba" title={S.tba_title}>
+					{S.tba_label}
+				</span>
+			</p>
+		))}
+</SectionArticle>

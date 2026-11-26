@@ -3,7 +3,7 @@
 // canvas text in #sky-text, and fails with each string that is not built from content strings.
 import { expect, test, type BrowserContextOptions } from "@playwright/test";
 import { contentStrings, covered } from "./support/content-corpus.ts";
-import { waitFor } from "./support/freeze.ts";
+import { openView } from "./support/routes.ts";
 
 const CORPUS = contentStrings();
 const VIEWS = ["landing", "about", "wmg", "submm", "delft", "pha", "cv", "skylark"];
@@ -23,10 +23,7 @@ for (const [device, opts] of DEVICES) {
 			const offenders: string[] = [];
 			for (const view of VIEWS) {
 				if (view !== "landing") {
-					await page.evaluate((id) => {
-						location.hash = id;
-					}, view);
-					await waitFor(page, () => document.body.classList.contains("zoomed"));
+					await openView(page, view);
 				}
 				const found = await page.evaluate(() => {
 					const out: { text: string; where: string }[] = [];

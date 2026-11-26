@@ -1,6 +1,6 @@
 ---
-// HTML shell shared by every page: canvas, header (name slip + nav), idle hint, phone switch, panel slot, footer,
-// the #sky-text JSON the canvas reads, and the canvas boot script.
+// HTML shell shared by every page: canvas, header (name slip + nav), idle hint, phone switch, the section panel
+// (filled by section pages), footer, the #sky-text and #sky-routes JSON the canvas reads, and the canvas boot script.
 // All text comes from content/ (src/lib/content.ts); all colours from tokens.css (design/tokens.json).
 import "../styles/fonts.css";
 import "../styles/tokens.css";
@@ -11,30 +11,32 @@ import Footer from "../components/Footer.astro";
 import NameSlip from "../components/NameSlip.astro";
 import Nav from "../components/Nav.astro";
 import TouchSwitch from "../components/TouchSwitch.astro";
-import { BODIES } from "../config/bodies.ts";
 import { loadContent } from "../lib/content.ts";
 import { THEME_STORAGE_KEY } from "../sky/theme.ts";
 
 interface Props {
 	title: string;
+	description: string;
+	// This page's URL path (from src/lib/content.ts)
+	path: string;
+	// A section page: the panel slot holds its article, and the page starts zoomed in with the panel open
+	section?: boolean;
 }
-const { title } = Astro.props;
+const { title, description, section = false } = Astro.props;
 const c = await loadContent();
 const S = c.site;
-
-// M1–M3 navigation is by #hash, as in the prototype (M4 switches to real URLs)
-const href = (id: string) => `#${id}`;
-const firstLogBody = BODIES.find((b) => b.type === "log");
 
 const research = c.research.map((s) => ({
 	title: s.title,
 	designation: s.designation,
-	href: href(s.body.id),
+	href: s.path,
 	ink: s.body.ink,
 }));
 
 // "<" is escaped so the JSON can never close its script tag
-const skyTextJson = JSON.stringify(c.skyText).replace(/</g, "\\u003c");
+const json = (v: unknown) => JSON.stringify(v).replace(/</g, "\\u003c");
+const skyTextJson = json(c.skyText);
+const skyRoutesJson = json(c.routes);
 ---
 
 <!doctype html>
@@ -50,9 +52,12 @@ const skyTextJson = JSON.stringify(c.skyText).replace(/</g, "\\u003c");
 				// storage blocked (private mode, sandbox): stay dark
 			}
 		</script>
+		{/* Per-page head elements carry data-page-meta, so the router can swap them on in-place navigation */}
 		<title>{title}</title>
+		<meta name="description" content={description} data-page-meta />
 	</head>
-	<body>
+	{/* A section page is served already zoomed: no entry glide, and the slip and nav shown without the fade */}
+	<body class:list={{ zoomed: section, ready: section }}>
 		<canvas id="sky" aria-label={S.canvas_label}></canvas>
 
 		<header id="site-header">
@@ -60,22 +65,24 @@ const skyTextJson = JSON.stringify(c.skyText).replace(/</g, "\\u003c");
 				name={S.name}
 				taglinePrimary={S.tagline_primary}
 				taglineSecondary={S.tagline_secondary}
-				homeHref={href("sky")}
+				homeHref={c.home}
 			/>
 			<Nav
 				label={S.nav_label}
-				about={{ label: S.nav_about, href: href("about") }}
+				about={{ label: S.nav_about, href: c.about.path }}
 				researchLabel={S.nav_research}
 				research={research}
-				cv={{ label: S.nav_cv, href: href("cv") }}
-				logbook={{ label: S.nav_logbook, href: href(firstLogBody?.id ?? "") }}
+				cv={{ label: S.nav_cv, href: c.cv.path }}
+				logbook={{ label: S.nav_logbook, href: c.logbook.path }}
 			/>
 		</header>
 
 		<div id="hint">{S.hint_desktop}</div>
 		<TouchSwitch label={S.touch_switch_label} gravity={S.touch_gravity} comet={S.touch_comet} />
 
-		<slot />
+		<aside id="panel" class:list={{ open: section }} aria-live="polite">
+			<slot />
+		</aside>
 
 		<Footer
 			photography={c.photography}
@@ -87,6 +94,7 @@ const skyTextJson = JSON.stringify(c.skyText).replace(/</g, "\\u003c");
 		/>
 
 		<script type="application/json" id="sky-text" is:inline set:html={skyTextJson} />
+		<script type="application/json" id="sky-routes" is:inline set:html={skyRoutesJson} />
 		<script>
 			import { boot } from "../sky/index.ts";
 			boot();

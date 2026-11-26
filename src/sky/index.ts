@@ -2,7 +2,7 @@
 import { AUTO_ROTATE_SPEED, HINT_DELAY, READY_DELAY_MS } from "../config/interaction.ts";
 import { PHONE_TOUCH_QUERY } from "../config/layout.ts";
 import { drawBodies } from "./bodies-draw.ts";
-import { sectionPlacement, updateCamera } from "./camera.ts";
+import { sectionPlacement, snapCamera, updateCamera } from "./camera.ts";
 import { drawAim, drawComets } from "./comets.ts";
 import { getDom } from "./dom.ts";
 import { drawGrid } from "./grid.ts";
@@ -11,6 +11,8 @@ import { layout, resize } from "./layout.ts";
 import { initMenu } from "./menu.ts";
 import { createObjects, drawObject, objectExtent } from "./objects/index.ts";
 import { bodyScreen } from "./projection.ts";
+import { createRouter } from "./router.ts";
+import { normalizePath, readSkyRoutes, resolveRoute } from "./routes.ts";
 import { createSections } from "./sections.ts";
 import { advance } from "./sim.ts";
 import { createSky } from "./state.ts";
@@ -24,7 +26,20 @@ export function boot(): void {
 	if (!ctx) return;
 	const text = readSkyText();
 	const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-	const sky = createSky({ reduceMotion, coarse: matchMedia(PHONE_TOUCH_QUERY).matches });
+	const routes = readSkyRoutes();
+	// A section URL boots already zoomed in: no entry glide (owner ruling, docs/DECISIONS.md)
+	const initial = resolveRoute(routes, new URL(location.href)) ?? {
+		path: normalizePath(location.pathname),
+		body: null,
+		entry: null,
+		plainSphere: false,
+	};
+	const inSection = initial.body !== null;
+	const sky = createSky({
+		reduceMotion,
+		coarse: matchMedia(PHONE_TOUCH_QUERY).matches,
+		entry: !reduceMotion && !inSection,
+	});
 	initTheme(sky, dom, () => layout(sky, dom));
 
 	resize(sky, dom, ctx);
@@ -57,11 +72,16 @@ export function boot(): void {
 		requestAnimationFrame(frame);
 	};
 	requestAnimationFrame(frame);
-	// the name slip and nav fade in (CSS transitions on body.ready)
-	setTimeout(() => document.body.classList.add("ready"), READY_DELAY_MS);
+	// the name slip and nav fade in (CSS transitions on body.ready); a section page is served already ready
+	if (!inSection) setTimeout(() => document.body.classList.add("ready"), READY_DELAY_MS);
 
 	initInput(sky, dom, text);
-	createSections(sky, dom, objs);
+	const sections = createSections(sky, dom, objs);
+	createRouter(dom, sections, routes, initial);
+	if (inSection) {
+		sections.open(initial, { panel: true, instant: true });
+		snapCamera(sky);
+	}
 	initMenu(dom);
 	exposeForTests(sky);
 }

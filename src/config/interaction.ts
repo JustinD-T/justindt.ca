@@ -18,7 +18,5 @@ export const AUTO_ROTATE_SPEED = 0.22;
 export const INITIAL_TILT = -0.4;
 // Delay before a logbook entry from the URL is scrolled into view, after the panel starts opening (ms)
 export const LOG_SCROLL_DELAY_MS = 450;
-// Delay before a deep link opens, so the entry glide can finish first (ms)
-export const DEEP_LINK_DELAY_MS = 2600;
 // Delay before the name slip and nav start their fade-in sequence (ms)
 export const READY_DELAY_MS = 50;

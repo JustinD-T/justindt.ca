@@ -1,0 +1,22 @@
+---
+// /research/<file name>: one page per file in content/research/, server-rendered in the panel.
+import type { GetStaticPaths } from "astro";
+import SectionPanel from "../../components/SectionPanel.astro";
+import Base from "../../layouts/Base.astro";
+import { loadContent, type Section } from "../../lib/content.ts";
+
+export const getStaticPaths = (async () => {
+	const c = await loadContent();
+	return c.research.map((s) => ({ params: { slug: s.slug }, props: { section: s } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+	section: Section;
+}
+const { section: s } = Astro.props;
+const c = await loadContent();
+---
+
+<Base title={s.title + c.site.meta_title_suffix} description={s.lede} path={s.path} section>
+	<SectionPanel section={s} />
+</Base>

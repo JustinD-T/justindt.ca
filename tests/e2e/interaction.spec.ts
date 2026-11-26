@@ -2,6 +2,7 @@
 // sees the same frames. Simulation state is read through the test-only window.__skyTest hook (src/sky/index.ts).
 import { expect, test, type Page } from "@playwright/test";
 import { advance, freeze, settleLayout, stillCss, waitFor } from "./support/freeze.ts";
+import { openView, VIEW_URL } from "./support/routes.ts";
 
 interface ScreenBody {
 	x: number;
@@ -105,9 +106,9 @@ test.describe("landing interactions", () => {
 		const s = await screenOf(page, "delft");
 		await page.mouse.click(s.x, s.y);
 		await waitFor(page, () => document.body.classList.contains("zoomed"));
-		expect(new URL(page.url()).hash).toBe("#delft");
+		expect(new URL(page.url()).pathname).toBe(VIEW_URL.delft);
 		await expect(page.locator('#panel [data-view="delft"]')).toBeVisible();
-		await expect(page.locator('#panel [data-view="about"]')).toBeHidden();
+		await expect(page.locator("#panel article")).toHaveCount(1);
 	});
 
 	test("dragging across empty space throws a comet", async ({ page }) => {
@@ -196,10 +197,7 @@ test.describe("landing interactions", () => {
 test.describe("section interactions", () => {
 	test.beforeEach(async ({ page }) => {
 		await landed(page);
-		await page.evaluate(() => {
-			location.hash = "pha";
-		});
-		await waitFor(page, () => document.body.classList.contains("zoomed"));
+		await openView(page, "pha");
 		await advance(page, 3000);
 	});
 
@@ -210,7 +208,7 @@ test.describe("section interactions", () => {
 		expect(await page.evaluate(() => window.__skyTest.sky.mode)).toBe("zoom");
 		await page.mouse.click(20, 150);
 		await waitFor(page, () => !document.body.classList.contains("zoomed"));
-		expect(new URL(page.url()).hash).toBe("#sky");
+		expect(new URL(page.url()).pathname).toBe("/");
 	});
 
 	test("dragging rotates the object and never exits", async ({ page }) => {
@@ -224,7 +222,7 @@ test.describe("section interactions", () => {
 	test("Escape returns to the landing view", async ({ page }) => {
 		await page.keyboard.press("Escape");
 		await waitFor(page, () => !document.body.classList.contains("zoomed"));
-		expect(new URL(page.url()).hash).toBe("#sky");
+		expect(new URL(page.url()).pathname).toBe("/");
 	});
 });
 

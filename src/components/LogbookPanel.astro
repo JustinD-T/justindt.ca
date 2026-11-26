@@ -1,0 +1,19 @@
+---
+// The panel article for /logbook: a back link, the heading, and every entry in content order.
+import { BODIES } from "../config/bodies.ts";
+import { loadContent } from "../lib/content.ts";
+import LogbookEntry from "./LogbookEntry.astro";
+
+const c = await loadContent();
+const logInk = BODIES.find((b) => b.type === "log")?.ink ?? "log";
+---
+
+<article data-view="logbook" style={`--tint: var(--${logInk})`}>
+	<a class="back" href={c.home}>
+		{c.site.back_label}
+	</a>
+	<h2>{c.logbook.title}</h2>
+	{c.logbook.entries.map((e) => (
+		<LogbookEntry id={e.id} title={e.title} dates={e.dates} role={e.role} text={e.text} />
+	))}
+</article>

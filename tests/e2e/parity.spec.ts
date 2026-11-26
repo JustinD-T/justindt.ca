@@ -8,6 +8,7 @@ import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
 import { advance, freeze, settleLayout, stillCss, waitFor } from "./support/freeze.ts";
 import { PROTOTYPE_URL, routePrototypeFonts } from "./support/prototype.ts";
+import { openView } from "./support/routes.ts";
 
 const OUT = "test-results/parity";
 // Largest share of pixels allowed to differ (anti-aliasing noise only)
@@ -49,10 +50,13 @@ async function capture(
 	await settleLayout(page);
 	await advance(page, LANDING_MS);
 	if (view !== "landing") {
-		await page.evaluate((id) => {
-			location.hash = id;
-		}, view);
-		await waitFor(page, () => document.body.classList.contains("zoomed"));
+		// the prototype opens a section with its #hash; the port with its real URL, in place (router.ts)
+		if (build === "prototype") {
+			await page.evaluate((id) => {
+				location.hash = id;
+			}, view);
+			await waitFor(page, () => document.body.classList.contains("zoomed"));
+		} else await openView(page, view);
 		await advance(page, SECTION_MS);
 	}
 	const shot = await page.screenshot({ mask: maskPanel ? [page.locator("#panel")] : [] });

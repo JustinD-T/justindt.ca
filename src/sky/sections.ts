@@ -1,94 +1,83 @@
-// Opening and closing a section: zoom state, which panel article shows, and the logbook highlight.
-// M1 navigates with #hash views like the prototype; M4 replaces the hash handling with router.ts.
-import { DEEP_LINK_DELAY_MS, LOG_SCROLL_DELAY_MS } from "../config/interaction.ts";
+// Opening and closing a section: zoom state, the panel, and the logbook highlight. router.ts decides what to
+// show from the URL and puts the right article in the panel; this module only changes the view.
+import type { AnimationKind } from "../config/bodies.ts";
+import { LOG_SCROLL_DELAY_MS } from "../config/interaction.ts";
 import type { SkyDom } from "./dom.ts";
 import { measureObjectBand } from "./layout.ts";
 import { closeMenu } from "./menu.ts";
 import { resetObjects, type Objects } from "./objects/index.ts";
-import type { Body, Sky } from "./types.ts";
+import type { Route } from "./routes.ts";
+import type { Sky } from "./types.ts";
 
-// The hash that means "landing view"
-const LANDING = "sky";
-// Panel article for every logbook entry; other bodies use their own id
-const LOGBOOK_VIEW = "logbook";
-// Logbook entry elements carry this id prefix (the bare id is the hash)
-const ENTRY_PREFIX = "log-";
-
-export function go(id: string): void {
-	location.hash = id;
-}
-
-export function goLanding(): void {
-	go(LANDING);
-}
+// The animation a log entry without its own body shows on the default log body
+const PLAIN: AnimationKind = "sphere";
 
 export interface Sections {
-	route(): void;
+	// Zoom into the route's body. With panel false the panel stays closed until showPanel() (its article is
+	// still loading). instant: the page loaded inside this section, so nothing animates.
+	open(route: Route, opts: { panel: boolean; instant: boolean }): void;
+	// Open the panel with the article now in it, underline and scroll to the route's logbook entry
+	showPanel(route: Route, instant: boolean): void;
+	close(): void;
 }
 
 export function createSections(sky: Sky, dom: SkyDom, objs: Objects): Sections {
-	const entries = [...dom.panel.querySelectorAll<HTMLElement>(".entry")];
-	const entryIds = entries.map((el) => el.id.slice(ENTRY_PREFIX.length));
-	const firstLogBody = sky.bodies.find((b) => b.def.type === "log") ?? null;
+	let scrollTimer = 0;
 
-	const open = (body: Body, id: string) => {
-		sky.sel = body;
-		sky.mode = "zoom";
-		sky.hovered = null;
-		sky.cursor.active = false;
-		const isLog = body.def.type === "log";
-		// a log entry with its own body shows that body's animation; entries without one show the sphere
-		sky.animation = isLog && body.def.id !== id ? "sphere" : body.def.animation;
-		resetObjects(objs);
-		sky.comets.length = 0;
-		document.body.classList.add("zoomed");
-		closeMenu(dom);
-		const view = isLog ? LOGBOOK_VIEW : body.def.id;
-		for (const a of dom.panel.querySelectorAll<HTMLElement>("[data-view]"))
-			a.hidden = a.dataset.view !== view;
-		for (const el of entries) el.classList.toggle("hit", el.id === ENTRY_PREFIX + id);
+	const showPanel = (route: Route, instant: boolean) => {
+		const entries = [...dom.panel.querySelectorAll<HTMLElement>(".entry")];
+		for (const el of entries)
+			el.classList.toggle("hit", !!route.entry && el.dataset.entry === route.entry);
 		dom.panel.classList.add("open");
 		dom.panel.scrollTop = 0;
 		// on phones the bottom sheet height depends on this section, and the object sits above it
 		measureObjectBand(sky, dom);
-		if (isLog && id !== entryIds[0]) {
-			const el = document.getElementById(ENTRY_PREFIX + id);
-			if (el)
-				setTimeout(
-					() => el.scrollIntoView({ behavior: "smooth", block: "nearest" }),
-					LOG_SCROLL_DELAY_MS,
-				);
-		}
+		clearTimeout(scrollTimer);
+		const hit = entries.find((el) => el.classList.contains("hit"));
+		// the first entry is already in view at the top of the panel
+		if (!hit || hit === entries[0]) return;
+		const scroll = () =>
+			hit.scrollIntoView({
+				behavior: instant || sky.reduceMotion ? "auto" : "smooth",
+				block: "nearest",
+			});
+		if (instant) scroll();
+		else scrollTimer = window.setTimeout(scroll, LOG_SCROLL_DELAY_MS);
+	};
+
+	const open = (route: Route, opts: { panel: boolean; instant: boolean }) => {
+		const body = sky.bodies.find((b) => b.def.id === route.body);
+		if (!body) return;
+		sky.sel = body;
+		sky.mode = "zoom";
+		sky.hovered = null;
+		sky.cursor.active = false;
+		sky.animation = route.plainSphere ? PLAIN : body.def.animation;
+		resetObjects(objs);
+		sky.comets.length = 0;
+		document.body.classList.add("zoomed");
+		closeMenu(dom);
+		if (opts.panel) showPanel(route, opts.instant);
+		else dom.panel.classList.remove("open");
 	};
 
 	const close = () => {
 		sky.mode = "land";
+		clearTimeout(scrollTimer);
 		document.body.classList.remove("zoomed");
 		dom.panel.classList.remove("open");
 	};
 
-	const route = () => {
-		const id = location.hash.slice(1);
-		if (!id || id === LANDING) return close();
-		const body = sky.bodies.find((b) => b.def.id === id) ?? (entryIds.includes(id) ? firstLogBody : null);
-		if (!body) return close();
-		open(body, id);
-	};
-
-	addEventListener("hashchange", route);
-	// In-panel jump links (e.g. the CV lede's "my CV" → the download sentence) scroll the panel instead of
-	// changing the #hash, which in this single-page setup would close the section
+	// In-panel jump links (the CV lede's "my CV" → the PDF sentence) scroll the panel smoothly. Without
+	// JavaScript they are ordinary #fragment links that the browser follows.
 	dom.panel.addEventListener("click", (e) => {
 		const link = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>("a[data-jump]") : null;
-		const id = link?.getAttribute("href")?.slice(1);
+		const id = link?.hash.slice(1);
 		const target = id ? link?.closest("article")?.querySelector<HTMLElement>(`#${CSS.escape(id)}`) : null;
 		if (!target) return;
 		e.preventDefault();
 		target.scrollIntoView({ behavior: sky.reduceMotion ? "auto" : "smooth", block: "center" });
 	});
-	// deep links open after the entry glide finishes
-	if (location.hash && location.hash !== "#" + LANDING) {
-		setTimeout(route, sky.reduceMotion ? 0 : DEEP_LINK_DELAY_MS);
-	}
-	return { route };
+
+	return { open, showPanel, close };
 }

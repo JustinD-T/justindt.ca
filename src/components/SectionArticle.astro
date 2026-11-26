@@ -35,7 +35,6 @@ interface Props {
 	tools?: string | undefined;
 	figureCaption: string;
 	figureImage?: string | undefined;
-	hidden?: boolean;
 }
 const p = Astro.props;
 const at = p.ledeLink ? p.lede.indexOf(p.ledeLink) : -1;
@@ -46,7 +45,7 @@ const lede =
 const showOutputs = p.outputs.length > 0 || p.report !== undefined;
 ---
 
-<article data-view={p.view} hidden={p.hidden} style={`--tint: var(--${p.ink})`}>
+<article data-view={p.view} style={`--tint: var(--${p.ink})`}>
 	<a class="back" href={p.backHref}>
 		{p.labels.back}
 	</a>

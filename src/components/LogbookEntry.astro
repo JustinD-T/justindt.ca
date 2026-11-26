@@ -10,7 +10,7 @@ interface Props {
 const { id, title, dates, role, text } = Astro.props;
 ---
 
-<div class="entry" id={`log-${id}`}>
+<div class="entry" id={`log-${id}`} data-entry={id}>
 	<div class="row">
 		<span class="run">{title}</span>
 		<span class="when">{dates}</span>

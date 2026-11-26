@@ -2,7 +2,8 @@
 // Nothing may overlap or spill: header text stays inside the slip, the slip snaps to grid lines, fixed
 // elements never collide, the section panel clears the header, and the section object sits in its band.
 import { expect, test, type BrowserContextOptions, type Page } from "@playwright/test";
-import { advance, freeze, settleLayout, stillCss, waitFor } from "./support/freeze.ts";
+import { advance, freeze, settleLayout, stillCss } from "./support/freeze.ts";
+import { openView } from "./support/routes.ts";
 
 interface Box {
 	left: number;
@@ -158,10 +159,7 @@ for (const [w, h, opts] of SIZES) {
 
 		for (const id of SECTIONS) {
 			test(`section ${id}: panel clears the header, object sits in its band`, async ({ page }) => {
-				await page.evaluate((i) => {
-					location.hash = i;
-				}, id);
-				await waitFor(page, () => document.body.classList.contains("zoomed"));
+				await openView(page, id);
 				await advance(page, 3000);
 				const m = await measure(page);
 				const vp: Box = { left: 0, top: 0, right: m.w, bottom: m.h };

@@ -9,7 +9,7 @@ import type { SkyDom } from "./dom.ts";
 import { closeMenu } from "./menu.ts";
 import { objectExtent } from "./objects/index.ts";
 import { project, zAt } from "./projection.ts";
-import { go, goLanding } from "./sections.ts";
+import { goBody, goHome } from "./router.ts";
 import type { SkyText } from "./text.ts";
 import type { Sky, TouchMode } from "./types.ts";
 
@@ -96,12 +96,12 @@ export function initInput(sky: Sky, dom: SkyDom, text: SkyText): void {
 			const moved = Math.hypot(ex - down.x, ey - down.y);
 			if (sky.mode === "land") {
 				if (down.aiming && moved > THROW_MIN_PX) spawnComet(sky, down.x, down.y, ex, ey);
-				else if (moved < TAP_MAX_PX && down.body && !cancel) go(down.body.def.id);
+				else if (moved < TAP_MAX_PX && down.body && !cancel) goBody(down.body.def.id);
 			} else if (sky.mode === "zoom" && moved < TAP_MAX_PX && !cancel && sky.sel) {
 				const sel = sky.sel;
 				const C = project(sky, sel.x, sel.y, zAt(sky, sel.x, sel.y));
 				if (Math.hypot(ex - C[0], ey - C[1]) > objectRadius(sky) * objectExtent(sky.animation))
-					goLanding();
+					goHome();
 			}
 		}
 		sky.dragging = false;
@@ -122,7 +122,7 @@ export function initInput(sky: Sky, dom: SkyDom, text: SkyText): void {
 	addEventListener("keydown", (e) => {
 		if (e.key !== "Escape") return;
 		closeMenu(dom);
-		if (sky.mode === "zoom") goLanding();
+		if (sky.mode === "zoom") goHome();
 	});
 
 	initTouchSwitch(sky, dom, text);
