@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { expect, test, type Browser, type BrowserContextOptions, type Page } from "@playwright/test";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
-import { advance, freeze, settleLayout, stillCss } from "./support/freeze.ts";
+import { advance, freeze, settleLayout, stillCss, waitFor } from "./support/freeze.ts";
 import { PROTOTYPE_URL, routePrototypeFonts } from "./support/prototype.ts";
 
 const OUT = "test-results/parity";
@@ -55,7 +55,7 @@ async function capture(
 		await page.evaluate((id) => {
 			location.hash = id;
 		}, view);
-		await page.waitForFunction(() => document.body.classList.contains("zoomed"));
+		await waitFor(page, () => document.body.classList.contains("zoomed"));
 		await advance(page, SECTION_MS);
 	}
 	const shot = await page.screenshot({ mask: maskPanel ? [page.locator("#panel")] : [] });

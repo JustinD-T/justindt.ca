@@ -43,6 +43,12 @@ export async function freeze(page: Page, seed = 20261126): Promise<void> {
 	await page.addInitScript(install, seed);
 }
 
+// waitForFunction polls with requestAnimationFrame by default, which the frozen clock replaces;
+// poll on a timer instead, or the condition is checked once and the wait can hang
+export async function waitFor(page: Page, fn: () => boolean): Promise<void> {
+	await page.waitForFunction(fn, undefined, { polling: 20 });
+}
+
 // Disable CSS transitions and animations so DOM fades are settled when screenshots are taken
 export async function stillCss(page: Page): Promise<void> {
 	await page.addStyleTag({
@@ -53,7 +59,7 @@ export async function stillCss(page: Page): Promise<void> {
 
 // Wait for fonts and the ready class, then re-run layout in both builds with the fonts in place
 export async function settleLayout(page: Page): Promise<void> {
-	await page.waitForFunction(() => document.body.classList.contains("ready"));
+	await waitFor(page, () => document.body.classList.contains("ready"));
 	await page.evaluate(async () => {
 		await document.fonts.ready;
 		window.dispatchEvent(new Event("resize"));

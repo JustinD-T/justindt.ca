@@ -10,11 +10,13 @@ import { initInput } from "./input.ts";
 import { resize } from "./layout.ts";
 import { initMenu } from "./menu.ts";
 import { createObjects, drawObject } from "./objects/index.ts";
+import { bodyScreen } from "./projection.ts";
 import { createSections } from "./sections.ts";
 import { advance } from "./sim.ts";
 import { createSky } from "./state.ts";
 import { readSkyText } from "./text.ts";
 import { initTheme } from "./theme.ts";
+import type { Sky } from "./types.ts";
 
 export function boot(): void {
 	const dom = getDom();
@@ -61,4 +63,21 @@ export function boot(): void {
 	initInput(sky, dom, text);
 	createSections(sky, dom, objs);
 	initMenu(dom);
+	exposeForTests(sky);
+}
+
+// Test-only: Playwright defines window.__skyTest before the page loads to read the simulation state.
+// Visitors never have it, so nothing is exposed in normal use.
+interface SkyTestHook {
+	sky?: Sky;
+	bodyScreen?: (id: string) => { x: number; y: number; r: number } | null;
+}
+function exposeForTests(sky: Sky): void {
+	const hook = (window as unknown as { __skyTest?: SkyTestHook }).__skyTest;
+	if (!hook) return;
+	hook.sky = sky;
+	hook.bodyScreen = (id) => {
+		const b = sky.bodies.find((x) => x.def.id === id);
+		return b ? bodyScreen(sky, b) : null;
+	};
 }
