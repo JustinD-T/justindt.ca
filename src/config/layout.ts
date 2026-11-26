@@ -34,10 +34,8 @@ export const KNOCKOUT_PAD_Y = 6;
 
 // ---- Name slip (spec 2) ----
 
-// Slip padding to the right of the text on wide screens (px)
+// Slip padding to the right of the text (px). Phones use the full-width header band instead (DECISIONS.md L1)
 export const SLIP_PAD_RIGHT_WIDE = 18;
-// Slip padding to the right of the text on phones (px)
-export const SLIP_PAD_RIGHT_PHONE = 10;
 // Slip padding below the text before snapping (px)
 export const SLIP_PAD_BOTTOM = 4;
 // Minimum gap kept between the slip's right edge and the nav (px)
@@ -55,6 +53,15 @@ export const LANDING_WIDTH_FRACTION = 0.47;
 export const LANDING_HEIGHT_FRACTION = 0.5;
 // World radius that must fit the landing band: the outermost orbit plus margin (world units)
 export const LANDING_FIT_RADIUS = 435;
+
+// ---- Responsive fit (M1.9, docs/DECISIONS.md L3 and L4) ----
+
+// Gap kept between the slip's bottom and a section panel that would otherwise overlap it (px)
+export const PANEL_SLIP_GAP = 12;
+// Screens this short or shorter (and wider than a phone) hide the footer in a section, like phones do (px)
+export const SHORT_MAX_HEIGHT = 500;
+// Gap kept between the section object's extent and the slip above / footer or bottom sheet below (px)
+export const OBJECT_BAND_GAP = 12;
 
 // ---- Section camera (spec 8) ----
 

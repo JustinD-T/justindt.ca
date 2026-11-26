@@ -267,6 +267,16 @@ body.zoomed #touch-switch {
 		pointer-events: none;
 	}
 }
+/* L9: short landscape screens hide the footer in a section too (500px = SHORT_MAX_HEIGHT) */
+@media (min-width: 761px) and (max-height: 500px) {
+	body.zoomed #site-footer {
+		opacity: 0;
+	}
+	body.zoomed #site-footer a,
+	body.zoomed #site-footer button {
+		pointer-events: none;
+	}
+}
 @media (pointer: coarse) and (max-width: 760px) {
 	#touch-switch {
 		display: flex;
@@ -276,24 +286,74 @@ body.zoomed #touch-switch {
 	}
 }
 
-/* ---- Phones ---- */
+/* L2 (docs/DECISIONS.md): when layout.ts caps the slip short of the nav, the tagline wraps inside it */
+.ident.fit .tag span {
+	white-space: normal;
+}
+
+/* L5: after a Research item is chosen, hover may not reopen the menu until the pointer leaves */
+@media (hover: hover) {
+	.drop.suppress:hover .menu {
+		display: none;
+	}
+	.drop.suppress:hover .menu.open {
+		display: block;
+	}
+}
+
+/*
+ * ---- Phones ----
+ * L1: the whole header is the name slip, a full-width band. The name and nav share the first row (the nav
+ * wraps to its own right-aligned row when they do not fit), and the tagline spans the full width below.
+ * .ident becomes display: contents so its name and tagline join the header's flex rows; layout.ts snaps
+ * the header's height to a grid line. The band and the name fade in like the desktop slip.
+ */
 @media (max-width: 760px) {
 	#site-header {
-		padding: calc(env(safe-area-inset-top, 0px) + 16px) 18px 0;
+		padding: calc(env(safe-area-inset-top, 0px) + 16px) 18px 4px;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 12px;
+		row-gap: 6px;
+		background-color: rgba(var(--panel), 0);
+		transition: background-color 1.2s ease 1.6s;
 	}
-	.name {
-		font-size: 19.5px;
+	body.ready #site-header {
+		background-color: rgba(var(--panel), 0.74);
 	}
 	.ident {
-		margin: -10px 0 0 -12px;
-		padding: 10px 12px 11px;
-		max-width: calc(100vw - 196px);
+		display: contents;
+	}
+	.name {
+		order: 1;
+		font-size: 19.5px;
+		opacity: 0;
+		transition: opacity 1.2s ease 1.6s;
 	}
 	.ident .tag {
+		order: 3;
+		flex: 1 0 100%;
+		margin: 8px 0 0;
 		font-size: 12px;
+		opacity: 0;
+		transition: opacity 1.2s ease 1.6s;
+	}
+	body.ready .name,
+	body.ready .ident .tag {
+		opacity: 1;
 	}
 	#nav {
+		order: 2;
+		margin-left: auto;
+		padding-top: 0;
 		gap: 14px;
+	}
+	/* L6: the hint wraps, centred, within the side margins */
+	#hint {
+		width: max-content;
+		max-width: calc(100vw - 36px);
+		white-space: normal;
+		text-align: center;
 	}
 	#nav > a,
 	.drop > button {
@@ -312,6 +372,14 @@ body.zoomed #touch-switch {
 @media (prefers-reduced-motion: reduce) {
 	.name,
 	#nav {
+		transition: none;
+	}
+}
+
+/* Keep L1's phone band, name and tagline from fading in under reduced motion either */
+@media (prefers-reduced-motion: reduce) and (max-width: 760px) {
+	#site-header,
+	.ident .tag {
 		transition: none;
 	}
 }

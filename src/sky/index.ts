@@ -2,14 +2,14 @@
 import { AUTO_ROTATE_SPEED, HINT_DELAY, READY_DELAY_MS } from "../config/interaction.ts";
 import { PHONE_TOUCH_QUERY } from "../config/layout.ts";
 import { drawBodies } from "./bodies-draw.ts";
-import { updateCamera } from "./camera.ts";
+import { sectionPlacement, updateCamera } from "./camera.ts";
 import { drawAim, drawComets } from "./comets.ts";
 import { getDom } from "./dom.ts";
 import { drawGrid } from "./grid.ts";
 import { initInput } from "./input.ts";
 import { resize } from "./layout.ts";
 import { initMenu } from "./menu.ts";
-import { createObjects, drawObject } from "./objects/index.ts";
+import { createObjects, drawObject, objectExtent } from "./objects/index.ts";
 import { bodyScreen } from "./projection.ts";
 import { createSections } from "./sections.ts";
 import { advance } from "./sim.ts";
@@ -71,6 +71,8 @@ export function boot(): void {
 interface SkyTestHook {
 	sky?: Sky;
 	bodyScreen?: (id: string) => { x: number; y: number; r: number } | null;
+	// Where the open section object sits (px) and how far clicks still count as on it (multiple of r)
+	placement?: () => { x: number; y: number; r: number; ext: number };
 }
 function exposeForTests(sky: Sky): void {
 	const hook = (window as unknown as { __skyTest?: SkyTestHook }).__skyTest;
@@ -80,4 +82,5 @@ function exposeForTests(sky: Sky): void {
 		const b = sky.bodies.find((x) => x.def.id === id);
 		return b ? bodyScreen(sky, b) : null;
 	};
+	hook.placement = () => ({ ...sectionPlacement(sky), ext: objectExtent(sky.animation) });
 }

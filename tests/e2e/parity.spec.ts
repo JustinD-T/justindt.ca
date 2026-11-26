@@ -20,11 +20,8 @@ const SECTION_MS = 3000;
 const VIEWPORTS: { name: string; phone: boolean; options: BrowserContextOptions }[] = [
 	{ name: "1440x900", phone: false, options: { viewport: { width: 1440, height: 900 } } },
 	{ name: "1280x800", phone: false, options: { viewport: { width: 1280, height: 800 } } },
-	{
-		name: "390x844",
-		phone: true,
-		options: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
-	},
+	// The 390×844 phone cases were retired in M1.9: phones use the full-width header band (docs/DECISIONS.md L1),
+	// which changes the landing scale by design. tests/e2e/layout.spec.ts checks phone layouts instead.
 ];
 const THEMES = ["dark", "light"] as const;
 // Landing view, then each body's section (log bodies: Skylark has satellites, CFS the plain sphere)
@@ -70,7 +67,7 @@ for (const vp of VIEWPORTS) {
 		for (const view of VIEWS) {
 			const name = `${vp.name}-${theme}-${view}`;
 			test(`parity ${name}`, async ({ browser }) => {
-				// Below 1100 px the panel puts the record table first (owner ruling), so phone panels are masked
+				// Below 1100 px the panel puts the record table first (owner ruling); masked if a phone case returns
 				const mask = vp.phone && view !== "landing";
 				const a = PNG.sync.read(await capture(browser, vp.options, "prototype", theme, view, mask));
 				const b = PNG.sync.read(await capture(browser, vp.options, "port", theme, view, mask));

@@ -7,6 +7,15 @@ export function closeMenu(dom: SkyDom): void {
 }
 
 export function initMenu(dom: SkyDom): void {
+	const drop = dom.researchButton.closest(".drop");
+	// L5 (docs/DECISIONS.md): once an item is chosen, hover may not reopen the menu until the pointer leaves
+	for (const item of dom.researchMenu.querySelectorAll("a")) {
+		item.addEventListener("click", () => {
+			closeMenu(dom);
+			drop?.classList.add("suppress");
+		});
+	}
+	drop?.addEventListener("pointerleave", () => drop.classList.remove("suppress"));
 	dom.researchButton.addEventListener("click", (e) => {
 		e.stopPropagation();
 		const open = dom.researchMenu.classList.toggle("open");

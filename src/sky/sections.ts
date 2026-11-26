@@ -2,6 +2,7 @@
 // M1 navigates with #hash views like the prototype; M4 replaces the hash handling with router.ts.
 import { DEEP_LINK_DELAY_MS, LOG_SCROLL_DELAY_MS } from "../config/interaction.ts";
 import type { SkyDom } from "./dom.ts";
+import { measureObjectBand } from "./layout.ts";
 import { closeMenu } from "./menu.ts";
 import { resetObjects, type Objects } from "./objects/index.ts";
 import type { Body, Sky } from "./types.ts";
@@ -48,6 +49,8 @@ export function createSections(sky: Sky, dom: SkyDom, objs: Objects): Sections {
 		for (const el of entries) el.classList.toggle("hit", el.id === ENTRY_PREFIX + id);
 		dom.panel.classList.add("open");
 		dom.panel.scrollTop = 0;
+		// on phones the bottom sheet height depends on this section, and the object sits above it
+		measureObjectBand(sky, dom);
 		if (isLog && id !== entryIds[0]) {
 			const el = document.getElementById(ENTRY_PREFIX + id);
 			if (el)

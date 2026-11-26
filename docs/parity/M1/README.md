@@ -16,3 +16,5 @@ On the 390×844 phone, section screenshots mask the panel, because below 1100 px
 Every case is pixel-identical, so the contact sheets in this folder show the port only. The prototype frames are the same pixels. Each sheet tiles the nine views in this order: landing, About, Faint meteors, Quantum subradiance, Contrail winds, Planetary defence, CV, Logbook via Skylark (satellites), Logbook via CFS (sphere).
 
 To regenerate: `npx playwright test --project=parity`. Full-size prototype, port, and diff images are written to `test-results/parity/<case>/`.
+
+**Update after M1.9 (2026-11-26):** the 390×844 phone cases were retired from the parity test. Phones now use the full-width header band (docs/DECISIONS.md L1), which changes the phone landing scale by design. Phone and tablet layouts are covered by the geometric suite in `tests/e2e/layout.spec.ts` instead. The 1440×900 and 1280×800 cases still run and are still pixel-identical. The phone rows above record the faithful port before M1.9.

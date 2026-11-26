@@ -42,7 +42,25 @@ Owner rulings and agent reasoning that are not obvious from the code. Newest las
 
 ## Layout deviations from the prototype
 
-(None implemented yet. Each fix is logged here when it lands.)
+### M1.9 (2026-11-26): what changed, where, and why
+
+Found by surveying the port at 320×568, 360×640, 375×667, 390×844, 430×932, 844×390 (landscape phone), 768×1024, 1024×768, 1024×1366, 800×600, 1280×720, 1366×768, 1920×1080, and 2560×1440. Every fix applies only where the layout actually breaks, so 1280×800 and 1440×900 stay pixel-identical to the prototype (the parity test still enforces this).
+
+**Verification.** `tests/e2e/layout.spec.ts` checks 20 sizes from 320×568 to 2560×1440, including touch tablets and landscape phones, in the landing view and two sections. Run against the code from before M1.9, the same suite fails 30 of its 61 tests (every phone, tablet, and landscape section, the 320, 360, and 768 landings, and the menu), so it really does catch these problems. The phone parity cases were retired, as planned (see docs/parity/M1/README.md).
+
+**Removed:** `SLIP_PAD_RIGHT_PHONE` (the phone band replaces the phone slip). **Added:** `PANEL_SLIP_GAP`, `OBJECT_BAND_GAP`, and `SHORT_MAX_HEIGHT` in `src/config/layout.ts`. **Tooling note:** Astro 7 allows only one `astro preview` per project. A stray preview server blocks the e2e web server; stop it with `npx astro preview stop`.
+
+| # | Where | Problem seen | Change |
+|---|---|---|---|
+| L1 | Phones (≤ 760 px) | At 320–360 px the name runs under "About". The slip is a narrow column with the tagline broken over 5–8 lines and a band of empty colour below. The landing system shrinks. | The slip becomes a full-width header band. The name and nav share the first row, and the nav wraps to its own right-aligned row when they don't fit. The tagline spans the full width below. The band's bottom still snaps to a grid line, and its left, top, and right edges are the viewport edges (which are grid lines). |
+| L2 | 761 px to about 1000 px (tablet portrait, small windows) | The slip is capped short of the nav, but the tagline is set to one line, so it spills past the slip and reaches "About". | When the slip is capped, the tagline may wrap inside it. |
+| L3 | Section view wherever the slip and panel overlap horizontally (768–1279 px wide, landscape phones) | The panel's fixed 78 px top lets it cover the tagline. | The panel starts 12 px below the slip's bottom. Its bottom edge stays where it was, so it gets shorter. |
+| L4 | Section object, all layouts | On phones and short screens the object sits under the slip or behind the bottom sheet. | The object is kept within the band between the slip and the footer (wide) or the bottom sheet (phones), 12 px clear of each, moving within that band or shrinking only when the spec's position doesn't fit. |
+| L5 | Hover devices | After a Research item is chosen, CSS hover keeps the menu open over the record table. | Choosing an item closes the menu, and hover can't reopen it until the pointer leaves the dropdown. |
+| L6 | Narrow screens | The desktop hint is one line and overflows below about 400 px. | The hint may wrap, centred, within the screen's side margins. |
+| L7 | 1600 px and wider | The panel grows to 1100–1500 px with a giant empty print and short lines in a wide column. | The panel is capped at 1040 px wide and centred in the space to the right of the object, and the figure is capped at 480 px. |
+| L8 | Phone bottom sheet on short phones | At 568 px tall the 60% sheet leaves only about 100 px for the object. | The sheet's max height is min(60%, the space that leaves at least 160 px between the slip and the sheet). |
+| L9 | Short screens wider than a phone (≤ 500 px tall, such as landscape phones) | In a section the panel is about 200 px tall, because 72 px are kept clear for a footer. | In a section the footer hides, as it already does on phones, and the panel and object use that space. |
 
 ### Planned for M1.6, from the pre-M0 screenshots (1440×900, 1024×768, 390×844)
 

@@ -7,7 +7,13 @@ import {
 	OMEGA_BASE,
 	SEPARATION_GAP_PX,
 } from "../../src/config/physics.ts";
-import { cameraTarget, objectRadius, updateCamera } from "../../src/sky/camera.ts";
+import {
+	cameraTarget,
+	fitInBand,
+	objectRadius,
+	sectionPlacement,
+	updateCamera,
+} from "../../src/sky/camera.ts";
 import { project, unproject, worldR, zAt } from "../../src/sky/projection.ts";
 import { advance, separate } from "../../src/sky/sim.ts";
 import { createSky } from "../../src/sky/state.ts";
@@ -135,5 +141,36 @@ describe("camera", () => {
 	it("sizes the section object for wide screens and phones", () => {
 		expect(objectRadius(createSky({ width: 1440, height: 900 }))).toBeCloseTo(144, 9);
 		expect(objectRadius(createSky({ width: 390, height: 844 }))).toBeCloseTo(71.74, 9);
+	});
+});
+
+describe("section object fit (M1.9 L4)", () => {
+	it("leaves the spec's position alone when it already fits", () => {
+		expect(fitInBand(486, 144, 1.8, 113, 847)).toEqual({ y: 486, r: 144 });
+	});
+
+	it("moves the object down out from under the slip, keeping its size", () => {
+		const f = fitInBand(211, 72, 1.5, 140, 500);
+		expect(f.r).toBe(72);
+		expect(f.y - f.r * 1.5).toBeCloseTo(140, 9);
+	});
+
+	it("shrinks the object only when the band cannot hold it, and centres it", () => {
+		const f = fitInBand(211, 72, 1.8, 120, 300);
+		expect(f.r * 1.8 * 2).toBeCloseTo(180, 9);
+		expect(f.y).toBeCloseTo(210, 9);
+	});
+
+	it("uses the band in the camera target, so the camera and the click-off test agree", () => {
+		const sky = createSky({ entry: false, width: 390, height: 844 });
+		Object.assign(sky.view, { objTop: 150, objBottom: 330 });
+		sky.mode = "zoom";
+		sky.sel = sky.bodies[1]!;
+		sky.animation = "meteors";
+		const p = sectionPlacement(sky);
+		expect(cameraTarget(sky).oy).toBe(p.y);
+		expect(objectRadius(sky)).toBe(p.r);
+		expect(p.y - p.r * 1.5).toBeGreaterThanOrEqual(150 - 1e-9);
+		expect(p.y + p.r * 1.5).toBeLessThanOrEqual(330 + 1e-9);
 	});
 });

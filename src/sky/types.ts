@@ -81,6 +81,9 @@ export interface View {
 	// Landing camera centre (px)
 	landOx: number;
 	landOy: number;
+	// Vertical band the section object must stay within: below the slip, above the footer or bottom sheet (px)
+	objTop: number;
+	objBottom: number;
 	grid: Grid | null;
 	knock: Knockout[];
 }

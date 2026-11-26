@@ -41,6 +41,8 @@ export function createSky(opts: SkyOptions = {}): Sky {
 			baseS: opts.baseS ?? 1,
 			landOx: 0,
 			landOy: 0,
+			objTop: 0,
+			objBottom: opts.height ?? 0,
 			grid: null,
 			knock: [],
 		},

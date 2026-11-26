@@ -14,6 +14,7 @@ import {
 	LANDING_HEIGHT_FRACTION,
 	LANDING_WIDTH_FRACTION,
 	PHONE_MAX_WIDTH,
+	SHORT_MAX_HEIGHT,
 	SLIP_NAV_GAP,
 	SLIP_SNAP_SLACK,
 } from "../config/layout.ts";
@@ -94,7 +95,8 @@ export function drawGrid(ctx: CanvasRenderingContext2D, sky: Sky): void {
 	ctx.save();
 	ctx.beginPath();
 	ctx.rect(0, 0, W, H);
-	const hideFooter = sky.mode === "zoom" && W <= PHONE_MAX_WIDTH;
+	// the footer is hidden in a section on phones and short landscape screens
+	const hideFooter = sky.mode === "zoom" && (W <= PHONE_MAX_WIDTH || H <= SHORT_MAX_HEIGHT);
 	for (const k of sky.view.knock) {
 		if (k.footer && hideFooter) continue;
 		ctx.rect(
