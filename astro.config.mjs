@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
+import { remarkRunIn } from "./src/lib/remark-run-in.ts";
 
 const TOKENS_JSON = fileURLToPath(new URL("./design/tokens.json", import.meta.url));
 const same = (/** @type {string} */ a, /** @type {string} */ b) =>
@@ -37,6 +38,10 @@ export default defineConfig({
 		format: "file",
 	},
 	integrations: [tokensWatcher],
+	// content/ bodies: "## Heading" + paragraph become run-in paragraphs; HTML comments are dropped
+	markdown: {
+		remarkPlugins: [remarkRunIn],
+	},
 	// Dev server port (Playwright's e2e preview server uses 4322)
 	server: {
 		port: 4321,

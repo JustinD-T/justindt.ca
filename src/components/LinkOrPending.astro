@@ -1,0 +1,34 @@
+---
+// A link, or (while its URL is TBA or its file is missing) the label as plain text followed by the muted
+// "Coming soon" label, so nothing unfinished ever becomes a dead link (docs/03-CONTENT.md).
+interface Props {
+	label: string;
+	url: string | undefined;
+	tbaLabel: string;
+	tbaTitle: string;
+	// keep grid lines off this text (header and footer items)
+	knockout?: boolean;
+}
+const { label, url, tbaLabel, tbaTitle, knockout = false } = Astro.props;
+const external = url !== undefined && /^https?:/.test(url);
+const ko = knockout ? { "data-grid-knockout": "" } : {};
+---
+
+{url !== undefined ? (
+	external ? (
+		<a href={url} target="_blank" rel="noopener" {...ko}>
+			{label}
+		</a>
+	) : (
+		<a href={url} {...ko}>
+			{label}
+		</a>
+	)
+) : (
+	<span class="pending" {...ko}>
+		{label}{" "}
+		<span class="tba" title={tbaTitle}>
+			{tbaLabel}
+		</span>
+	</span>
+)}

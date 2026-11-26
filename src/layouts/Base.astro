@@ -1,7 +1,7 @@
 ---
 // HTML shell shared by every page: canvas, header (name slip + nav), idle hint, phone switch, panel slot, footer,
 // the #sky-text JSON the canvas reads, and the canvas boot script.
-// Colours come from tokens.css, generated from design/tokens.json. Text comes from src/sky/temp-text.ts until M3.
+// All text comes from content/ (src/lib/content.ts); all colours from tokens.css (design/tokens.json).
 import "../styles/fonts.css";
 import "../styles/tokens.css";
 import "../styles/base.css";
@@ -12,36 +12,29 @@ import NameSlip from "../components/NameSlip.astro";
 import Nav from "../components/Nav.astro";
 import TouchSwitch from "../components/TouchSwitch.astro";
 import { BODIES } from "../config/bodies.ts";
-import type { SkyText } from "../sky/text.ts";
+import { loadContent } from "../lib/content.ts";
 import { THEME_STORAGE_KEY } from "../sky/theme.ts";
-import { TEMP_LOGBOOK, TEMP_RESEARCH_ORDER, TEMP_SECTIONS, TEMP_SITE as S } from "../sky/temp-text.ts";
 
 interface Props {
 	title: string;
 }
 const { title } = Astro.props;
+const c = await loadContent();
+const S = c.site;
 
-// M1 navigation is by #hash, as in the prototype (M4 switches to real URLs)
+// M1–M3 navigation is by #hash, as in the prototype (M4 switches to real URLs)
 const href = (id: string) => `#${id}`;
 const firstLogBody = BODIES.find((b) => b.type === "log");
 
-const research = TEMP_RESEARCH_ORDER.map((id) => {
-	const s = TEMP_SECTIONS.find((x) => x.id === id)!;
-	const body = BODIES.find((b) => b.id === id)!;
-	return { title: s.title, designation: s.designation, href: href(id), ink: body.ink };
-});
+const research = c.research.map((s) => ({
+	title: s.title,
+	designation: s.designation,
+	href: href(s.body.id),
+	ink: s.body.ink,
+}));
 
-const bodies: Record<string, { name: string; designation: string }> = {};
-for (const s of TEMP_SECTIONS) bodies[s.id] = { name: s.hoverName, designation: s.designation };
-for (const e of TEMP_LOGBOOK.entries) {
-	if (e.hoverName && e.designation) bodies[e.id] = { name: e.hoverName, designation: e.designation };
-}
-const skyText: SkyText = {
-	bodies,
-	hints: { desktop: S.hintDesktop, touchPull: S.hintTouchPull, touchThrow: S.hintTouchThrow },
-};
 // "<" is escaped so the JSON can never close its script tag
-const skyTextJson = JSON.stringify(skyText).replace(/</g, "\\u003c");
+const skyTextJson = JSON.stringify(c.skyText).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -60,35 +53,37 @@ const skyTextJson = JSON.stringify(skyText).replace(/</g, "\\u003c");
 		<title>{title}</title>
 	</head>
 	<body>
-		<canvas id="sky" aria-label={S.canvasLabel}></canvas>
+		<canvas id="sky" aria-label={S.canvas_label}></canvas>
 
 		<header id="site-header">
 			<NameSlip
 				name={S.name}
-				taglinePrimary={S.taglinePrimary}
-				taglineSecondary={S.taglineSecondary}
+				taglinePrimary={S.tagline_primary}
+				taglineSecondary={S.tagline_secondary}
 				homeHref={href("sky")}
 			/>
 			<Nav
-				label={S.navLabel}
-				about={{ label: S.navAbout, href: href("about") }}
-				researchLabel={S.navResearch}
+				label={S.nav_label}
+				about={{ label: S.nav_about, href: href("about") }}
+				researchLabel={S.nav_research}
 				research={research}
-				cv={{ label: S.navCv, href: href("cv") }}
-				logbook={{ label: S.navLogbook, href: href(firstLogBody?.id ?? "") }}
+				cv={{ label: S.nav_cv, href: href("cv") }}
+				logbook={{ label: S.nav_logbook, href: href(firstLogBody?.id ?? "") }}
 			/>
 		</header>
 
-		<div id="hint">{S.hintDesktop}</div>
-		<TouchSwitch label={S.touchSwitchLabel} gravity={S.touchGravity} comet={S.touchComet} />
+		<div id="hint">{S.hint_desktop}</div>
+		<TouchSwitch label={S.touch_switch_label} gravity={S.touch_gravity} comet={S.touch_comet} />
 
 		<slot />
 
 		<Footer
-			photography={{ label: S.footerPhotographyLabel, url: S.footerPhotographyUrl }}
-			links={[...S.footerLinks]}
-			themeToLight={S.themeToLight}
-			themeToDark={S.themeToDark}
+			photography={c.photography}
+			links={c.footerLinks}
+			themeToLight={S.theme_to_light}
+			themeToDark={S.theme_to_dark}
+			tbaLabel={S.tba_label}
+			tbaTitle={S.tba_title}
 		/>
 
 		<script type="application/json" id="sky-text" is:inline set:html={skyTextJson} />

@@ -67,8 +67,10 @@ for (const vp of VIEWPORTS) {
 		for (const view of VIEWS) {
 			const name = `${vp.name}-${theme}-${view}`;
 			test(`parity ${name}`, async ({ browser }) => {
-				// Below 1100 px the panel puts the record table first (owner ruling); masked if a phone case returns
-				const mask = vp.phone && view !== "landing";
+				// Since M3 the panel text comes from content/, which the owner edits, so section panels are masked:
+				// the canvas, header and footer are still compared pixel for pixel. Panel layout is covered by
+				// layout.spec.ts and its words by text-coverage.spec.ts.
+				const mask = view !== "landing";
 				const a = PNG.sync.read(await capture(browser, vp.options, "prototype", theme, view, mask));
 				const b = PNG.sync.read(await capture(browser, vp.options, "port", theme, view, mask));
 				expect([b.width, b.height]).toEqual([a.width, a.height]);

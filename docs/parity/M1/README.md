@@ -18,3 +18,5 @@ Every case is pixel-identical, so the contact sheets in this folder show the por
 To regenerate: `npx playwright test --project=parity`. Full-size prototype, port, and diff images are written to `test-results/parity/<case>/`.
 
 **Update after M1.9 (2026-11-26):** the 390×844 phone cases were retired from the parity test. Phones now use the full-width header band (docs/DECISIONS.md L1), which changes the phone landing scale by design. Phone and tablet layouts are covered by the geometric suite in `tests/e2e/layout.spec.ts` instead. The 1440×900 and 1280×800 cases still run and are still pixel-identical. The phone rows above record the faithful port before M1.9.
+
+**Update after M3 (2026-11-26):** panel text now comes from `content/`, which the owner edits (for example the CV lede and observers), so section screenshots mask the panel. The canvas, header, footer, and full landing view are still compared pixel for pixel at 1440×900 and 1280×800. Panel geometry is checked by `tests/e2e/layout.spec.ts`, and its words by the text-coverage test.

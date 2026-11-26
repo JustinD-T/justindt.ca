@@ -49,10 +49,10 @@ Goal: the landing page and section zooms behave exactly like the prototype, spli
 
 ## M3. Content pipeline
 
-- [ ] M3.1 Content collections and strict Zod schemas for every file in `content/` (see `03-CONTENT.md`).
-- [ ] M3.2 `lib/content.ts`: typed loader, body-to-content cross-check, and the `#sky-text` JSON for the canvas.
-- [ ] M3.3 Run-in paragraph rendering for markdown bodies; outputs sentence; figure prefix.
-- [ ] M3.4 Replace every temporary string; delete `temp-text.ts`.
+- [x] M3.1 Content collections and strict Zod schemas for every file in `content/` (see `03-CONTENT.md`).
+- [x] M3.2 `lib/content.ts`: typed loader, body-to-content cross-check, and the `#sky-text` JSON for the canvas.
+- [x] M3.3 Run-in paragraph rendering for markdown bodies; outputs sentence; figure prefix.
+- [x] M3.4 Replace every temporary string; delete `temp-text.ts`.
 - [ ] M3.5 Text-coverage Playwright test and the component literal-text lint (see `03-CONTENT.md`), both in CI.
 - [ ] M3.6 TBA handling from `03-CONTENT.md`: TBA-aware schemas, plain-text rendering with the Coming-soon label, missing-file detection, `npm run tba` report, `TBA_STRICT` launch gate, and the internal link-check test.
 - [ ] M3.7 Prove maintainability: add a temporary fifth research file and body entry, confirm it appears in the dropdown, on the landing page, and as a page, then remove it.

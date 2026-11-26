@@ -190,6 +190,15 @@ body.ready #nav {
 #site-footer a:hover {
 	color: rgb(var(--ink));
 }
+/* An unfinished link: its label as plain text, then the muted "Coming soon" label (docs/03-CONTENT.md) */
+#site-footer .pending {
+	pointer-events: auto;
+}
+.tba {
+	margin-left: 0.4em;
+	opacity: 0.7;
+	font-style: italic;
+}
 #site-footer .links {
 	display: flex;
 	gap: 18px;

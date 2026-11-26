@@ -1,14 +1,16 @@
 ---
-// A mounted 4:3 print with its caption. Shows a flat ink-tinted placeholder until an image is provided.
+// A mounted 4:3 print with its caption. Shows the image when content provides one (alt text from the caption),
+// otherwise a flat ink-tinted placeholder print.
 interface Props {
 	prefix: string;
 	caption: string;
+	image?: string | undefined;
 }
-const { prefix, caption } = Astro.props;
+const { prefix, caption, image } = Astro.props;
 ---
 
 <figure class="plate">
-	<div class="print"></div>
+	<div class="print">{image && <img src={image} alt={caption} loading="lazy" decoding="async" />}</div>
 	<figcaption>
 		{prefix} {caption}
 	</figcaption>

@@ -27,6 +27,7 @@ interface Props {
 	outputs: string[];
 	tools?: string | undefined;
 	figureCaption: string;
+	figureImage?: string | undefined;
 	hidden?: boolean;
 }
 const p = Astro.props;
@@ -50,7 +51,7 @@ const p = Astro.props;
 		<div class="main">
 			<p class="lede">{p.lede}</p>
 			<slot />
-			<Figure prefix={p.labels.figurePrefix} caption={p.figureCaption} />
+			<Figure prefix={p.labels.figurePrefix} caption={p.figureCaption} image={p.figureImage} />
 		</div>
 		<div class="notes">
 			{p.outputs.length > 0 && (

@@ -1,37 +1,29 @@
 ---
 // Footer: photography link bottom-left; email, LinkedIn, GitHub and the theme toggle bottom-right.
 // The toggle holds both labels and CSS shows the one for the current mode, so it never flashes the wrong text.
+import LinkOrPending from "./LinkOrPending.astro";
+
 export interface FooterLink {
 	label: string;
-	url: string;
+	url: string | undefined;
 }
 interface Props {
 	photography: FooterLink;
 	links: FooterLink[];
-	// Label shown while the site is dark / light
 	themeToLight: string;
 	themeToDark: string;
+	tbaLabel: string;
+	tbaTitle: string;
 }
-const { photography, links, themeToLight, themeToDark } = Astro.props;
-const external = (url: string) => /^https?:/.test(url);
+const { photography, links, themeToLight, themeToDark, tbaLabel, tbaTitle } = Astro.props;
 ---
 
 <footer id="site-footer">
-	<a href={photography.url} data-grid-knockout>
-		{photography.label}
-	</a>
+	<LinkOrPending {...photography} tbaLabel={tbaLabel} tbaTitle={tbaTitle} knockout />
 	<span class="links">
-		{links.map((l) =>
-			external(l.url) ? (
-				<a href={l.url} target="_blank" rel="noopener" data-grid-knockout>
-					{l.label}
-				</a>
-			) : (
-				<a href={l.url} data-grid-knockout>
-					{l.label}
-				</a>
-			),
-		)}
+		{links.map((l) => (
+			<LinkOrPending {...l} tbaLabel={tbaLabel} tbaTitle={tbaTitle} knockout />
+		))}
 		<button class="theme" id="theme-button" type="button" data-grid-knockout>
 			<span class="when-dark">{themeToLight}</span>
 			<span class="when-light">{themeToDark}</span>
