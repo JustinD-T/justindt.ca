@@ -99,6 +99,11 @@ These are not in the original spec. The owner asked for them, so they are in sco
 - **Landing URL.** The prototype's landing hash was `#sky`; the landing URL is now `/`.
 - **Tests open sections in place.** `tests/e2e/support/routes.ts` reads the URLs from `content/` and clicks a real link, so parity, layout, text coverage and interaction tests go through the router. Parity is still pixel-identical (36 desktop cases): the router changes no frame or random-number order.
 
+## 2026-11-26: after M4 (owner)
+
+- **Domain and host.** The owner gave the domain, `justindt.ca`, and will set up GitHub Pages and the custom domain themselves (M7). `site_url` is set to `https://justindt.ca`, so canonical links, `og:url`, the preview image tags and the sitemap are now live in the build. The site is served from the domain root, so Astro's `base` stays `/`. No `CNAME` file or Pages workflow was added: that is M7 host configuration, which the owner is handling.
+- **Continue to M5.** The owner said to continue after M4.
+
 ## Layout deviations from the prototype
 
 ### M1.9 (2026-11-26): what changed, where, and why

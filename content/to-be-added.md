@@ -49,5 +49,5 @@
 
 ## Launch
 
-- [ ] Hosting provider (Netlify, Cloudflare Pages, or GitHub Pages)
-- [ ] Domain name. Where: `site.md` → `site_url` (replace `TBA` with the address, e.g. `https://example.com`). Until then link previews show no image, and pages have no canonical address or sitemap entries.
+- [x] Hosting provider: GitHub Pages (the owner configures it, M7)
+- [x] Domain name: justindt.ca, set in `site.md` → `site_url` (the owner points it at GitHub Pages, M7)
