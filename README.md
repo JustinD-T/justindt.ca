@@ -48,4 +48,15 @@ npm run test:e2e:install    # one-time: download the Chromium build Playwright u
 | `docs/DECISIONS.md`                     | Owner rulings and the reasons behind non-obvious choices                 |
 | `CLAUDE.md`                             | Rules for the coding agent                                               |
 
-More sections (switching palettes, adding a research project, adding a figure image, deploying) are added as those features land.
+## Changing colours
+
+Every colour on the site, in the page and in the animation, comes from `design/tokens.json`. Nothing in `src/` contains a colour; `npm run check` fails if one sneaks in.
+
+- **Tweak a colour:** edit its value (for example `palettes.violet.dark.wmg`) and save. With `npm run dev` running, the page updates immediately; otherwise `npm run build` picks it up.
+- **Switch palettes:** set `activePalette` to `"baltic"` or `"khaki"` and save. To go back, set it to `"violet"`. As the note in `tokens.json` says, those two palettes predate the final tuning of the bodies and research inks, so check them in both modes before using one.
+- **Make a new palette:** copy a palette block, give it a new name, fill in every role for both `light` and `dark`, and point `activePalette` at it.
+- **If something is missing,** the build stops with a message naming the palette, mode and role, for example `palettes.violet.dark.pha is missing`.
+
+Screenshots of the site in the `baltic` palette, taken to prove the switch works, are in `docs/palettes/`.
+
+More sections (adding a research project, adding a figure image, deploying) are added as those features land.

@@ -41,7 +41,7 @@ Goal: the landing page and section zooms behave exactly like the prototype, spli
 - [x] M2.2 Replace every temporary colour with token variables; delete `temp-colors.css`.
 - [x] M2.3 Add a check (in `npm run check`) that fails if any hex, `rgb(`, `hsl(`, or named colour appears in `src/` outside `tokens.css`.
 - [x] M2.4 Dark default with no flash (spec section 9); toggle stored under `orbit-theme`.
-- [ ] M2.5 Prove maintainability: switch `activePalette` to `baltic`, rebuild, screenshot, switch back. Document the steps in the README.
+- [x] M2.5 Prove maintainability: switch `activePalette` to `baltic`, rebuild, screenshot, switch back. Document the steps in the README.
 
 **Done when:** changing a value in `tokens.json` is the only way colours change, and the colour check passes.
 
