@@ -204,6 +204,11 @@ body.ready #nav {
 	cursor: pointer;
 	border-bottom: 1px solid rgba(var(--ink), 0.25);
 }
+/* The toggle names the mode it switches to: "Light mode" while dark, "Dark mode" while light */
+html.mode-dark #site-footer .when-light,
+html.mode-light #site-footer .when-dark {
+	display: none;
+}
 #site-footer button.theme:hover {
 	color: rgb(var(--ink));
 }

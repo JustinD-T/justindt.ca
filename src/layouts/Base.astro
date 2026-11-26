@@ -13,6 +13,7 @@ import Nav from "../components/Nav.astro";
 import TouchSwitch from "../components/TouchSwitch.astro";
 import { BODIES } from "../config/bodies.ts";
 import type { SkyText } from "../sky/text.ts";
+import { THEME_STORAGE_KEY } from "../sky/theme.ts";
 import { TEMP_LOGBOOK, TEMP_RESEARCH_ORDER, TEMP_SECTIONS, TEMP_SITE as S } from "../sky/temp-text.ts";
 
 interface Props {
@@ -38,7 +39,6 @@ for (const e of TEMP_LOGBOOK.entries) {
 const skyText: SkyText = {
 	bodies,
 	hints: { desktop: S.hintDesktop, touchPull: S.hintTouchPull, touchThrow: S.hintTouchThrow },
-	theme: { toLight: S.themeToLight, toDark: S.themeToDark },
 };
 // "<" is escaped so the JSON can never close its script tag
 const skyTextJson = JSON.stringify(skyText).replace(/</g, "\\u003c");
@@ -49,6 +49,14 @@ const skyTextJson = JSON.stringify(skyText).replace(/</g, "\\u003c");
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		{/* Dark is the default in the HTML; a stored "light" choice is applied here, before first paint, so there is no flash */}
+		<script is:inline define:vars={{ key: THEME_STORAGE_KEY }}>
+			try {
+				if (localStorage.getItem(key) === "light") document.documentElement.className = "mode-light";
+			} catch {
+				// storage blocked (private mode, sandbox): stay dark
+			}
+		</script>
 		<title>{title}</title>
 	</head>
 	<body>
@@ -79,7 +87,8 @@ const skyTextJson = JSON.stringify(skyText).replace(/</g, "\\u003c");
 		<Footer
 			photography={{ label: S.footerPhotographyLabel, url: S.footerPhotographyUrl }}
 			links={[...S.footerLinks]}
-			themeLabel={S.themeToLight}
+			themeToLight={S.themeToLight}
+			themeToDark={S.themeToDark}
 		/>
 
 		<script type="application/json" id="sky-text" is:inline set:html={skyTextJson} />

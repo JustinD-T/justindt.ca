@@ -7,7 +7,7 @@ import { drawAim, drawComets } from "./comets.ts";
 import { getDom } from "./dom.ts";
 import { drawGrid } from "./grid.ts";
 import { initInput } from "./input.ts";
-import { resize } from "./layout.ts";
+import { layout, resize } from "./layout.ts";
 import { initMenu } from "./menu.ts";
 import { createObjects, drawObject, objectExtent } from "./objects/index.ts";
 import { bodyScreen } from "./projection.ts";
@@ -25,7 +25,7 @@ export function boot(): void {
 	const text = readSkyText();
 	const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 	const sky = createSky({ reduceMotion, coarse: matchMedia(PHONE_TOUCH_QUERY).matches });
-	initTheme(sky, dom, text);
+	initTheme(sky, dom, () => layout(sky, dom));
 
 	resize(sky, dom, ctx);
 	document.fonts?.ready.then(() => resize(sky, dom, ctx));

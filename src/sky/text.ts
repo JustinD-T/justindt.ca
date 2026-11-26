@@ -10,10 +10,6 @@ export interface SkyText {
 		touchPull: string;
 		touchThrow: string;
 	};
-	theme: {
-		toLight: string;
-		toDark: string;
-	};
 }
 
 export function readSkyText(): SkyText {

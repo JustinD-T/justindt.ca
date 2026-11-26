@@ -1,6 +1,6 @@
 ---
 // Footer: photography link bottom-left; email, LinkedIn, GitHub and the theme toggle bottom-right.
-// The toggle's text is set for the default dark mode; theme.ts swaps it when the mode changes.
+// The toggle holds both labels and CSS shows the one for the current mode, so it never flashes the wrong text.
 export interface FooterLink {
 	label: string;
 	url: string;
@@ -8,9 +8,11 @@ export interface FooterLink {
 interface Props {
 	photography: FooterLink;
 	links: FooterLink[];
-	themeLabel: string;
+	// Label shown while the site is dark / light
+	themeToLight: string;
+	themeToDark: string;
 }
-const { photography, links, themeLabel } = Astro.props;
+const { photography, links, themeToLight, themeToDark } = Astro.props;
 const external = (url: string) => /^https?:/.test(url);
 ---
 
@@ -31,7 +33,8 @@ const external = (url: string) => /^https?:/.test(url);
 			),
 		)}
 		<button class="theme" id="theme-button" type="button" data-grid-knockout>
-			{themeLabel}
+			<span class="when-dark">{themeToLight}</span>
+			<span class="when-light">{themeToDark}</span>
 		</button>
 	</span>
 </footer>

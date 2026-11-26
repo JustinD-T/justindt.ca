@@ -1,7 +1,6 @@
 // Dark-by-default theme with a footer toggle remembered in localStorage (02-SPEC.md section 9),
 // and reading the palette from CSS custom properties whenever the mode changes.
 import type { SkyDom } from "./dom.ts";
-import type { SkyText } from "./text.ts";
 import { BODIES } from "../config/bodies.ts";
 import type { ColorRole, Sky } from "./types.ts";
 
@@ -47,15 +46,15 @@ export function readPaint(sky: Sky): void {
 	p.fontText = cs.getPropertyValue("--font-text").trim();
 }
 
-// Apply the stored choice (dark when none), wire the toggle, and keep the canvas palette in sync
-export function initTheme(sky: Sky, dom: SkyDom, text: SkyText): void {
+// Apply the stored choice (dark when none; the inline head script in Base.astro already did this before
+// first paint), wire the toggle, and keep the canvas palette in sync. The toggle's label switches in CSS.
+export function initTheme(sky: Sky, dom: SkyDom, onChange: () => void): void {
 	let chosen = readStored();
 	const apply = () => {
 		const mode: ThemeMode = chosen ?? "dark";
 		const root = document.documentElement;
 		root.classList.toggle("mode-dark", mode === "dark");
 		root.classList.toggle("mode-light", mode === "light");
-		dom.themeButton.textContent = mode === "dark" ? text.theme.toLight : text.theme.toDark;
 		readPaint(sky);
 	};
 	apply();
@@ -63,5 +62,7 @@ export function initTheme(sky: Sky, dom: SkyDom, text: SkyText): void {
 		chosen = document.documentElement.classList.contains("mode-dark") ? "light" : "dark";
 		store(chosen);
 		apply();
+		// the label's width changed, so the grid knockouts need re-measuring
+		onChange();
 	});
 }
