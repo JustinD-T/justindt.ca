@@ -12,7 +12,10 @@ async function recordClassAtBody(page: Page): Promise<void> {
 		const w = window as unknown as { __classAtBody?: string };
 		new MutationObserver((_, obs) => {
 			if (document.body) {
-				w.__classAtBody = document.documentElement.className;
+				// the mode classes only (html also carries "js", set by the same head script)
+				w.__classAtBody = [...document.documentElement.classList]
+					.filter((c) => c.startsWith("mode-"))
+					.join(" ");
 				obs.disconnect();
 			}
 		}).observe(document, { childList: true, subtree: true });
@@ -37,7 +40,7 @@ test("the toggle switches modes, persists, and applies before first paint on the
 	});
 	await page.goto("/");
 	await page.locator("#theme-button").click();
-	await expect(page.locator("html")).toHaveClass("mode-light");
+	await expect(page.locator("html")).toHaveClass(/(^| )mode-light( |$)/);
 	await expect(page.locator("#theme-button")).toHaveText("Dark mode", { useInnerText: true });
 	expect(await bodyBg(page)).toBe(LIGHT_BG);
 	expect(await page.evaluate(() => localStorage.getItem("orbit-theme"))).toBe("light");
@@ -58,7 +61,7 @@ test("the toggle switches modes, persists, and applies before first paint on the
 	await expect(page.locator("#theme-button")).toHaveText("Dark mode", { useInnerText: true });
 
 	await page.locator("#theme-button").click();
-	await expect(page.locator("html")).toHaveClass("mode-dark");
+	await expect(page.locator("html")).toHaveClass(/(^| )mode-dark( |$)/);
 	expect(await page.evaluate(() => localStorage.getItem("orbit-theme"))).toBe("dark");
 	expect(await bodyBg(page)).toBe(DARK_BG);
 });
@@ -75,8 +78,8 @@ test("blocked storage falls back to dark and the toggle still works for the visi
 		};
 	});
 	await page.goto("/");
-	await expect(page.locator("html")).toHaveClass("mode-dark");
+	await expect(page.locator("html")).toHaveClass(/(^| )mode-dark( |$)/);
 	await page.locator("#theme-button").click();
-	await expect(page.locator("html")).toHaveClass("mode-light");
+	await expect(page.locator("html")).toHaveClass(/(^| )mode-light( |$)/);
 	expect(errors).toEqual([]);
 });

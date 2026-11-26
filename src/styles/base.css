@@ -26,8 +26,11 @@ body {
 	font-family: var(--font-text);
 	font-size: 15px;
 	line-height: 1.55;
-	overflow: hidden;
 	-webkit-font-smoothing: antialiased;
+}
+/* With JavaScript the page is a fixed full-screen scene; without it the page scrolls (nojs.css) */
+html.js body {
+	overflow: hidden;
 }
 #sky {
 	position: fixed;

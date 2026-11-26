@@ -1,0 +1,69 @@
+/*
+ * Without JavaScript (M4.5). The head script sets html.js before first paint, so nothing here applies when
+ * script runs. With no canvas, each page becomes a plain document: the header, the section panel and the
+ * footer flow top to bottom and the page itself scrolls (so /logbook#<id> and #pdf links work natively).
+ * Controls that only work with script are hidden.
+ */
+html:not(.js) body {
+	display: flex;
+	flex-direction: column;
+	height: auto;
+	min-height: 100%;
+}
+html:not(.js) #sky,
+html:not(.js) #hint,
+html:not(.js) #touch-switch,
+html:not(.js) #site-footer button.theme {
+	display: none;
+}
+html:not(.js) #site-header {
+	position: relative;
+}
+html:not(.js) #panel {
+	position: relative;
+	top: auto;
+	right: auto;
+	bottom: auto;
+	left: auto;
+	margin: 28px 28px 40px calc(40vw + 8px);
+	max-height: none;
+	overflow: visible;
+	transform: none;
+}
+/* the landing page's panel is empty */
+html:not(.js) #panel:not(.open) {
+	display: none;
+}
+html:not(.js) #site-footer {
+	position: relative;
+	margin-top: auto;
+	padding-top: 16px;
+}
+/* The Research menu opens on hover or focus everywhere: with no script, a tap focuses the button */
+html:not(.js) .drop:hover .menu,
+html:not(.js) .drop:focus-within .menu {
+	display: block;
+}
+
+@media (max-width: 760px) {
+	html:not(.js) #panel {
+		margin: 16px 12px 24px;
+	}
+	/* there is no canvas to reach the logbook from, so its nav link shows on phones too */
+	html:not(.js) #nav > .t-log {
+		display: inline-block;
+	}
+}
+/* the footer stays visible on section pages (with script it hides behind the bottom sheet) */
+html:not(.js) body.zoomed #site-footer {
+	opacity: 1;
+}
+html:not(.js) body.zoomed #site-footer a {
+	pointer-events: auto;
+}
+/* /logbook#<id> underlines its entry, as the router does with script (.hit in panel.css) */
+html:not(.js) .entry:target .run {
+	text-decoration: underline;
+	text-decoration-color: rgba(var(--ink), 0.5);
+	text-underline-offset: 3px;
+}

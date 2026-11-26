@@ -7,6 +7,7 @@ import "../styles/tokens.css";
 import "../styles/base.css";
 import "../styles/layout.css";
 import "../styles/panel.css";
+import "../styles/nojs.css";
 import Footer from "../components/Footer.astro";
 import NameSlip from "../components/NameSlip.astro";
 import Nav from "../components/Nav.astro";
@@ -46,10 +47,14 @@ const skyRoutesJson = json(c.routes);
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-		{/* Dark is the default in the HTML; a stored "light" choice is applied here, before first paint, so there is no flash */}
+		{/* Before first paint: "js" marks that script runs (styles that hide things until the canvas is ready apply
+			only then, so pages read fine without JavaScript, see nojs.css), and a stored "light" choice replaces the
+			dark default, so there is no flash */}
 		<script is:inline define:vars={{ key: THEME_STORAGE_KEY }}>
+			const root = document.documentElement;
+			root.classList.add("js");
 			try {
-				if (localStorage.getItem(key) === "light") document.documentElement.className = "mode-light";
+				if (localStorage.getItem(key) === "light") root.classList.replace("mode-dark", "mode-light");
 			} catch {
 				// storage blocked (private mode, sandbox): stay dark
 			}
