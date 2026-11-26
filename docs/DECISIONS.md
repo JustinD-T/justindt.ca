@@ -48,6 +48,16 @@ Owner rulings and agent reasoning that are not obvious from the code. Newest las
 - **No-flash toggle label.** The button contains both labels and CSS shows the right one, rather than JavaScript swapping the text after load. The theme toggle re-runs layout, so the grid knockout follows the label's width.
 - **Colour check scope.** It flags hex colours, colour functions whose first argument isn't `var(` or a template substitution, named colours in CSS values and in canvas/DOM style assignments, raw triplet strings, and hand-written triplet variables. Font stacks are exempt. Its unit tests show it would have caught the M1 temporary palette.
 
+## 2026-11-26: M3 notes (agent)
+
+- **Content config path.** Astro 5+ reads collections from `src/content.config.ts`, not the brief's `src/content/config.ts`. Zod 4 comes from `astro/zod`.
+- **Markdown processor.** Astro 7's default Markdown processor (Sätteri) does not run remark plugins, so `@astrojs/markdown-remark` (Astro's own package) is installed for the run-in plugin.
+- **Lint uses Astro's parser.** `npm run text-lint` walks the template AST from `@astrojs/compiler-rs`, so literal text is found even inside `{…}` expressions, without false hits on code.
+- **Parity masks section panels from M3.** The owner now edits panel text, so pixel parity covers the canvas, header, footer, and landing view; the panel's words are covered by the text-coverage test and its geometry by the layout suite.
+- **`nav_label` added to `content/site.md`.** The nav's screen-reader name ("Sections", from the prototype) had no content key.
+- **M3.7 proof.** Added `content/research/zz-temporary.md` (body `tmp`, order 5) and one `bodies.ts` line (reusing the `pha` ink, orbit 300). With no other change, the project appeared fifth in the dropdown, as an eleventh body with its own hover label, and as its own section; all 86 desktop e2e tests and the unit tests passed. Then both were removed and the tree matched HEAD again.
+- **A new body with a new colour** also needs its ink in `design/tokens.json` (both modes) and the ink name added to `InkRole` in `bodies.ts`. The token build names anything missing.
+
 ## Layout deviations from the prototype
 
 ### M1.9 (2026-11-26): what changed, where, and why

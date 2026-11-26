@@ -55,7 +55,7 @@ Goal: the landing page and section zooms behave exactly like the prototype, spli
 - [x] M3.4 Replace every temporary string; delete `temp-text.ts`.
 - [x] M3.5 Text-coverage Playwright test and the component literal-text lint (see `03-CONTENT.md`), both in CI.
 - [x] M3.6 TBA handling from `03-CONTENT.md`: TBA-aware schemas, plain-text rendering with the Coming-soon label, missing-file detection, `npm run tba` report, `TBA_STRICT` launch gate, and the internal link-check test.
-- [ ] M3.7 Prove maintainability: add a temporary fifth research file and body entry, confirm it appears in the dropdown, on the landing page, and as a page, then remove it.
+- [x] M3.7 Prove maintainability: add a temporary fifth research file and body entry, confirm it appears in the dropdown, on the landing page, and as a page, then remove it.
 
 **Done when:** the text-coverage test passes for every route, editing any word in `content/` changes it on the site after a rebuild, and the link check finds no dead internal links while TBA items show as "Coming soon".
 
