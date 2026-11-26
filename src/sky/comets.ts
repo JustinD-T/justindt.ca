@@ -43,6 +43,8 @@ const TAU = 2 * Math.PI;
 
 // Throw a comet from screen point (x0, y0) toward (x1, y1); the oldest is removed beyond MAX_COMETS
 export function spawnComet(sky: Sky, x0: number, y0: number, x1: number, y1: number): void {
+	// comets are off for visitors who prefer reduced motion (02-SPEC.md section 11)
+	if (sky.reduceMotion) return;
 	const a = unproject(sky, x0, y0);
 	const b = unproject(sky, x1, y1);
 	if (sky.comets.length >= MAX_COMETS) sky.comets.shift();

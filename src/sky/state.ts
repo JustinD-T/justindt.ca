@@ -1,6 +1,7 @@
 // Creates the Sky state object. No DOM access, so tests can build one directly.
 import { BODIES, type BodyDef } from "../config/bodies.ts";
 import { INITIAL_TILT } from "../config/interaction.ts";
+import { TIME_SCALE_IDLE, TIME_SCALE_IDLE_REDUCED } from "../config/physics.ts";
 import { initialCamera } from "./camera.ts";
 import { createBodies } from "./sim.ts";
 import type { InkColors, Sky } from "./types.ts";
@@ -64,7 +65,8 @@ export function createSky(opts: SkyOptions = {}): Sky {
 			hazeSprite: null,
 		},
 		t: 0,
-		timeScale: 1,
+		// starts at the idle rate, so reduced motion never begins with a burst of full speed
+		timeScale: reduceMotion ? TIME_SCALE_IDLE_REDUCED : TIME_SCALE_IDLE,
 		hovered: null,
 		mode: "land",
 		sel: null,

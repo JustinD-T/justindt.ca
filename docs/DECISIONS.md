@@ -104,6 +104,21 @@ These are not in the original spec. The owner asked for them, so they are in sco
 - **Domain and host.** The owner gave the domain, `justindt.ca`, and will set up GitHub Pages and the custom domain themselves (M7). `site_url` is set to `https://justindt.ca`, so canonical links, `og:url`, the preview image tags and the sitemap are now live in the build. The site is served from the domain root, so Astro's `base` stays `/`. No `CNAME` file or Pages workflow was added: that is M7 host configuration, which the owner is handling.
 - **Continue to M5.** The owner said to continue after M4.
 
+## 2026-11-26: M5 notes (agent)
+
+- **Reduced motion (M5.1).** As the spec says:
+  - no entry glide;
+  - idle time scale 0.4 (`TIME_SCALE_IDLE_REDUCED`, new in `src/config/physics.ts`). The simulation also starts at that rate rather than easing down from 1;
+  - no auto-rotation of the section object (dragging still turns it);
+  - comets off: dragging never aims, and `spawnComet` refuses.
+
+  Two consequences of comets being off are not spelled out in the spec, so I chose them:
+  - The idle hint stays hidden. Its text ("Drag across empty space to throw a comet") offers something that no longer works, and content has no other hint to show.
+  - The phone's Gravity/Comet switch is hidden, because a touch always pulls.
+
+  The panel fades in place without its 16 px slide. The section zoom itself still eases, since the spec does not ask for it to snap. The preference is read once at boot.
+- **Hidden tab (M5.1).** The frame loop stops scheduling frames while `document.hidden`, and on `visibilitychange` it restarts with the clock reset to "now". So nothing runs in a background tab, and nothing jumps when the tab comes back.
+
 ## Layout deviations from the prototype
 
 ### M1.9 (2026-11-26): what changed, where, and why

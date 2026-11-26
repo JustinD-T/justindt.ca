@@ -240,3 +240,11 @@ dl.elements dd.des {
 		max-height: calc(100% - 90px - var(--panel-shift, 0px));
 	}
 }
+
+/* Reduced motion: the panel fades in place instead of sliding in */
+@media (prefers-reduced-motion: reduce) {
+	#panel,
+	#panel.open {
+		transform: none;
+	}
+}

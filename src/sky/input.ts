@@ -29,6 +29,8 @@ export function initInput(sky: Sky, dom: SkyDom, text: SkyText): void {
 				sky.rotX += (e.clientY - down.ly) * ROTATE_PER_PX;
 			} else if (
 				sky.mode === "land" &&
+				// reduced motion: no comets, so dragging never aims (02-SPEC.md section 11)
+				!sky.reduceMotion &&
 				!down.body &&
 				moved > AIM_START_PX &&
 				(down.mouse || !sky.coarse || sky.touchMode === "throw")

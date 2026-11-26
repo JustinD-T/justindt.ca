@@ -30,6 +30,8 @@ export const MAX_FRAME_DT = 1 / 30;
 export const SUBSTEPS = 3;
 // Time scale when nothing is hovered and no section is open (multiplier)
 export const TIME_SCALE_IDLE = 1;
+// Idle time scale when the visitor prefers reduced motion (02-SPEC.md section 11) (multiplier)
+export const TIME_SCALE_IDLE_REDUCED = 0.4;
 // Time scale while a body is hovered (multiplier)
 export const TIME_SCALE_HOVER = 0.35;
 // Time scale while a section is open (multiplier)

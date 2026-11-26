@@ -51,11 +51,18 @@ export function boot(): void {
 
 	let hintShown: boolean | null = null;
 	let last = performance.now();
+	// The loop stops while the tab is hidden and restarts from "now" when it shows again (spec section 11)
+	let running = false;
 	const frame = (now: number) => {
+		if (document.hidden) {
+			running = false;
+			return;
+		}
 		const raw = advance(sky, (now - last) / 1000);
 		last = now;
 		updateCamera(sky, raw);
-		if (!sky.dragging) sky.rotY += raw * AUTO_ROTATE_SPEED;
+		// reduced motion: the object turns only when dragged
+		if (!sky.dragging && !sky.reduceMotion) sky.rotY += raw * AUTO_ROTATE_SPEED;
 		const { w, h } = sky.view;
 		ctx.clearRect(0, 0, w, h);
 		drawGrid(ctx, sky);
@@ -63,15 +70,23 @@ export function boot(): void {
 		drawBodies(ctx, sky, text.bodies);
 		drawAim(ctx, sky);
 		drawObject(ctx, sky, objs, raw);
-		// idle hint: after a few seconds on the landing view with no pointer movement
-		const show = !sky.hasMoved && sky.t > HINT_DELAY && sky.mode === "land";
+		// idle hint: after a few seconds on the landing view with no pointer movement. Not under reduced motion,
+		// where comets are off and the hint (which offers one) would be wrong.
+		const show = !sky.reduceMotion && !sky.hasMoved && sky.t > HINT_DELAY && sky.mode === "land";
 		if (show !== hintShown) {
 			hintShown = show;
 			dom.hint.style.opacity = show ? "1" : "0";
 		}
 		requestAnimationFrame(frame);
 	};
-	requestAnimationFrame(frame);
+	const start = () => {
+		if (running || document.hidden) return;
+		running = true;
+		last = performance.now();
+		requestAnimationFrame(frame);
+	};
+	document.addEventListener("visibilitychange", start);
+	start();
 	// the name slip and nav fade in (CSS transitions on body.ready); a section page is served already ready
 	if (!inSection) setTimeout(() => document.body.classList.add("ready"), READY_DELAY_MS);
 

@@ -27,6 +27,7 @@ import {
 	SUBSTEPS,
 	TIME_SCALE_HOVER,
 	TIME_SCALE_IDLE,
+	TIME_SCALE_IDLE_REDUCED,
 	TIME_SCALE_RATE,
 	TIME_SCALE_SECTION,
 } from "../config/physics.ts";
@@ -77,7 +78,13 @@ export function createBodies(defs: readonly BodyDef[], entry: boolean): Body[] {
 export function advance(sky: Sky, rawDt: number): number {
 	const raw = Math.min(rawDt, MAX_FRAME_DT);
 	const target =
-		sky.mode === "zoom" ? TIME_SCALE_SECTION : sky.hovered ? TIME_SCALE_HOVER : TIME_SCALE_IDLE;
+		sky.mode === "zoom"
+			? TIME_SCALE_SECTION
+			: sky.hovered
+				? TIME_SCALE_HOVER
+				: sky.reduceMotion
+					? TIME_SCALE_IDLE_REDUCED
+					: TIME_SCALE_IDLE;
 	sky.timeScale = ease(sky.timeScale, target, raw, TIME_SCALE_RATE);
 	sky.t += raw;
 	const dt = (raw * sky.timeScale) / SUBSTEPS;

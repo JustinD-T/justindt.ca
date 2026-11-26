@@ -395,3 +395,11 @@ body.zoomed #touch-switch {
 		transition: none;
 	}
 }
+
+/* Reduced motion turns comets off (02-SPEC.md section 11), so the phone's Gravity/Comet switch has nothing to
+   switch: a touch always pulls */
+@media (prefers-reduced-motion: reduce) {
+	#touch-switch {
+		display: none;
+	}
+}
