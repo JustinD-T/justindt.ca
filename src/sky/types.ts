@@ -58,6 +58,8 @@ export interface Grid {
 	c: number;
 	y0: number;
 	rows: number;
+	// y of the first grid line on screen: partial rows split evenly top and bottom (px)
+	off: number;
 }
 
 export interface Knockout {
