@@ -4,6 +4,8 @@ A static personal academic site. The landing page is a live orbiting system on a
 
 ## Editing the site (owner workflow)
 
+**Start with [GUIDE.md](GUIDE.md):** a one-page guide to editing text, adding objects, and changing colours.
+
 Every word on the site lives in `content/`. Colours live in `design/tokens.json`. You never need to open `src/` for routine edits.
 
 1. Edit a file in `content/` (see `content/README.md` for what each file controls).
