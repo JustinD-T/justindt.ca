@@ -1,0 +1,17 @@
+# Generated or installed
+dist/
+.astro/
+node_modules/
+package-lock.json
+test-results/
+playwright-report/
+src/styles/tokens.css
+
+# Owner-edited files: their hand alignment and comments must never be reformatted
+content/
+design/
+docs/
+CLAUDE.md
+
+# The approved prototype must stay byte-identical
+reference/
