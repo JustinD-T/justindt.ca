@@ -23,7 +23,8 @@
 		"predev": "npm run tokens",
 		"prebuild": "npm run tokens",
 		"colors": "node scripts/check-colors.ts",
-		"text-lint": "node scripts/check-astro-text.ts"
+		"text-lint": "node scripts/check-astro-text.ts",
+		"tba": "node scripts/tba.ts"
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
