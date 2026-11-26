@@ -1,0 +1,21 @@
+---
+// Name slip in the top-left corner: the name (a link to the landing view) and two tagline lines.
+// layout.ts snaps the slip's right and bottom edges to grid lines at runtime.
+interface Props {
+	name: string;
+	taglinePrimary: string;
+	taglineSecondary: string;
+	homeHref: string;
+}
+const { name, taglinePrimary, taglineSecondary, homeHref } = Astro.props;
+---
+
+<div class="ident" id="slip">
+	<a class="name" href={homeHref}>
+		{name}
+	</a>
+	<p class="tag">
+		<span class="t1">{taglinePrimary}</span>
+		<span class="t2">{taglineSecondary}</span>
+	</p>
+</div>

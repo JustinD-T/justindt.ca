@@ -1,0 +1,58 @@
+---
+// Top-right navigation: About, Research (dropdown), CV, Logbook (hidden on phones).
+// Every top-level item opts into grid knockouts so grid lines never cross its text.
+export interface NavLink {
+	label: string;
+	href: string;
+}
+export interface ResearchItem {
+	title: string;
+	designation: string;
+	href: string;
+	// Ink role from src/config/bodies.ts, used for the swatch
+	ink: string;
+}
+interface Props {
+	label: string;
+	about: NavLink;
+	researchLabel: string;
+	research: ResearchItem[];
+	cv: NavLink;
+	logbook: NavLink;
+}
+const { label, about, researchLabel, research, cv, logbook } = Astro.props;
+---
+
+<nav id="nav" aria-label={label}>
+	<a class="t-about" href={about.href} data-grid-knockout>
+		{about.label}
+	</a>
+	<div class="drop">
+		<button
+			class="t-research"
+			id="research-button"
+			type="button"
+			aria-expanded="false"
+			aria-haspopup="true"
+			aria-controls="research-menu"
+			data-grid-knockout
+		>
+			{researchLabel}
+		</button>
+		<div class="menu" id="research-menu">
+			<div class="menu-inner">
+				{research.map((item) => (
+					<a href={item.href} style={`--c: var(--${item.ink})`}>
+						{item.title} <small>{item.designation}</small>
+					</a>
+				))}
+			</div>
+		</div>
+	</div>
+	<a class="t-cv" href={cv.href} data-grid-knockout>
+		{cv.label}
+	</a>
+	<a class="t-log" href={logbook.href} data-grid-knockout>
+		{logbook.label}
+	</a>
+</nav>

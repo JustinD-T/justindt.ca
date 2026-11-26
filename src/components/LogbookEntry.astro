@@ -1,0 +1,20 @@
+---
+// One logbook entry, set like a resume line: title and dates, role in italics, one line of detail.
+interface Props {
+	id: string;
+	title: string;
+	dates: string;
+	role: string;
+	text: string;
+}
+const { id, title, dates, role, text } = Astro.props;
+---
+
+<div class="entry" id={`log-${id}`}>
+	<div class="row">
+		<span class="run">{title}</span>
+		<span class="when">{dates}</span>
+	</div>
+	<div class="role">{role}</div>
+	<p>{text}</p>
+</div>

@@ -1,0 +1,15 @@
+---
+// A mounted 4:3 print with its caption. Shows a flat ink-tinted placeholder until an image is provided.
+interface Props {
+	prefix: string;
+	caption: string;
+}
+const { prefix, caption } = Astro.props;
+---
+
+<figure class="plate">
+	<div class="print"></div>
+	<figcaption>
+		{prefix} {caption}
+	</figcaption>
+</figure>

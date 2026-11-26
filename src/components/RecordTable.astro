@@ -1,0 +1,40 @@
+---
+// The plate record: Designation (in the section's ink), Discovered, Class, and the optional Subclass and Observers.
+export interface RecordLabels {
+	designation: string;
+	discovered: string;
+	class: string;
+	subclass: string;
+	observers: string;
+}
+interface Props {
+	labels: RecordLabels;
+	designation: string;
+	discovered: string;
+	cls: string;
+	subclass?: string | undefined;
+	observers?: string | undefined;
+}
+const { labels, designation, discovered, cls, subclass, observers } = Astro.props;
+---
+
+<dl class="elements record">
+	<dt>{labels.designation}</dt>
+	<dd class="des">{designation}</dd>
+	<dt>{labels.discovered}</dt>
+	<dd>{discovered}</dd>
+	<dt>{labels.class}</dt>
+	<dd>{cls}</dd>
+	{subclass && (
+		<>
+			<dt>{labels.subclass}</dt>
+			<dd>{subclass}</dd>
+		</>
+	)}
+	{observers && (
+		<>
+			<dt>{labels.observers}</dt>
+			<dd>{observers}</dd>
+		</>
+	)}
+</dl>

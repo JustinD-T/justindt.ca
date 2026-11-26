@@ -1,0 +1,18 @@
+---
+// Phone-only Gravity/Comet switch (shown by CSS for coarse pointers at phone width).
+interface Props {
+	label: string;
+	gravity: string;
+	comet: string;
+}
+const { label, gravity, comet } = Astro.props;
+---
+
+<div id="touch-switch" role="group" aria-label={label}>
+	<button type="button" data-mode="pull" aria-pressed="true">
+		{gravity}
+	</button>
+	<button type="button" data-mode="throw" aria-pressed="false">
+		{comet}
+	</button>
+</div>

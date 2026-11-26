@@ -1,0 +1,317 @@
+/*
+ * Header (name slip, nav, Research dropdown), footer, idle hint, and the phone touch switch.
+ * Phone breakpoint: 760px, matching PHONE_MAX_WIDTH in src/config/layout.ts.
+ * Nav items are links styled exactly like the prototype's buttons (inline-block, inherited font).
+ */
+
+/* ---- Header ---- */
+#site-header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	padding: calc(env(safe-area-inset-top, 0px) + 22px) 28px 0;
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	pointer-events: none;
+	z-index: 7;
+}
+#site-header > * {
+	pointer-events: auto;
+}
+
+/* Name slip: one panel-coloured block; layout.ts snaps its edges to grid lines */
+.ident {
+	margin: -12px 0 0 -16px;
+	padding: 12px 16px 13px;
+	max-width: 560px;
+	background: rgba(var(--panel), 0.74);
+	opacity: 0;
+	transition: opacity 1.2s ease 1.6s;
+}
+.name {
+	display: inline-block;
+	font-family: "Old Standard TT", "Bodoni 72", Didot, Georgia, serif;
+	font-size: 34px;
+	line-height: 1;
+	text-align: left;
+	white-space: nowrap;
+	color: inherit;
+	text-decoration: none;
+	cursor: pointer;
+}
+.ident .tag {
+	margin: 5px 0 0;
+	font-size: 14px;
+	line-height: 1.38;
+}
+/* first line: who and where, at full ink; second line: what I do, quieter */
+.ident .tag span {
+	display: block;
+}
+@media (min-width: 761px) {
+	.ident .tag span {
+		white-space: nowrap;
+	}
+}
+.ident .tag .t1 {
+	color: rgb(var(--ink));
+	font-weight: 500;
+}
+.ident .tag .t2 {
+	color: rgba(var(--ink), 0.72);
+	margin-top: 1px;
+}
+body.ready .ident,
+body.ready #nav {
+	opacity: 1;
+}
+
+/* ---- Nav ---- */
+#nav {
+	display: flex;
+	gap: 24px;
+	padding-top: 3px;
+	opacity: 0;
+	transition: opacity 1.2s ease 2s;
+}
+#nav > a,
+.drop > button {
+	display: inline-block;
+	font: inherit;
+	font-size: 14px;
+	color: rgba(var(--ink), 0.72);
+	text-decoration: none;
+	background: none;
+	border: 0;
+	padding: 4px 0;
+	cursor: pointer;
+}
+#nav > a:hover,
+.drop > button:hover,
+.drop > button[aria-expanded="true"] {
+	color: rgb(var(--ink));
+}
+/* 1 px underline in each section's colour */
+.t-about {
+	box-shadow: inset 0 -1px 0 rgba(var(--about), 0.6);
+}
+.t-research {
+	box-shadow: inset 0 -1px 0 rgba(var(--ink), 0.35);
+}
+.t-cv {
+	box-shadow: inset 0 -1px 0 rgba(var(--cv), 0.7);
+}
+.t-log {
+	box-shadow: inset 0 -1px 0 rgba(var(--log), 0.7);
+}
+
+/* ---- Research dropdown (sits above the section panel: header z-index 7 > panel 6) ---- */
+.drop {
+	position: relative;
+}
+.menu {
+	position: absolute;
+	right: -8px;
+	top: 100%;
+	min-width: 260px;
+	padding-top: 10px;
+	display: none;
+}
+.menu-inner {
+	padding: 8px;
+	border-radius: 10px;
+	background: rgba(var(--panel), 0.96);
+	border: 1px solid rgba(var(--ink), 0.14);
+}
+.menu.open {
+	display: block;
+}
+@media (hover: hover) {
+	.drop:hover .menu {
+		display: block;
+	}
+}
+.menu a {
+	display: grid;
+	grid-template-columns: 16px 1fr auto;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	font: inherit;
+	font-size: 14px;
+	text-align: left;
+	text-decoration: none;
+	padding: 7px 8px;
+	border-radius: 6px;
+	color: rgb(var(--ink));
+	background: none;
+	border: 0;
+	cursor: pointer;
+}
+/* swatch line in the project's ink (--c is set per item) */
+.menu a::before {
+	content: "";
+	height: 2px;
+	background: rgb(var(--c));
+}
+.menu a:hover {
+	background: rgba(var(--c), 0.14);
+}
+.menu small {
+	font-family: "Old Standard TT", Georgia, serif;
+	font-size: 13px;
+	color: rgba(var(--ink), 0.55);
+}
+
+/* ---- Footer ---- */
+#site-footer {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	padding: 0 28px calc(env(safe-area-inset-bottom, 0px) + 20px);
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px 20px;
+	font-size: 13px;
+	color: rgba(var(--ink), 0.62);
+	z-index: 4;
+	pointer-events: none;
+}
+#site-footer a {
+	pointer-events: auto;
+	color: inherit;
+	text-decoration: none;
+	border-bottom: 1px solid rgba(var(--ink), 0.25);
+}
+#site-footer a:hover {
+	color: rgb(var(--ink));
+}
+#site-footer .links {
+	display: flex;
+	gap: 18px;
+}
+#site-footer button.theme {
+	pointer-events: auto;
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: 0;
+	padding: 0;
+	cursor: pointer;
+	border-bottom: 1px solid rgba(var(--ink), 0.25);
+}
+#site-footer button.theme:hover {
+	color: rgb(var(--ink));
+}
+
+/* ---- Idle hint ---- */
+#hint {
+	position: fixed;
+	left: 50%;
+	bottom: calc(env(safe-area-inset-bottom, 0px) + 56px);
+	transform: translateX(-50%);
+	font-size: 13px;
+	color: rgba(var(--ink), 0.7);
+	padding: 4px 10px;
+	background: rgba(var(--panel), 0.74);
+	opacity: 0;
+	transition: opacity 1.4s;
+	pointer-events: none;
+	z-index: 3;
+	white-space: nowrap;
+}
+
+/* ---- Phone touch switch: Gravity / Comet ---- */
+#touch-switch {
+	display: none;
+	position: fixed;
+	left: 50%;
+	transform: translateX(-50%);
+	bottom: calc(env(safe-area-inset-bottom, 0px) + 82px);
+	gap: 0;
+	z-index: 4;
+	padding: 3px;
+	border: 1px solid rgba(var(--ink), 0.45);
+	border-radius: 6px;
+	background: rgba(var(--panel), 0.92);
+	transition: opacity 0.4s;
+}
+#touch-switch button {
+	font: inherit;
+	font-size: 13px;
+	background: none;
+	border: 0;
+	padding: 6px 14px;
+	border-radius: 4px;
+	cursor: pointer;
+	color: rgba(var(--ink), 0.6);
+}
+#touch-switch button[aria-pressed="true"] {
+	color: rgb(var(--bg));
+	background: rgb(var(--ink));
+}
+body.zoomed #touch-switch {
+	opacity: 0;
+	pointer-events: none;
+}
+@media (max-width: 760px) {
+	body.zoomed #site-footer {
+		opacity: 0;
+	}
+	body.zoomed #site-footer a,
+	body.zoomed #site-footer button {
+		pointer-events: none;
+	}
+}
+@media (pointer: coarse) and (max-width: 760px) {
+	#touch-switch {
+		display: flex;
+	}
+	#hint {
+		bottom: calc(env(safe-area-inset-bottom, 0px) + 128px);
+	}
+}
+
+/* ---- Phones ---- */
+@media (max-width: 760px) {
+	#site-header {
+		padding: calc(env(safe-area-inset-top, 0px) + 16px) 18px 0;
+	}
+	.name {
+		font-size: 19.5px;
+	}
+	.ident {
+		margin: -10px 0 0 -12px;
+		padding: 10px 12px 11px;
+		max-width: calc(100vw - 196px);
+	}
+	.ident .tag {
+		font-size: 12px;
+	}
+	#nav {
+		gap: 14px;
+	}
+	#nav > a,
+	.drop > button {
+		font-size: 13px;
+	}
+	#site-footer {
+		padding: 0 18px calc(env(safe-area-inset-bottom, 0px) + 14px);
+		font-size: 12px;
+	}
+	/* must out-rank "#nav > a" above, which sets display */
+	#nav > .t-log {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.name,
+	#nav {
+		transition: none;
+	}
+}

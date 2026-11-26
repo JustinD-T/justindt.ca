@@ -1,0 +1,18 @@
+---
+// Readings: label/value pairs directly beneath the record table, sharing its bottom rule. Hidden when empty.
+interface Props {
+	readings: { label: string; value: string }[];
+}
+const { readings } = Astro.props;
+---
+
+{readings.length > 0 && (
+	<dl class="elements readings">
+		{readings.map((r) => (
+			<>
+				<dt>{r.label}</dt>
+				<dd>{r.value}</dd>
+			</>
+		))}
+	</dl>
+)}

@@ -1,0 +1,68 @@
+---
+// One section's panel content: back link, title, then the record table, readings, prose, figure, and notes.
+// The prose goes in the default slot (run-in paragraphs). See panel.css for the one- and two-column order.
+import Figure from "./Figure.astro";
+import Readings from "./Readings.astro";
+import RecordTable, { type RecordLabels } from "./RecordTable.astro";
+
+export interface SectionLabels extends RecordLabels {
+	back: string;
+	outputs: string;
+	tools: string;
+	figurePrefix: string;
+}
+interface Props {
+	view: string;
+	ink: string;
+	backHref: string;
+	labels: SectionLabels;
+	title: string;
+	designation: string;
+	discovered: string;
+	cls: string;
+	subclass?: string | undefined;
+	observers?: string | undefined;
+	lede: string;
+	readings: { label: string; value: string }[];
+	outputs: string[];
+	tools?: string | undefined;
+	figureCaption: string;
+	hidden?: boolean;
+}
+const p = Astro.props;
+---
+
+<article data-view={p.view} hidden={p.hidden} style={`--tint: var(--${p.ink})`}>
+	<a class="back" href={p.backHref}>
+		{p.labels.back}
+	</a>
+	<h2>{p.title}</h2>
+	<div class="cols">
+		<RecordTable
+			labels={p.labels}
+			designation={p.designation}
+			discovered={p.discovered}
+			cls={p.cls}
+			subclass={p.subclass}
+			observers={p.observers}
+		/>
+		<Readings readings={p.readings} />
+		<div class="main">
+			<p class="lede">{p.lede}</p>
+			<slot />
+			<Figure prefix={p.labels.figurePrefix} caption={p.figureCaption} />
+		</div>
+		<div class="notes">
+			{p.outputs.length > 0 && (
+				<p class="small">
+					<span class="run">{p.labels.outputs}.</span> {p.outputs.join("; ")}.
+				</p>
+			)}
+			{p.tools && (
+				<p class="small">
+					<span class="run">{p.labels.tools}.</span> {p.tools}.
+				</p>
+			)}
+		</div>
+	</div>
+</article>

@@ -1,0 +1,37 @@
+---
+// Footer: photography link bottom-left; email, LinkedIn, GitHub and the theme toggle bottom-right.
+// The toggle's text is set for the default dark mode; theme.ts swaps it when the mode changes.
+export interface FooterLink {
+	label: string;
+	url: string;
+}
+interface Props {
+	photography: FooterLink;
+	links: FooterLink[];
+	themeLabel: string;
+}
+const { photography, links, themeLabel } = Astro.props;
+const external = (url: string) => /^https?:/.test(url);
+---
+
+<footer id="site-footer">
+	<a href={photography.url} data-grid-knockout>
+		{photography.label}
+	</a>
+	<span class="links">
+		{links.map((l) =>
+			external(l.url) ? (
+				<a href={l.url} target="_blank" rel="noopener" data-grid-knockout>
+					{l.label}
+				</a>
+			) : (
+				<a href={l.url} data-grid-knockout>
+					{l.label}
+				</a>
+			),
+		)}
+		<button class="theme" id="theme-button" type="button" data-grid-knockout>
+			{themeLabel}
+		</button>
+	</span>
+</footer>

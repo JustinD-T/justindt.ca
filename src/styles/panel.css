@@ -1,0 +1,217 @@
+/*
+ * Section panel. Reads like a printed plate record: title, prose with run-in heads, a mounted print with a
+ * figure caption, and the record table with readings. --tint is the open section's ink, set per article.
+ */
+#panel {
+	position: fixed;
+	z-index: 6;
+	left: calc(40vw + 8px);
+	right: 28px;
+	top: calc(env(safe-area-inset-top, 0px) + 78px);
+	width: auto;
+	max-height: calc(100% - 150px);
+	overflow-y: auto;
+	padding: 26px 28px 30px;
+	border-radius: 3px;
+	background: rgba(var(--panel), 0.86);
+	opacity: 0;
+	transform: translateX(16px);
+	pointer-events: none;
+	transition:
+		opacity 0.5s ease,
+		transform 0.5s ease;
+}
+#panel.open {
+	opacity: 1;
+	transform: none;
+	pointer-events: auto;
+	transition-delay: 0.35s;
+}
+#panel .back {
+	display: inline-block;
+	font: inherit;
+	font-size: 13px;
+	color: rgba(var(--ink), 0.7);
+	text-decoration: none;
+	background: none;
+	border: 0;
+	padding: 0;
+	margin-bottom: 18px;
+	cursor: pointer;
+	border-bottom: 1px solid rgba(var(--ink), 0.25);
+}
+#panel .back:hover {
+	color: rgb(var(--ink));
+}
+#panel h2 {
+	font-family: "Old Standard TT", Georgia, serif;
+	font-weight: 400;
+	font-size: 31px;
+	line-height: 1.12;
+	margin: 0 0 16px;
+}
+
+/*
+ * Columns. DOM order is record, readings, prose, notes, which is the one-column order below 1100px
+ * (record table first, owner ruling). At 1100px and up a grid puts the prose on the left and the record,
+ * readings and notes stacked on the right, as in the prototype. The last row is flexible, so the tall prose
+ * column never stretches the gaps between the right-hand items.
+ */
+@media (min-width: 1100px) {
+	.cols {
+		display: grid;
+		grid-template-columns: 1.5fr 1fr;
+		grid-template-rows: auto auto auto 1fr;
+		grid-template-areas:
+			"main record"
+			"main readings"
+			"main notes"
+			"main .";
+		column-gap: 30px;
+		align-items: start;
+	}
+	.cols > .main {
+		grid-area: main;
+	}
+	.cols > .record {
+		grid-area: record;
+	}
+	.cols > .readings {
+		grid-area: readings;
+	}
+	.cols > .notes {
+		grid-area: notes;
+	}
+}
+
+#panel p.lede {
+	font-size: 16px;
+	line-height: 1.55;
+	margin-bottom: 14px;
+}
+#panel p .run {
+	font-family: "Old Standard TT", Georgia, serif;
+	font-style: italic;
+	font-size: 16px;
+}
+#panel p.small {
+	font-size: 13px;
+	line-height: 1.5;
+	color: rgba(var(--ink), 0.82);
+}
+#panel p {
+	margin: 0 0 12px;
+	max-width: 62ch;
+}
+#panel a {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-color: rgba(var(--tint), 0.7);
+	text-underline-offset: 3px;
+}
+
+/* Record table and readings: rules in the section's ink; readings share the record's bottom rule */
+dl.elements {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 3px 16px;
+	margin: 4px 0 20px;
+	padding: 12px 0;
+	font-size: 13px;
+	border-top: 1px solid rgba(var(--tint), 0.45);
+	border-bottom: 1px solid rgba(var(--tint), 0.45);
+}
+dl.elements.readings {
+	margin-top: -21px;
+	border-top: 0;
+}
+dl.readings dd {
+	font-family: "Old Standard TT", Georgia, serif;
+	font-size: 15px;
+}
+dl.elements dt {
+	color: rgba(var(--ink), 0.55);
+}
+dl.elements dd {
+	margin: 0;
+}
+/* Designation value. 17px with a 2px bottom margin is what the prototype rendered: its "#panel .des" rule
+   out-ranked the 15px "dl.elements dd.des" rule, so these are the effective values. */
+dl.elements dd.des {
+	font-family: "Old Standard TT", Georgia, serif;
+	font-size: 17px;
+	margin: 0 0 2px;
+	color: rgb(var(--tint));
+}
+
+/* Figure: a 4:3 print with a margin and an offset outline */
+.plate {
+	margin: 0 0 20px;
+}
+.plate .print {
+	aspect-ratio: 4 / 3;
+	margin: 6px;
+	background: rgba(var(--tint), 0.16);
+	outline: 1px solid rgba(var(--ink), 0.2);
+	outline-offset: 5px;
+}
+.plate figcaption {
+	font-family: "Old Standard TT", Georgia, serif;
+	font-size: 14px;
+	margin-top: 14px;
+	color: rgba(var(--ink), 0.75);
+}
+
+/* Logbook entries set like a resume: title and dates on one line, role beneath, then one line of detail */
+#panel .entry {
+	padding: 14px 0 16px;
+	scroll-margin-top: 12px;
+}
+#panel .entry + .entry {
+	border-top: 1px solid rgba(var(--ink), 0.14);
+}
+.entry .row {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 14px;
+}
+.entry .run {
+	font-family: "Old Standard TT", Georgia, serif;
+	font-size: 17px;
+	line-height: 1.25;
+}
+.entry .when {
+	font-size: 12.5px;
+	color: rgba(var(--ink), 0.62);
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+.entry .role {
+	font-size: 13px;
+	font-style: italic;
+	color: rgba(var(--ink), 0.74);
+	margin: 2px 0 6px;
+}
+#panel .entry p {
+	margin: 0;
+	font-size: 14px;
+}
+.entry.hit .run {
+	text-decoration: underline;
+	text-decoration-color: rgba(var(--ink), 0.5);
+	text-underline-offset: 3px;
+}
+
+/* Phones: a bottom sheet; the footer hides while it is open (layout.css) */
+@media (max-width: 760px) {
+	#panel {
+		left: 12px;
+		right: 12px;
+		width: auto;
+		top: auto;
+		bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+		max-height: 60%;
+		transform: translateY(16px);
+	}
+}

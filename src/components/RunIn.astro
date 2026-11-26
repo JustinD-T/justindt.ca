@@ -1,0 +1,12 @@
+---
+// A run-in paragraph: an italic heading followed by its text on the same line ("Heading. text").
+interface Props {
+	heading: string;
+	text: string;
+}
+const { heading, text } = Astro.props;
+---
+
+<p>
+	<span class="run">{heading}.</span> {text}
+</p>

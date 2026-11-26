@@ -1,9 +1,68 @@
 ---
-// Landing page. M0 placeholder: an empty shell that proves the build, fonts and tests work. M1 ports the prototype here.
+// Landing page. M1: a single page like the prototype, with every section's panel pre-rendered and shown by
+// #hash (sections.ts). M4 splits the sections into their own URLs.
+import LogbookEntry from "../components/LogbookEntry.astro";
+import RunIn from "../components/RunIn.astro";
+import SectionArticle from "../components/SectionArticle.astro";
+import { BODIES } from "../config/bodies.ts";
 import Base from "../layouts/Base.astro";
-import { TEMP_META_TITLE } from "../sky/temp-text.ts";
+import { TEMP_LOGBOOK, TEMP_SECTIONS, TEMP_SITE as S } from "../sky/temp-text.ts";
+
+const labels = {
+	back: S.backLabel,
+	designation: S.labelDesignation,
+	discovered: S.labelDiscovered,
+	class: S.labelClass,
+	subclass: S.labelSubclass,
+	observers: S.labelObservers,
+	outputs: S.labelOutputs,
+	tools: S.labelTools,
+	figurePrefix: S.figurePrefix,
+};
+const backHref = "#sky";
+const inkOf = (id: string) => BODIES.find((b) => b.id === id)?.ink ?? "ink";
 ---
 
-<Base title={TEMP_META_TITLE}>
-	<main id="main"></main>
+<Base title={S.metaTitle}>
+	<aside id="panel" aria-live="polite">
+		{TEMP_SECTIONS.map((s) => (
+			<SectionArticle
+				view={s.id}
+				ink={inkOf(s.id)}
+				backHref={backHref}
+				labels={labels}
+				title={s.title}
+				designation={s.designation}
+				discovered={s.discovered}
+				cls={s.class}
+				subclass={s.subclass}
+				observers={s.observers}
+				lede={s.lede}
+				readings={s.readings}
+				outputs={s.outputs}
+				tools={s.tools}
+				figureCaption={s.figureCaption}
+				hidden
+			>
+				{s.paragraphs.map(([h, t]) => (
+					<RunIn heading={h} text={t} />
+				))}
+				{s.pdf && (
+					<p>
+						{s.pdf.before} <a href={s.pdf.href}>{s.pdf.linkText}</a>
+						{s.pdf.after}
+					</p>
+				)}
+			</SectionArticle>
+		))}
+		<article data-view="logbook" hidden style={`--tint: var(--${inkOf("skylark")})`}>
+			<a class="back" href={backHref}>
+				{S.backLabel}
+			</a>
+			<h2>{TEMP_LOGBOOK.title}</h2>
+			{TEMP_LOGBOOK.entries.map((e) => (
+				<LogbookEntry {...e} />
+			))}
+		</article>
+	</aside>
 </Base>
