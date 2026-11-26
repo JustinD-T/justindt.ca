@@ -24,11 +24,17 @@ export interface Sections {
 export function createSections(sky: Sky, dom: SkyDom, objs: Objects): Sections {
 	let scrollTimer = 0;
 
+	// Keyboard and screen-reader users land on the new section's heading; a closed panel is inert, so its old
+	// article is out of the Tab order and hidden from assistive technology
+	dom.panel.inert = !dom.panel.classList.contains("open");
+
 	const showPanel = (route: Route, instant: boolean) => {
 		const entries = [...dom.panel.querySelectorAll<HTMLElement>(".entry")];
 		for (const el of entries) el.classList.toggle("hit", !!route.entry && el.id === route.entry);
 		dom.panel.classList.add("open");
+		dom.panel.inert = false;
 		dom.panel.scrollTop = 0;
+		if (!instant) dom.panel.querySelector<HTMLElement>("article > h2")?.focus({ preventScroll: true });
 		// on phones the bottom sheet height depends on this section, and the object sits above it
 		measureObjectBand(sky, dom);
 		clearTimeout(scrollTimer);
@@ -57,14 +63,21 @@ export function createSections(sky: Sky, dom: SkyDom, objs: Objects): Sections {
 		document.body.classList.add("zoomed");
 		closeMenu(dom);
 		if (opts.panel) showPanel(route, opts.instant);
-		else dom.panel.classList.remove("open");
+		else hidePanel();
+	};
+
+	const hidePanel = () => {
+		// focus inside the panel would be lost when it goes inert: move it to the name, the link home
+		if (dom.panel.contains(document.activeElement)) dom.slip.querySelector<HTMLElement>("a")?.focus();
+		dom.panel.classList.remove("open");
+		dom.panel.inert = true;
 	};
 
 	const close = () => {
 		sky.mode = "land";
 		clearTimeout(scrollTimer);
 		document.body.classList.remove("zoomed");
-		dom.panel.classList.remove("open");
+		hidePanel();
 	};
 
 	// In-panel jump links (the CV lede's "my CV" → the PDF sentence) scroll the panel smoothly. Without

@@ -77,7 +77,7 @@ Goal: the landing page and section zooms behave exactly like the prototype, spli
 
 - [x] M5.1 Reduced motion and hidden-tab pause (spec section 11).
 - [x] M5.2 Recompute layout, knockouts, and grid on resize, orientation change, font load, and theme change.
-- [ ] M5.3 Keyboard and focus: Tab order, visible focus, Escape behaviour, the dropdown operable by keyboard.
+- [x] M5.3 Keyboard and focus: Tab order, visible focus, Escape behaviour, the dropdown operable by keyboard.
 - [ ] M5.4 Figure images: lazy-loaded, sized, with alt text from the caption.
 - [ ] M5.5 Performance: frame time under 8 ms on a mid-range laptop at 1440×900; no layout reads inside the frame loop.
 

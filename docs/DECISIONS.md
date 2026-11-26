@@ -124,6 +124,13 @@ These are not in the original spec. The owner asked for them, so they are in sco
 
   Resize handling stays synchronous rather than batched per frame, because batching would move layout inside the frozen-clock frame order the parity test depends on.
 - **Phone mode is tracked, not read once (M5.2).** `sky.coarse` (pointer coarse and ≤ 760 px) followed the viewport only at boot. A phone turned sideways past 760 px wide kept phone touch rules (a held finger pulls, a drag aims only in Comet mode) while the switch was hidden by CSS. A `matchMedia` listener now updates it, along with the hint text (the touch hint for the switch's mode, or the desktop hint).
+- **Keyboard and focus (M5.3).**
+  - **Closed panel is inert.** After leaving a section, the closed panel still holds the old article (it fades out with it). That article's links were invisible but still reachable by Tab, so the closed panel is now `inert`.
+  - **Focus on open.** In-place navigation to a section moves focus to the article's heading (`tabindex="-1"`, no focus ring since it is not a control), so the next Tab continues in the panel and screen readers start at the new section. A direct load leaves focus alone.
+  - **Focus on close.** If focus was inside the panel when it closes, it moves to the name, the link home, instead of being lost.
+  - **Live region removed.** The panel's `aria-live="polite"` was removed. With focus moving to the heading, it would have read the whole article aloud on every swap.
+  - **Dropdown.** It is a disclosure: a button with `aria-expanded`/`aria-controls` over a list of links. So `aria-haspopup`, which promises an ARIA menu with arrow-key handling, was dropped. Enter or Space toggles it, Tab walks the links, tabbing out closes it, and Escape closes it and returns focus to the button. Escape in a section still also returns to the landing view, as the spec says.
+  - **Focus rings.** The existing ring (`a`, `button` `:focus-visible`) already covered every control. The new test checks each Tab stop on a section page.
 
 ## Layout deviations from the prototype
 

@@ -12,7 +12,7 @@ const logInk = BODIES.find((b) => b.type === "log")?.ink ?? "log";
 	<a class="back" href={c.home}>
 		{c.site.back_label}
 	</a>
-	<h2>{c.logbook.title}</h2>
+	<h2 tabindex="-1">{c.logbook.title}</h2>
 	{c.logbook.entries.map((e) => (
 		<LogbookEntry id={e.id} title={e.title} dates={e.dates} role={e.role} text={e.text} />
 	))}

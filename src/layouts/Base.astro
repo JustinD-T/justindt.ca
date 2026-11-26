@@ -98,7 +98,7 @@ const skyRoutesJson = json(c.routes);
 		<div id="hint">{S.hint_desktop}</div>
 		<TouchSwitch label={S.touch_switch_label} gravity={S.touch_gravity} comet={S.touch_comet} />
 
-		<aside id="panel" class:list={{ open: section }} aria-live="polite">
+		<aside id="panel" class:list={{ open: section }}>
 			<slot />
 		</aside>
 

@@ -48,6 +48,11 @@
 #panel .back:hover {
 	color: rgb(var(--ink));
 }
+/* The heading takes focus after in-place navigation (sections.ts) so screen readers start there; it is not a
+   control, so it shows no focus ring */
+#panel h2:focus {
+	outline: none;
+}
 #panel h2 {
 	font-family: var(--font-display);
 	font-weight: 400;

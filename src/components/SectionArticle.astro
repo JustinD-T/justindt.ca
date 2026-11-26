@@ -49,7 +49,7 @@ const showOutputs = p.outputs.length > 0 || p.report !== undefined;
 	<a class="back" href={p.backHref}>
 		{p.labels.back}
 	</a>
-	<h2>{p.title}</h2>
+	<h2 tabindex="-1">{p.title}</h2>
 	<div class="cols">
 		<RecordTable
 			labels={p.labels}
