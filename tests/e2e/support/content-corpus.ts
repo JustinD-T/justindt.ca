@@ -40,8 +40,10 @@ export function contentStrings(): string[] {
 	return [...new Set(out.filter(Boolean))].sort((a, b) => b.length - a.length);
 }
 
+// Stands in for a matched content string while the rest of a line is checked (a visible symbol, never in content)
+const MATCHED = "␟";
 // Punctuation and spacing the layout adds between content strings (run-in full stops, "; " joins, etc.)
-const GLUE = /^[\s.,;:·|()–—\u0000]*$/;
+const GLUE = new RegExp(`^[\\s.,;:·|()–—${MATCHED}]*$`);
 
 // True if the line is made only of content strings plus layout punctuation
 export function covered(line: string, corpus: readonly string[]): boolean {
@@ -49,7 +51,7 @@ export function covered(line: string, corpus: readonly string[]): boolean {
 	if (GLUE.test(rest)) return true;
 	for (const s of corpus) {
 		const norm = s.replace(/\s+/g, " ");
-		if (norm && rest.includes(norm)) rest = rest.split(norm).join("\u0000");
+		if (norm && rest.includes(norm)) rest = rest.split(norm).join(MATCHED);
 		if (GLUE.test(rest)) return true;
 	}
 	return GLUE.test(rest);
