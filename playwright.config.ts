@@ -17,7 +17,14 @@ export default defineConfig({
 	projects: [
 		{
 			name: "desktop",
+			testIgnore: "**/parity.spec.ts",
 			use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } },
+		},
+		{
+			// Prototype-vs-port screenshot comparison (M1.7); each test makes its own viewport contexts
+			name: "parity",
+			testMatch: "**/parity.spec.ts",
+			use: { ...devices["Desktop Chrome"] },
 		},
 	],
 	webServer: {
