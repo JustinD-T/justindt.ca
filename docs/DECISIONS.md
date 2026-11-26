@@ -29,6 +29,17 @@ Owner rulings and agent reasoning that are not obvious from the code. Newest las
 - **Glyph coverage.** Neither font has U+2083 (₃, in "CH₃CN") or U+2192 (→, in the contrail readings). Google Fonts, which the prototype used, has the same subsets, so those glyphs fall back to Georgia or Arial in both. Parity is unchanged; listed here in case a mixed-font glyph is ever noticed.
 - **Pages build as files** (`build.format: "file"`, `trailingSlash: "never"`), so `/about` resolves to `about.html` on Netlify, Cloudflare Pages, and GitHub Pages without redirects.
 
+## 2026-11-26: M1 design (agent)
+
+- **Shape of the port.** All simulation state lives in one `Sky` object (`src/sky/types.ts`). Modules are mostly functions of `(sky, …)`, so physics and projection can be unit-tested without a DOM. Order of operations inside a frame and inside `step()` is copied exactly from the prototype, because results depend on it: comets update between body acceleration and body integration, and draw functions mutate state such as trails and the meteor list.
+- **Two extra config files** beyond the brief's four: `src/config/render.ts` (draw-only numbers: alphas, line widths, annotation geometry) and `src/config/interaction.ts` (pointer thresholds, delays, rotation rates). They keep `physics.ts` purely about simulation.
+- **Implicit canvas state made explicit.** The prototype never sets the line width for the hover leader line (it inherits 1.3 from the hovered body's ring) or for the aim line (it inherits 1 from the last research ring). The port sets those values explicitly, giving identical pixels.
+- **Random-number order is preserved.** Section objects are built in the prototype's order (wind, haze, flybys) using the same `Math.random` call order, so a seeded run produces identical scenes in both builds. This is what makes the M1.7 parity test exact.
+- **M1 navigation still uses `#hash`**, as the prototype does. Every section panel is pre-rendered into the page by Astro components and shown or hidden; M4 replaces this with real URLs and `router.ts`. Nav items are already `<a>` elements styled like the prototype's buttons, so M4 only changes their `href`.
+- **Parity test method (M1.7).** A Playwright init script, injected into both builds, replaces `performance.now` and `requestAnimationFrame` with a manual clock and makes `Math.random` seeded. CSS transitions are disabled while screenshots are taken. Google Fonts requests from the prototype are answered with the same `@fontsource` files, so the test runs offline and both builds render identical glyphs. Screenshots are compared with `pixelmatch` (a test-only dependency).
+- **Spec change inside M1.** Below 1100 px the record table comes first (owner ruling). That changes the phone panel, so phone section parity shots mask the panel.
+- **Responsive fixes are a separate step (M1.9)**, after parity passes. This proves the faithful port first, then changes layout as a logged deviation. Once M1.9 lands, the phone landing parity case is retired (moving the slip changes the landing scale by design) and replaced with geometric no-overlap tests across many viewport sizes.
+
 ## Layout deviations from the prototype
 
 (None implemented yet. Each fix is logged here when it lands.)

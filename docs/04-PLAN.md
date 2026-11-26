@@ -29,7 +29,9 @@ Goal: the landing page and section zooms behave exactly like the prototype, spli
 - [ ] M1.7 Visual parity test: Playwright screenshots of the prototype and the port at 1440×900, 1280×800, and 390×844, in both themes, for the landing view (after the entry animation, with a fixed random seed and frozen time) and for each section. Add a test-only hook to freeze time and seed randomness in both builds. Diffs must be visually negligible; attach the screenshots to the commit.
 - [ ] M1.8 Interaction tests: hover shows the annotation; clicking a body opens its section; drag throws a comet; a comet touching the centre burns up; a comet resting on a body for 2 s burns up; clicking off the object exits; Escape exits; the phone switch only appears on phone viewports.
 
-**Done when:** every M1 test passes and side-by-side manual use of the prototype and the port feels identical.
+- [ ] M1.9 Responsive layout (owner-delegated, added 2026-11-26): fix the layout issues listed in `docs/DECISIONS.md` ("Planned for M1.6") at phone, tablet, laptop, and wide sizes, log each deviation, and add geometric no-overlap tests across a sweep of viewport sizes. The phone landing parity case is retired once this lands; desktop parity must still pass.
+
+**Done when:** every M1 test passes and side-by-side manual use of the prototype and the port feels identical (layout aside from the logged M1.9 deviations).
 
 ---
 
