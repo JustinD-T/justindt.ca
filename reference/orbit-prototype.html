@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en" class="mode-dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Justin Domagala-Tang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Palette: midnight violet, vintage grape, lavender greys, blue slate. Lavender-grey paper (light), midnight violet print (dark) */
+:root {
+	--bg: #a7adc6;
+	--ink: 44, 19, 32;
+	--grid: 44, 19, 32;
+	--about: 95, 75, 102;
+	--wmg: 156, 84, 118;
+	--submm: 86, 108, 164;
+	--delft: 72, 124, 132;
+	--pha: 128, 102, 146;
+	--cv: 104, 120, 146;
+	--log: 100, 106, 124;
+	--panel: 224, 226, 238;
+	color-scheme: light;
+	box-sizing: border-box;
+	padding-top: env(safe-area-inset-top, 0px);
+	padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--bg: #2c1320;
+		--ink: 216, 218, 232;
+		--grid: 135, 151, 175;
+		--about: 216, 218, 232;
+		--wmg: 224, 152, 188;
+		--submm: 160, 178, 224;
+		--delft: 150, 194, 200;
+		--pha: 198, 172, 216;
+		--cv: 167, 173, 198;
+		--log: 135, 151, 175;
+		--panel: 60, 34, 52;
+		color-scheme: dark;
+	}
+}
+:root[data-theme="dark"] {
+	--bg: #2c1320;
+	--ink: 216, 218, 232;
+	--grid: 135, 151, 175;
+	--about: 216, 218, 232;
+	--wmg: 224, 152, 188;
+	--submm: 160, 178, 224;
+	--delft: 150, 194, 200;
+	--pha: 198, 172, 216;
+	--cv: 167, 173, 198;
+	--log: 135, 151, 175;
+	--panel: 60, 34, 52;
+	color-scheme: dark;
+}
+/* The toggle's choice outranks both the system and the viewer's theme */
+html.mode-light:root {
+	--bg: #a7adc6;
+	--ink: 44, 19, 32;
+	--grid: 44, 19, 32;
+	--about: 95, 75, 102;
+	--wmg: 156, 84, 118;
+	--submm: 86, 108, 164;
+	--delft: 72, 124, 132;
+	--pha: 128, 102, 146;
+	--cv: 104, 120, 146;
+	--log: 100, 106, 124;
+	--panel: 224, 226, 238;
+	color-scheme: light;
+}
+html.mode-dark:root {
+	--bg: #2c1320;
+	--ink: 216, 218, 232;
+	--grid: 135, 151, 175;
+	--about: 216, 218, 232;
+	--wmg: 224, 152, 188;
+	--submm: 160, 178, 224;
+	--delft: 150, 194, 200;
+	--pha: 198, 172, 216;
+	--cv: 167, 173, 198;
+	--log: 135, 151, 175;
+	--panel: 60, 34, 52;
+	color-scheme: dark;
+}
+footer button.theme {
+	pointer-events: auto; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer;
+	border-bottom: 1px solid rgba(var(--ink), 0.25);
+}
+footer button.theme:hover { color: rgb(var(--ink)); }
+*, *::before, *::after { box-sizing: inherit; }
+html, body { height: 100%; margin: 0; }
+body {
+	background: var(--bg);
+	color: rgb(var(--ink));
+	font-family: "Libre Franklin", "Franklin Gothic", "Helvetica Neue", Arial, sans-serif;
+	font-size: 15px;
+	line-height: 1.55;
+	overflow: hidden;
+	-webkit-font-smoothing: antialiased;
+}
+canvas#sky { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+
+header {
+	position: fixed; top: 0; left: 0; right: 0;
+	padding: calc(env(safe-area-inset-top, 0px) + 22px) 28px 0;
+	display: flex; justify-content: space-between; align-items: flex-start;
+	pointer-events: none; z-index: 7;
+}
+header > * { pointer-events: auto; }
+.name {
+	font-family: "Old Standard TT", "Bodoni 72", Didot, Georgia, serif;
+	font-size: 34px; line-height: 1; text-align: left; white-space: nowrap;
+	background: none; border: 0; color: inherit; padding: 0; cursor: pointer;
+}
+/* name and tagline share one lavender slip; negative margins keep the name on the text margin */
+.ident {
+	margin: -12px 0 0 -16px; padding: 12px 16px 13px; max-width: 560px;
+	background: rgba(var(--panel), 0.74);
+	opacity: 0; transition: opacity 1.2s ease 1.6s;
+}
+.ident .tag { margin: 5px 0 0; font-size: 14px; line-height: 1.38; }
+/* first line: who and where, at full ink; second line: what I do, quieter */
+.ident .tag span { display: block; }
+@media (min-width: 761px) { .ident .tag span { white-space: nowrap; } }
+.ident .tag .t1 { color: rgb(var(--ink)); font-weight: 500; }
+.ident .tag .t2 { color: rgba(var(--ink), 0.72); margin-top: 1px; }
+body.ready .ident, body.ready nav { opacity: 1; }
+nav { display: flex; gap: 24px; padding-top: 3px; opacity: 0; transition: opacity 1.2s ease 2s; }
+nav > button, .drop > button {
+	font: inherit; font-size: 14px; color: rgba(var(--ink), 0.72);
+	background: none; border: 0; padding: 4px 0; cursor: pointer;
+}
+nav > button:hover, .drop > button:hover, .drop > button[aria-expanded="true"] { color: rgb(var(--ink)); }
+.t-about { box-shadow: inset 0 -1px 0 rgba(var(--about), 0.6); }
+.t-research { box-shadow: inset 0 -1px 0 rgba(var(--ink), 0.35); }
+.t-cv { box-shadow: inset 0 -1px 0 rgba(var(--cv), 0.7); }
+.t-log { box-shadow: inset 0 -1px 0 rgba(var(--log), 0.7); }
+.drop { position: relative; }
+.menu {
+	position: absolute; right: -8px; top: 100%; min-width: 260px;
+	padding-top: 10px; display: none;
+}
+.menu-inner {
+	padding: 8px; border-radius: 10px;
+	background: rgba(var(--panel), 0.96);
+	border: 1px solid rgba(var(--ink), 0.14);
+}
+.menu.open { display: block; }
+@media (hover: hover) { .drop:hover .menu { display: block; } }
+.menu button {
+	display: grid; grid-template-columns: 16px 1fr auto; align-items: center; gap: 10px; width: 100%;
+	font: inherit; font-size: 14px; text-align: left; padding: 7px 8px; border-radius: 6px;
+	color: rgb(var(--ink)); background: none; border: 0; cursor: pointer;
+}
+.menu button::before { content: ""; height: 2px; background: rgb(var(--c)); }
+.menu button:hover { background: rgba(var(--c), 0.14); }
+.menu small { font-family: "Old Standard TT", Georgia, serif; font-size: 13px; color: rgba(var(--ink), 0.55); }
+button:focus-visible, a:focus-visible { outline: 2px solid rgba(var(--submm), 0.9); outline-offset: 3px; border-radius: 4px; }
+
+footer {
+	position: fixed; left: 0; right: 0; bottom: 0;
+	padding: 0 28px calc(env(safe-area-inset-bottom, 0px) + 20px);
+	display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px;
+	font-size: 13px; color: rgba(var(--ink), 0.62); z-index: 4;
+	pointer-events: none;
+}
+footer a { pointer-events: auto; color: inherit; text-decoration: none; border-bottom: 1px solid rgba(var(--ink), 0.25); }
+footer a:hover { color: rgb(var(--ink)); }
+footer .links { display: flex; gap: 18px; }
+
+#hint {
+	position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 56px);
+	transform: translateX(-50%); font-size: 13px; color: rgba(var(--ink), 0.7);
+	padding: 4px 10px; background: rgba(var(--panel), 0.74);
+	opacity: 0; transition: opacity 1.4s; pointer-events: none; z-index: 3; white-space: nowrap;
+}
+
+#panel {
+	position: fixed; z-index: 6;
+	left: calc(40vw + 8px); right: 28px; top: calc(env(safe-area-inset-top, 0px) + 78px);
+	width: auto; max-height: calc(100% - 150px);
+	overflow-y: auto; padding: 26px 28px 30px; border-radius: 3px;
+	background: rgba(var(--panel), 0.86);
+	opacity: 0; transform: translateX(16px); pointer-events: none;
+	transition: opacity 0.5s ease, transform 0.5s ease;
+}
+#panel.open { opacity: 1; transform: none; pointer-events: auto; transition-delay: 0.35s; }
+.back {
+	font: inherit; font-size: 13px; color: rgba(var(--ink), 0.7);
+	background: none; border: 0; padding: 0; margin-bottom: 18px; cursor: pointer;
+	border-bottom: 1px solid rgba(var(--ink), 0.25);
+}
+.back:hover { color: rgb(var(--ink)); }
+/* Section pages read like a printed plate record: annotation, title, a sentence of provenance, a mounted print with a figure caption, then prose */
+#panel .des { font-family: "Old Standard TT", Georgia, serif; font-size: 17px; color: rgb(var(--tint)); margin: 0 0 2px; }
+#panel h2 { font-family: "Old Standard TT", Georgia, serif; font-weight: 400; font-size: 31px; line-height: 1.12; margin: 0 0 16px; }
+/* two columns on wide screens: prose on the left, the plate record on the right */
+@media (min-width: 1100px) { .cols { display: grid; grid-template-columns: 1.5fr 1fr; gap: 30px; align-items: start; } }
+#panel p.lede { font-size: 16px; line-height: 1.55; margin-bottom: 14px; }
+#panel p .run { font-family: "Old Standard TT", Georgia, serif; font-style: italic; font-size: 16px; }
+#panel p.small { font-size: 13px; line-height: 1.5; color: rgba(var(--ink), 0.82); }
+dl.elements.readings { margin-top: -21px; border-top: 0; }
+dl.readings dd { font-family: "Old Standard TT", Georgia, serif; font-size: 15px; }
+#panel p { margin: 0 0 12px; max-width: 62ch; }
+dl.elements {
+	display: grid; grid-template-columns: auto 1fr; gap: 3px 16px;
+	margin: 4px 0 20px; padding: 12px 0; font-size: 13px;
+	border-top: 1px solid rgba(var(--tint), 0.45); border-bottom: 1px solid rgba(var(--tint), 0.45);
+}
+dl.elements dt { color: rgba(var(--ink), 0.55); }
+dl.elements dd { margin: 0; }
+dl.elements dd.des { font-family: "Old Standard TT", Georgia, serif; font-size: 15px; color: rgb(var(--tint)); }
+#panel a { color: inherit; text-decoration: underline; text-decoration-color: rgba(var(--tint), 0.7); text-underline-offset: 3px; }
+.plate { margin: 0 0 20px; }
+.plate .print { aspect-ratio: 4 / 3; margin: 6px; background: rgba(var(--tint), 0.16); outline: 1px solid rgba(var(--ink), 0.2); outline-offset: 5px; }
+.plate figcaption { font-family: "Old Standard TT", Georgia, serif; font-size: 14px; margin-top: 14px; color: rgba(var(--ink), 0.75); }
+/* Logbook entries set like a resume: title and dates on one line, role beneath, then one line of detail */
+#panel .entry { padding: 14px 0 16px; scroll-margin-top: 12px; }
+#panel .entry + .entry { border-top: 1px solid rgba(var(--ink), 0.14); }
+.entry .row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.entry .run { font-family: "Old Standard TT", Georgia, serif; font-size: 17px; line-height: 1.25; }
+.entry .when { font-size: 12.5px; color: rgba(var(--ink), 0.62); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.entry .role { font-size: 13px; font-style: italic; color: rgba(var(--ink), 0.74); margin: 2px 0 6px; }
+#panel .entry p { margin: 0; font-size: 14px; }
+.entry.hit .run { text-decoration: underline; text-decoration-color: rgba(var(--ink), 0.5); text-underline-offset: 3px; }
+#touchMode {
+	display: none; position: fixed; left: 50%; transform: translateX(-50%);
+	bottom: calc(env(safe-area-inset-bottom, 0px) + 82px); gap: 0; z-index: 4;
+	padding: 3px; border: 1px solid rgba(var(--ink), 0.45); border-radius: 6px;
+	background: rgba(var(--panel), 0.92);
+	transition: opacity 0.4s;
+}
+#touchMode button {
+	font: inherit; font-size: 13px; background: none; border: 0; padding: 6px 14px; border-radius: 4px; cursor: pointer;
+	color: rgba(var(--ink), 0.6);
+}
+#touchMode button[aria-pressed="true"] { color: var(--bg); background: rgb(var(--ink)); }
+body.zoomed #touchMode { opacity: 0; pointer-events: none; }
+@media (max-width: 760px) { body.zoomed footer { opacity: 0; } body.zoomed footer a, body.zoomed footer button { pointer-events: none; } }
+@media (pointer: coarse) and (max-width: 760px) {
+	#touchMode { display: flex; }
+	#hint { bottom: calc(env(safe-area-inset-bottom, 0px) + 128px); }
+}
+
+@media (max-width: 760px) {
+	header { padding: calc(env(safe-area-inset-top, 0px) + 16px) 18px 0; }
+	.name { font-size: 19.5px; }
+	.ident { margin: -10px 0 0 -12px; padding: 10px 12px 11px; max-width: calc(100vw - 196px); }
+	.ident .tag { font-size: 12px; }
+	nav { gap: 14px; }
+	nav > button, .drop > button { font-size: 13px; }
+	footer { padding: 0 18px calc(env(safe-area-inset-bottom, 0px) + 14px); font-size: 12px; }
+	#panel {
+		left: 12px; right: 12px; width: auto; top: auto;
+		bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+		max-height: 60%; transform: translateY(16px);
+	}
+	.t-log { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.name, nav { transition: none; }
+}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-label="Interactive orbiting system. Use the navigation to open each section."></canvas>
+
+<header>
+	<div class="ident">
+		<button class="name" data-go="sky">Justin Domagala-Tang</button>
+		<p class="tag"><span class="t1">Physics &amp; Scientific Computing Undergraduate, Western University</span><span class="t2">Data Analysis, Machine Learning, Optimization &amp; Simulation</span></p>
+	</div>
+	<nav aria-label="Sections">
+		<button class="t-about" data-go="about">About</button>
+		<div class="drop">
+			<button class="t-research" id="resBtn" aria-expanded="false" aria-haspopup="true">Research</button>
+			<div class="menu" id="resMenu">
+				<div class="menu-inner">
+					<button data-go="pha" style="--c: var(--pha)">Planetary defence <small>2026 RD</small></button>
+					<button data-go="delft" style="--c: var(--delft)">Contrail winds <small>2026 GD</small></button>
+					<button data-go="submm" style="--c: var(--submm)">Quantum subradiance <small>2025 RD</small></button>
+					<button data-go="wmg" style="--c: var(--wmg)">Faint meteors <small>2025 GD</small></button>
+				</div>
+			</div>
+		</div>
+		<button class="t-cv" data-go="cv">CV</button>
+		<button class="t-log" data-go="skylark">Logbook</button>
+	</nav>
+</header>
+
+<div id="hint">Move to perturb. Drag across empty space to throw a comet.</div>
+<div id="touchMode" role="group" aria-label="What a touch does">
+	<button data-mode="pull" aria-pressed="true">Gravity</button>
+	<button data-mode="throw" aria-pressed="false">Comet</button>
+</div>
+<aside id="panel" aria-live="polite"></aside>
+
+<footer>
+	<a href="#">See my photography</a>
+	<span class="links">
+		<a href="mailto:jdomaga2@uwo.ca">Email</a>
+		<a href="https://linkedin.com/in/justind-t" target="_blank" rel="noopener">LinkedIn</a>
+		<a href="https://github.com/JustinD-T" target="_blank" rel="noopener">GitHub</a>
+		<button class="theme" id="themeBtn">Dark mode</button>
+	</span>
+</footer>
+
+<script>
+// Content: placeholder copy, edit freely
+const DATA = {
+	about: {
+		title: "About me", cls: "Central body", dates: "2006", obs: "",
+		lede: "I’m a third-year Honours Physics student at Western, majoring in Scientific Computing. My research lives where observation meets computation: pulling faint meteors out of noisy camera frames, correcting wind forecasts with contrails, and now asking how much warning we get before near-Earth asteroids slip past.",
+		paras: [
+			["Where I’m headed", "Graduate work in planetary physics or astrodynamics, with space situational awareness and planetary defence as the long game."],
+			["Outside the lab", "I direct photography for the CAISA Fashion Show, shoot film, volunteer as a Science Soph, and disappear on portaging trips when I can."]
+		],
+		readings: [["Program", "Honours BSc Physics, Scientific Computing"], ["Expected", "Spring 2028"], ["Standing", "Dean’s Honour List, both years"]]
+	},
+	wmg: {
+		title: "Faint meteors", cls: "Western Meteor Physics Group", sub: "Summer Research Intern", dates: "Apr – Sep 2025", obs: "Dr. Peter Brown, Dr. Denis Vida",
+		lede: "Sensitive EMCCD cameras catch meteors far too faint for the eye, but reducing each one by hand was slow and limited how precisely their paths could be measured.",
+		paras: [
+			["The work", "I built an automated reduction pipeline that finds each meteor in the frames with computer vision, then fits its position and shape frame by frame using particle-swarm optimisation and numerical function fitting."],
+			["Why it matters", "Faint meteoroids are the population most likely to strike satellites. Automating the reduction made a backlog of observations usable for physical-property and trajectory studies, and helped establish the cameras as scientifically viable for that work."]
+		],
+		readings: [["Spatial accuracy", "4× better than manual"], ["Uncertainty", "3× lower"], ["Unlocked", "~200,000 trajectories"]],
+		outputs: ["first-author paper in preparation for Experimental Astronomy", "talk at Asteroids, Comets, Meteors 2026 in Poznań, CSA-funded", "results presented to NASA’s Meteoroid Environment Office", "co-author on a new iron-meteoroid entry model (JGR Planets, in review)"],
+		tools: "Python, OpenCV, PySwarms, NumPy, SciPy, Astropy"
+	},
+	submm: {
+		title: "Quantum subradiance", cls: "Submillimetre Astronomy Lab", sub: "Undergraduate Researcher", dates: "Sep 2025 – Apr 2026", obs: "Dr. Martin Houde",
+		lede: "Under the right conditions a group of molecules can radiate collectively and partly cancel its own emission. We set out to observe that steady-state subradiance in a room-temperature molecular gas, testing the mechanism proposed by Houde and Rajabi (2025).",
+		paras: [
+			["The work", "I designed and assembled the precision optics for the experiment, revising components as the setup evolved, and wrote the data processing tools used to analyse each run. Partway through, we moved the target gas from CO to CH₃CN near 331 GHz."],
+			["Where it stands", "Gas-phase thermal emission has been detected; beam-on measurements are the next step, with publication the aim if the signal holds."]
+		],
+		readings: [["Target", "CH₃CN, ~331.07 GHz"], ["Status", "Thermal emission detected"]],
+		outputs: ["2nd place, Physics Undergraduate Research Conference 2026", "3rd place, Western Student Research Conference 2026", "Scholars Electives research report"],
+		tools: "Python, PyVISA, PySerial, optical alignment, high-vacuum systems"
+	},
+	delft: {
+		title: "Contrail winds", cls: "TU Delft Aerospace Engineering", sub: "Mitacs Globalink Visiting Researcher", dates: "Apr – Aug 2026", obs: "Dr. Vincent Meijer, Dr. Denis Vida",
+		lede: "Contrails drift with the upper-tropospheric wind, so a camera watching them is quietly measuring it. Weather reanalyses like ERA5 often get those winds wrong, and that error matters for predicting which flights form warming contrails.",
+		paras: [
+			["The work", "I installed a contrail detection camera at the NEOSAT Lab, tracked contrails across all-sky imagery with robust line fitting, and turned their drift into wind measurements. Those feed a Gaussian-process model that learns ERA5’s wind bias across space, altitude, and time."],
+			["The model", "A separable Matérn kernel with exact Cholesky inference, GPU-accelerated, treating each observation as an average along the contrail’s path."]
+		],
+		readings: [["Wind RMSE", "2.50 → 1.84 m/s"], ["Error above noise floor", "~60% removed"], ["Mean bias", "+0.65 → +0.10 m/s"]],
+		outputs: ["presented at the London Contrail Workshop 2026"],
+		tools: "Python, CuPy, xarray, pyproj, ERA5, ADS-B"
+	},
+	pha: {
+		title: "Planetary defence", cls: "Western Physics & Astronomy", sub: "Scholars Electives Researcher", dates: "Sep 2026 – present", obs: "Prof. Paul Wiegert",
+		lede: "When a new near-Earth asteroid is found, how long do we have before it passes Earth, and does the direction it approaches from decide that? Some are only spotted after closest approach.",
+		paras: [
+			["The approach", "Earlier studies mostly used simulated asteroid populations. I’m working from the real Minor Planet Center catalogue and JPL’s close-approach records, comparing warning time against solar elongation, size, miss distance, speed, and orbit class."],
+			["Analyses", "Which objects were found before versus after closest approach; maps of where they sat relative to the Sun, coloured by days of warning; and back-propagated orbits to find when each first became plausibly visible, compared with when it was actually discovered."]
+		],
+		readings: [["Data", "MPC catalogue, JPL CAD"], ["Key variable", "Solar elongation"], ["Status", "Early phase"]],
+		tools: "Python, orbit propagation, MPC and JPL data"
+	},
+	cv: {
+		title: "CV", cls: "Curriculum vitae", dates: "Updated Nov 2026", obs: "",
+		lede: "A condensed version. The full document has every detail.",
+		paras: [
+			["Education", "Honours BSc Physics, Major in Scientific Computing, Western University, 2024 – 2028. Scholars Electives program; Dean’s Honour List 2024–25 and 2025–26."],
+			["Research", "Planetary defence with Prof. Paul Wiegert (2026 – present); contrail winds at TU Delft (2026); quantum subradiance in the Submillimetre Astronomy Lab (2025 – 26); faint meteors with the Western Meteor Physics Group (2025)."],
+			["Presentations", "Asteroids, Comets, Meteors 2026, Poznań; London Contrail Workshop 2026; Global Meteor Network Annual Meeting 2026; PhUnC 2026 (2nd place); Western Student Research Conference 2026 (3rd place); WMG NASA Day 2025."],
+			["Awards", "Rogers Family Award (2026); International Learning Award (2025); Western Scholarship of Distinction (2024)."]
+		],
+		readings: [["Papers", "1 in preparation, 2 co-authored"], ["Languages", "English, French (DELF B1)"]],
+		tools: "Python, C, C++, SQL, NumPy, SciPy, OpenCV, Qiskit, Ansys STK, Git, LaTeX, Docker"
+	}
+};
+const LOG = [
+	{ id: "skylark", title: "Western Skylark CubeSat", role: "Orbital Dynamics Team Lead", dates: "Nov 2024 – Sep 2025", text: "Ran CSA-mandated orbital tests for a 3U CubeSat using Ansys STK and NASA DAS." },
+	{ id: "cfs", title: "CAISA Fashion Show", role: "Director of Photography", dates: "Sep 2025 – present", text: "Leads a five-person photo team for one of Canada’s largest student-run charity fashion shows." },
+	{ id: "quantum", title: "Western Quantum Computing Club", role: "Quantum Developer", dates: "Sep 2024 – Apr 2025", text: "Formulated QUBO portfolio optimisation problems with D-Wave Ocean and Qiskit." },
+	{ id: "vsa", title: "Vietnamese Students’ Association", role: "VP External Affairs", dates: "Sep 2025 – present", text: "Finds and manages the association’s sponsorships." },
+	{ id: "soph", title: "Science Soph", role: "Orientation Leader", dates: "May 2026 – present", text: "Guides first-year science students through O-Week and into campus life." },
+	{ id: "hack", title: "Hackathons", role: "HackWestern, NASA Space Apps, QAI GenQ Calgary", dates: "2025 – 2026", text: "Placed 5th at QAI GenQ Calgary." }
+];
+
+// Bodies: bodies sharing an orbit sit opposite each other, so they never meet
+const PI = Math.PI;
+const BODIES = [
+	{ id: "about", ink: "about", type: "about", name: "About me", desig: "(1) Domagala-Tang", R: 0, m: 6, size: 24, minPx: 11 },
+	{ id: "wmg", ink: "wmg", type: "research", name: "Faint meteors", desig: "2025 GD", R: 125, ph: 0.3, m: 1, size: 9, minPx: 5.5 },
+	{ id: "submm", ink: "submm", type: "research", name: "Quantum subradiance", desig: "2025 RD", R: 175, ph: 2.4, m: 1, size: 9, minPx: 5.5 },
+	{ id: "delft", ink: "delft", type: "research", name: "Contrail winds", desig: "2026 GD", R: 225, ph: 4.4, m: 1, size: 9, minPx: 5.5 },
+	{ id: "pha", ink: "pha", type: "research", name: "Planetary defence", desig: "2026 RD", R: 275, ph: 1.3, m: 1, size: 9, minPx: 5.5 },
+	{ id: "cv", ink: "cv", type: "cv", name: "CV", desig: "2028 CV", R: 320, ph: 3.5, m: 0.8, size: 8, minPx: 5 },
+	{ id: "skylark", ink: "log", type: "log", name: "Skylark CubeSat", desig: "2024 VD", R: 360, ph: 0.9, m: 0.4, size: 5, minPx: 3.4 },
+	{ id: "quantum", ink: "log", type: "log", name: "Quantum Club", desig: "2024 RQ", R: 360, ph: 0.9 + PI, m: 0.4, size: 5, minPx: 3.4 },
+	{ id: "cfs", ink: "log", type: "log", name: "CAISA Photography", desig: "2025 RF", R: 400, ph: 2.2, m: 0.4, size: 5, minPx: 3.4 },
+	{ id: "vsa", ink: "log", type: "log", name: "VSA External Affairs", desig: "2025 RV", R: 400, ph: 2.2 + PI, m: 0.4, size: 5, minPx: 3.4 }
+];
+
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cvs = document.getElementById("sky");
+const ctx = cvs.getContext("2d");
+const hintEl = document.getElementById("hint");
+const panel = document.getElementById("panel");
+const COS_T = 0.74, SIN_T = 0.67;
+let W = 0, H = 0, DPR = 1, baseS = 1;
+let col = {};
+let LIGHT = false;
+let hazeSprite = null;
+
+function makeSprite(rgb) {
+	const c = document.createElement("canvas");
+	c.width = c.height = 64;
+	const g = c.getContext("2d");
+	const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+	gr.addColorStop(0, `rgba(${rgb},1)`);
+	gr.addColorStop(1, `rgba(${rgb},0)`);
+	g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+	return c;
+}
+function readTokens() {
+	const cs = getComputedStyle(document.documentElement);
+	for (const k of ["ink", "grid", "about", "wmg", "submm", "delft", "pha", "cv", "log", "panel"]) col[k] = cs.getPropertyValue("--" + k).trim();
+	LIGHT = document.documentElement.classList.contains("mode-light");
+	// on light paper the section objects use a deeper ink so they stay visible
+	hazeSprite = makeSprite(LIGHT ? mix(col.submm, col.ink, 0.4) : col.submm);
+}
+// Theme: an explicit choice wins, otherwise follow the viewer or system setting
+let chosenTheme = null;
+try { chosenTheme = localStorage.getItem("orbit-theme"); } catch (e) {}
+function systemMode() {
+	const dt = document.documentElement.getAttribute("data-theme");
+	if (dt === "light" || dt === "dark") return dt;
+	return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+function applyTheme() {
+	// dark is the default until the visitor picks otherwise
+	const m = chosenTheme || "dark";
+	const root = document.documentElement;
+	root.classList.toggle("mode-dark", m === "dark");
+	root.classList.toggle("mode-light", m === "light");
+	document.getElementById("themeBtn").textContent = m === "dark" ? "Light mode" : "Dark mode";
+	readTokens();
+}
+applyTheme();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
+new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+document.getElementById("themeBtn").addEventListener("click", () => {
+	chosenTheme = document.documentElement.classList.contains("mode-dark") ? "light" : "dark";
+	try { localStorage.setItem("orbit-theme", chosenTheme); } catch (e) {}
+	applyTheme();
+});
+
+function resize() {
+	W = innerWidth; H = innerHeight;
+	DPR = Math.min(devicePixelRatio || 1, 2);
+	cvs.width = W * DPR; cvs.height = H * DPR;
+	ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+	layout();
+}
+
+// Grid: square cells sized so a whole number of columns spans the width; rows are centred and run past the top and bottom
+const LAND = { ox: 0, oy: 0 };
+let GRID = null;
+// screen rectangles around header and footer text; grid lines stop short of them
+let KNOCK = [];
+function layout() {
+	const n = Math.max(6, Math.round(W / (W > 760 ? 46 : 34)));
+	const c = W / n;
+	const off = (H % c) / 2;
+	GRID = { n, c, y0: off - 4 * c, rows: Math.ceil((H - off) / c) + 8 };
+	// name slip hangs from the top-left corner; its right and bottom edges land on grid lines
+	const hs = getComputedStyle(document.querySelector("header"));
+	const padL = parseFloat(hs.paddingLeft), padT = parseFloat(hs.paddingTop);
+	const id = document.querySelector(".ident");
+	Object.assign(id.style, { width: "auto", height: "auto", marginLeft: -padL + "px", marginTop: -padT + "px", paddingLeft: padL + "px", paddingTop: padT + "px", paddingRight: (W > 760 ? 18 : 10) + "px", paddingBottom: "4px", maxWidth: "" });
+	let k = Math.ceil(id.getBoundingClientRect().width / c);
+	k = Math.min(k, Math.floor((document.querySelector("nav").getBoundingClientRect().left - 8) / c));
+	id.style.maxWidth = "none";
+	id.style.width = k * c + "px";
+	let yb = off;
+	const need = id.getBoundingClientRect().bottom - 4;
+	while (yb < need) yb += c;
+	id.style.height = yb + "px";
+	const identR = id.getBoundingClientRect();
+	let limit = document.querySelector("footer").getBoundingClientRect().top;
+	const tm = document.getElementById("touchMode");
+	if (tm && getComputedStyle(tm).display !== "none") limit = Math.min(limit, tm.getBoundingClientRect().top);
+	const top0 = identR.bottom + 10, bottom0 = limit - 10;
+	LAND.ox = W / 2;
+	LAND.oy = (top0 + bottom0) / 2;
+	// fit the outermost orbit between the name slip and the footer
+	baseS = Math.min(W * 0.47, ((bottom0 - top0) * 0.5) / COS_T) / 435;
+	KNOCK = [...document.querySelectorAll("nav > button, .drop > button, footer a, footer button")]
+		.map(el => ({ r: el.getBoundingClientRect(), footer: !!el.closest("footer") }))
+		.filter(k => k.r.width > 0);
+}
+if (document.fonts) document.fonts.ready.then(() => resize());
+addEventListener("resize", resize);
+resize();
+
+// World radius used for spacing, so screen gaps stay consistent on small screens
+const worldR = b => Math.max(b.size, b.minPx / baseS);
+
+// Entry: each body starts beyond the screen edge, offset along its tangent so it arrives at an angle
+BODIES.forEach((b, i) => {
+	b.size *= 1.25; b.minPx *= 1.25;
+	b.x = 0; b.y = 0; b.vx = 0; b.vy = 0;
+	if (!b.R) return;
+	b.phase = b.ph;
+	// near-equal angular speeds: conjunctions are rare and slow, so bodies stay spread
+	b.w = 0.26 * Math.pow(125 / b.R, 0.5);
+	b.delay = reduceMotion ? 0 : 0.15 + i * 0.11;
+	const ox = Math.cos(b.phase), oy = Math.sin(b.phase);
+	const tx = -oy, ty = ox;
+	const d = reduceMotion ? 0 : 950;
+	b.x = b.R * ox + d * ox - d * 0.45 * tx;
+	b.y = b.R * oy + d * oy - d * 0.45 * ty;
+	b.vx = b.w * b.R * tx; b.vy = b.w * b.R * ty;
+});
+
+const cursor = { sx: 0, sy: 0, wx: 0, wy: 0, active: false };
+const comets = [];
+let t = 0, timeScale = 1, hovered = null, mode = "land", sel = null, viewId = null, objKind = "sphere", zoomT = 0, hasMoved = false;
+const cam = { ox: 0, oy: 0, fx: 0, fy: 0, fz: 0, zoom: 1 };
+let rotX = -0.4, rotY = 0, dragging = false, down = null;
+
+// cw scales the cursor's dent, so comets can ignore it for a while after release
+function zAt(x, y, cw = 1) {
+	let s = 0;
+	for (const b of BODIES) {
+		const dx = x - b.x, dy = y - b.y;
+		s += b.m / Math.sqrt(dx * dx + dy * dy + 1600);
+	}
+	for (const c of comets) {
+		if (c.burning) continue;
+		const dx = x - c.x, dy = y - c.y;
+		s += 0.6 / Math.sqrt(dx * dx + dy * dy + 900);
+	}
+	if (cursor.active && mode === "land") {
+		const dx = x - cursor.wx, dy = y - cursor.wy;
+		s += cw * (cursor.touch ? 2.6 : 1.6) / Math.sqrt(dx * dx + dy * dy + 1600);
+	}
+	return -600 * s;
+}
+
+function proj(x, y, z) {
+	const S = baseS * cam.zoom;
+	return [cam.ox + (x - cam.fx) * S, cam.oy + ((y - cam.fy) * COS_T - (z - cam.fz) * SIN_T) * S];
+}
+function unproj(sx, sy) {
+	const S = baseS * cam.zoom;
+	return [cam.fx + (sx - cam.ox) / S, cam.fy + (sy - cam.oy) / (S * COS_T)];
+}
+
+function step(dt) {
+	const movers = BODIES.filter(b => b.R);
+	for (const b of movers) {
+		b.phase += b.w * dt;
+		if (t < b.delay) continue;
+		const c = Math.cos(b.phase), s = Math.sin(b.phase);
+		const tvx = -b.R * b.w * s, tvy = b.R * b.w * c;
+		const since = t - b.delay;
+		// heavy damping during the entry glide, easing to normal
+		// critically damped spring: returns without overshoot or pulsing
+		const K = 2.2;
+		const C = since < 2.6 ? 4.6 - 1.6 * (since / 2.6) : 3.0;
+		let ax = K * (b.R * c - b.x) + C * (tvx - b.vx);
+		let ay = K * (b.R * s - b.y) + C * (tvy - b.vy);
+		if (cursor.active && mode === "land") {
+			const dx = cursor.wx - b.x, dy = cursor.wy - b.y;
+			const f = (cursor.touch ? 5.5e6 : 2.4e6) / Math.pow(dx * dx + dy * dy + 1600, 1.5);
+			ax += dx * f; ay += dy * f;
+		}
+		for (const k of comets) {
+			if (k.burning) continue;
+			const dx = k.x - b.x, dy = k.y - b.y;
+			const f = 3.2e6 / Math.pow(dx * dx + dy * dy + 1600, 1.5);
+			ax += dx * f; ay += dy * f;
+		}
+		// soft repulsion between bodies keeps them spread out (comets excluded)
+		for (const o of BODIES) {
+			if (o === b) continue;
+			const dx = b.x - o.x, dy = b.y - o.y;
+			const r = Math.hypot(dx, dy * COS_T) || 1;
+			// short range: only acts when a disturbance pushes bodies together, never between neighbouring orbits
+			const range = 16 + worldR(b) + worldR(o);
+			if (r > range) continue;
+			const f = 420 * Math.pow(1 - r / range, 2) / r;
+			ax += dx * f; ay += dy * f;
+		}
+		b.vx += ax * dt; b.vy += ay * dt;
+	}
+	for (const k of comets) {
+		if (k.burning) { k.burn -= dt; continue; }
+		let ax = 0, ay = 0, near = null, nd = Infinity;
+		for (const b of BODIES) {
+			const dx = b.x - k.x, dy = b.y - k.y, r2 = dx * dx + dy * dy;
+			const f = 1.5e6 * b.m / Math.pow(r2 + 400, 1.5);
+			ax += dx * f; ay += dy * f;
+			if (b.R) {
+				const d = Math.sqrt(r2) - worldR(b);
+				if (d < nd) { nd = d; near = b; }
+			}
+		}
+		k.vx += ax * dt; k.vy += ay * dt;
+		k.x += k.vx * dt; k.y += k.vy * dt;
+		k.age += dt;
+		// fixed lifetime of about 14 s; touching the central body still burns it up
+		k.life -= dt / 14;
+		// a comet pressed against one body for a while is stuck (it rattles at the spacing limit), so it decays fast; co-orbits sit further out and are untouched
+		if (near && nd < 14 / baseS) { if (near === k.stuckTo) k.stuck += dt; k.stuckTo = near; }
+		else k.stuck = Math.max(0, k.stuck - dt * 1.5);
+		if (k.stuck > 1.8) k.life -= dt * 5;
+		if (k.life <= 0) { k.burning = true; k.burn = 0.5; }
+	}
+	for (const b of movers) {
+		if (t < b.delay) continue;
+		b.x += b.vx * dt; b.y += b.vy * dt;
+	}
+	separate();
+}
+
+// Hard spacing: push overlapping pairs apart and cancel their closing speed
+function separate() {
+	const list = BODIES.filter(b => !b.R || t >= b.delay);
+	const gap = 6 / baseS;
+	for (let it = 0; it < 2; it++) {
+		for (let i = 0; i < list.length; i++) {
+			for (let j = i + 1; j < list.length; j++) {
+				const a = list[i], b = list[j];
+				// measured as seen on screen, where the tilt squashes y
+				let dx = b.x - a.x, dy = (b.y - a.y) * COS_T;
+				let d = Math.hypot(dx, dy);
+				const min = worldR(a) + worldR(b) + gap;
+				if (d >= min) continue;
+				if (d < 1e-6) { dx = 1; dy = 0; d = 1; }
+				const nx = dx / d, ny = dy / d, over = min - d;
+				const wa = a.R ? 0.5 : 0, wb = a.R ? 0.5 : 1;
+				a.x -= nx * over * wa; a.y -= ny * over * wa / COS_T;
+				b.x += nx * over * wb; b.y += ny * over * wb / COS_T;
+				const rv = (b.vx - a.vx) * nx + (b.vy - a.vy) * COS_T * ny;
+				if (rv < 0) {
+					a.vx += nx * rv * wa; a.vy += ny * rv * wa / COS_T;
+					b.vx -= nx * rv * wb; b.vy -= ny * rv * wb / COS_T;
+				}
+			}
+		}
+	}
+	// comets glance off orbiting bodies but burn up on contact with the central body
+	for (const k of comets) {
+		if (k.burning) continue;
+		for (const b of list) {
+			const dx = k.x - b.x, dy = k.y - b.y, d = Math.hypot(dx, dy) || 1;
+			const min = worldR(b) + 3 / baseS + gap * 0.5;
+			if (d >= min) continue;
+			if (!b.R) { k.burning = true; k.burn = 0.5; break; }
+			const nx = dx / d, ny = dy / d;
+			k.x = b.x + nx * min; k.y = b.y + ny * min;
+			const rv = k.vx * nx + k.vy * ny;
+			if (rv < 0) { k.vx -= 1.6 * rv * nx; k.vy -= 1.6 * rv * ny; }
+		}
+	}
+}
+
+function ease(cur, target, dt, rate) { return cur + (target - cur) * (1 - Math.exp(-dt * rate)); }
+
+function objRadius() {
+	return W > 760 ? Math.min(W * 0.1, H * 0.22) : Math.min(W * 0.2, H * 0.085);
+}
+const EXTENT = { sphere: 1.2, about: 1.2, cv: 1.2, wmg: 1.5, submm: 1.4, delft: 1.6, pha: 1.7, skylark: 1.8 };
+
+function updateCamera(dt) {
+	const wide = W > 760;
+	let tgt;
+	if (mode === "zoom" && sel) {
+		tgt = { ox: wide ? W * 0.2 : W / 2, oy: wide ? H * 0.54 : H * 0.25, fx: sel.x, fy: sel.y, fz: zAt(sel.x, sel.y), zoom: 4.5 };
+	} else {
+		tgt = { ox: LAND.ox, oy: LAND.oy, fx: 0, fy: 0, fz: 0, zoom: 1 };
+	}
+	for (const k in tgt) cam[k] = ease(cam[k], tgt[k], dt, 3.2);
+	zoomT = ease(zoomT, mode === "zoom" ? 1 : 0, dt, 3.2);
+}
+
+// grid points live at fixed landing-screen positions, mapped to the plane so they dent and zoom with the system
+function gp(sx, sy) {
+	const wx = (sx - LAND.ox) / baseS, wy = (sy - LAND.oy) / (baseS * COS_T);
+	return proj(wx, wy, zAt(wx, wy));
+}
+function drawGrid() {
+	const G = GRID;
+	if (!G) return;
+	const g = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.hypot(W, H) * 0.62);
+	const a = 0.26 * (1 - zoomT * 0.55);
+	g.addColorStop(0, `rgba(${col.grid},${a})`);
+	g.addColorStop(1, `rgba(${col.grid},${a * 0.45})`);
+	ctx.strokeStyle = g;
+	ctx.lineWidth = 1;
+	// knock out a padded box around each text link (even-odd clip), so lines never cross the header or footer text
+	ctx.save();
+	ctx.beginPath();
+	ctx.rect(0, 0, W, H);
+	const hideFooter = mode === "zoom" && W <= 760;
+	for (const k of KNOCK) {
+		if (k.footer && hideFooter) continue;
+		ctx.rect(k.r.left - 8, k.r.top - 6, k.r.width + 16, k.r.height + 12);
+	}
+	ctx.clip("evenodd");
+	ctx.beginPath();
+	const sub = 4, seg = G.c / sub;
+	for (let j = 0; j <= G.rows; j++) {
+		const sy = G.y0 + j * G.c;
+		for (let k = 0; k <= G.n * sub; k++) {
+			const p = gp(k * seg, sy);
+			k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]);
+		}
+	}
+	for (let i = 0; i <= G.n; i++) {
+		const sx = i * G.c;
+		for (let k = 0; k <= G.rows * sub; k++) {
+			const p = gp(sx, G.y0 + k * seg);
+			k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]);
+		}
+	}
+	ctx.stroke();
+	ctx.restore();
+}
+
+function mix(a, b, f) {
+	const x = a.split(",").map(Number), y = b.split(",").map(Number);
+	return x.map((v, i) => Math.round(v + (y[i] - v) * f)).join(",");
+}
+function bodyScreen(b) {
+	const p = proj(b.x, b.y, zAt(b.x, b.y));
+	return { x: p[0], y: p[1], r: Math.max(b.size * baseS * cam.zoom, b.minPx) };
+}
+
+function drawBodies() {
+	for (const b of BODIES) {
+		const s = bodyScreen(b);
+		const alpha = 1 - zoomT;
+		if (alpha < 0.01) continue;
+		const tint = col[b.ink];
+		const g = ctx.createRadialGradient(s.x - s.r * 0.35, s.y - s.r * 0.35, s.r * 0.1, s.x, s.y, s.r);
+		// lit from the upper left: a soft white highlight, full ink at the rim
+		g.addColorStop(0, `rgba(${mix(tint, "255,255,255", LIGHT ? 0.2 : 0.42)},${alpha})`);
+		g.addColorStop(0.55, `rgba(${tint},${alpha})`);
+		g.addColorStop(1, `rgba(${mix(tint, "0,0,0", 0.22)},${alpha})`);
+		ctx.fillStyle = g;
+		ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 2 * PI); ctx.fill();
+		// plate-style ink circle: always faint on research bodies, full on hover
+		if (b.type === "research" || b === hovered) {
+			ctx.strokeStyle = `rgba(${tint},${alpha * (b === hovered ? 0.9 : 0.35)})`;
+			ctx.lineWidth = b === hovered ? 1.3 : 1;
+			ctx.beginPath(); ctx.ellipse(s.x, s.y, s.r + 7, s.r + 5.5, 0.4, 0.15, 2 * PI - 0.1); ctx.stroke();
+		}
+		if (b === hovered && mode === "land") annotate(b, s, tint);
+	}
+}
+
+function annotate(b, s, tint) {
+	const flip = s.x > W - 230;
+	const dir = flip ? -1 : 1;
+	const ax = s.x + dir * (s.r + 6), ay = s.y - (s.r + 4);
+	const bx = ax + dir * 16, by = ay - 16;
+	ctx.strokeStyle = `rgba(${tint},0.9)`;
+	ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.lineTo(bx + dir * 8, by); ctx.stroke();
+	ctx.textAlign = flip ? "right" : "left";
+	ctx.textBaseline = "middle";
+	ctx.fillStyle = `rgba(${tint},1)`;
+	ctx.font = '16px "Old Standard TT", Georgia, serif';
+	ctx.fillText(b.desig, bx + dir * 12, by - 1);
+	ctx.fillStyle = `rgba(${col.ink},0.75)`;
+	ctx.font = '13px "Libre Franklin", Arial, sans-serif';
+	ctx.fillText(b.name, bx + dir * 12, by + 16);
+}
+
+function drawComets(dt) {
+	for (let i = comets.length - 1; i >= 0; i--) {
+		const k = comets[i];
+		if (Math.hypot(k.x, k.y) > 2600 || (k.burning && k.burn <= 0)) { comets.splice(i, 1); continue; }
+		// ignore the cursor for 1 s after release, then ease it in over the next second
+		const cw = Math.min(1, Math.max(0, k.age - 1));
+		const head = proj(k.x, k.y, zAt(k.x, k.y, cw));
+		let fade = Math.min(1, k.life * 4);
+		if (k.burning) {
+			// burn-up: an expanding ink ring while the tail shrinks away
+			const p = 1 - k.burn / 0.5;
+			fade = 1 - p;
+			ctx.strokeStyle = `rgba(${col.ink},${fade * 0.8})`;
+			ctx.lineWidth = 1.2;
+			ctx.beginPath(); ctx.arc(head[0], head[1], 3 + p * 18, 0, 2 * PI); ctx.stroke();
+			if (k.trail.length > 1) k.trail.splice(0, 2);
+		} else {
+			k.trail.push(head);
+			if (k.trail.length > 46) k.trail.shift();
+		}
+		ctx.lineWidth = 1.8;
+		for (let j = 1; j < k.trail.length; j++) {
+			const a = (j / k.trail.length) * 0.9 * fade;
+			ctx.strokeStyle = `rgba(${col.ink},${a})`;
+			ctx.beginPath(); ctx.moveTo(k.trail[j - 1][0], k.trail[j - 1][1]); ctx.lineTo(k.trail[j][0], k.trail[j][1]); ctx.stroke();
+		}
+		if (k.burning) continue;
+		ctx.fillStyle = `rgba(${col.ink},${fade})`;
+		ctx.beginPath(); ctx.arc(head[0], head[1], 3.2, 0, 2 * PI); ctx.fill();
+	}
+}
+
+function drawAim() {
+	if (!down || !down.aiming) return;
+	const dx = down.lx - down.x, dy = down.ly - down.y;
+	ctx.strokeStyle = `rgba(${col.ink},0.45)`;
+	ctx.setLineDash([3, 5]);
+	ctx.beginPath(); ctx.moveTo(down.x, down.y); ctx.lineTo(down.lx, down.ly); ctx.stroke();
+	ctx.setLineDash([]);
+	ctx.fillStyle = `rgba(${col.ink},0.8)`;
+	ctx.beginPath(); ctx.arc(down.x, down.y, 2.6, 0, 2 * PI); ctx.fill();
+	const len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
+	ctx.strokeStyle = `rgba(${col.ink},0.6)`;
+	ctx.beginPath();
+	ctx.moveTo(down.lx - ux * 9 - uy * 5, down.ly - uy * 9 + ux * 5);
+	ctx.lineTo(down.lx, down.ly);
+	ctx.lineTo(down.lx - ux * 9 + uy * 5, down.ly - uy * 9 - ux * 5);
+	ctx.stroke();
+}
+
+function spawnComet(x0, y0, x1, y1) {
+	const a = unproj(x0, y0), b = unproj(x1, y1);
+	if (comets.length >= 3) comets.shift();
+	comets.push({ x: a[0], y: a[1], vx: (b[0] - a[0]) * 1.8, vy: (b[1] - a[1]) * 1.8, age: 0, life: 1, stuck: 0, burning: false, burn: 0, trail: [] });
+}
+
+// ---------- Section objects, all drawn in one point-and-line style ----------
+const rand = (a, b) => a + Math.random() * (b - a);
+function gauss() { return Math.sqrt(-2 * Math.log(Math.random() + 1e-9)) * Math.cos(2 * PI * Math.random()); }
+function norm(v) { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }
+function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+function randUnit() { return norm([gauss(), gauss(), gauss()]); }
+
+const SPHERE = [];
+for (let i = 0, n = 700; i < n; i++) {
+	const y = 1 - (i / (n - 1)) * 2, r = Math.sqrt(1 - y * y), a = i * 2.39996;
+	SPHERE.push([Math.cos(a) * r, y, Math.sin(a) * r]);
+}
+const METEORS = [];
+const WIND = Array.from({ length: 300 }, () => [rand(-1.3, 1.3), [-0.3, 0, 0.3][Math.floor(Math.random() * 3)] + rand(-0.06, 0.06), rand(-1.3, 1.3)]);
+const HAZE = Array.from({ length: 240 }, () => ({ p: [gauss() * 0.45, gauss() * 0.45, gauss() * 0.45], s: rand(0.08, 0.22), ph: rand(0, 2 * PI) }));
+const FLYBYS = Array.from({ length: 5 }, (_, i) => {
+	const d = randUnit(), n = norm(cross(d, randUnit()));
+	return { d, n, b: 0.42 + i * 0.22, sp: rand(0.35, 0.6), s: rand(-2.4, 2.4) };
+});
+const SATS = [0, 1, 2].map(i => {
+	const a = norm([Math.cos(i * 2.1), 0.15 + i * 0.35, Math.sin(i * 2.1)]);
+	const e1 = norm(cross(a, [0, 1, 0.01])), e2 = cross(a, e1);
+	return { e1, e2, r: 1.3 + i * 0.16, w: 0.9 - i * 0.2, th: i * 2 };
+});
+
+let RM = [1, 0, 1, 0];
+function rot(v) {
+	const [cy, sy, cx, sx] = RM;
+	const x = v[0] * cy + v[2] * sy, z1 = -v[0] * sy + v[2] * cy;
+	return [x, v[1] * cx - z1 * sx, v[1] * sx + z1 * cx];
+}
+function dots(points, C, R, tint, alpha, scale, size) {
+	for (const v of points) {
+		const p = rot([v[0] * scale, v[1] * scale, v[2] * scale]);
+		const depth = (p[2] / scale + 1) / 2;
+		ctx.fillStyle = `rgba(${tint},${alpha * (0.15 + 0.75 * depth)})`;
+		const r = size * (0.6 + 1.3 * depth);
+		ctx.fillRect(C[0] + p[0] * R - r / 2, C[1] + p[1] * R - r / 2, r, r);
+	}
+}
+function line3(pts, C, R, tint, alpha) {
+	ctx.strokeStyle = `rgba(${tint},${alpha})`;
+	ctx.beginPath();
+	pts.forEach((v, i) => { const p = rot(v); i ? ctx.lineTo(C[0] + p[0] * R, C[1] + p[1] * R) : ctx.moveTo(C[0] + p[0] * R, C[1] + p[1] * R); });
+	ctx.stroke();
+}
+
+function drawObject(dt) {
+	if (!sel || zoomT < 0.02) return;
+	const C = proj(sel.x, sel.y, zAt(sel.x, sel.y));
+	const R = objRadius();
+	const A = zoomT * (LIGHT ? 1.8 : 1);
+	const tint = LIGHT ? mix(col[sel.ink], col.ink, 0.6) : col[sel.ink];
+	RM = [Math.cos(rotY), Math.sin(rotY), Math.cos(rotX), Math.sin(rotX)];
+	ctx.lineWidth = LIGHT ? 1.4 : 1;
+
+	if (objKind === "wmg") {
+		dots(SPHERE, C, R, tint, A * 0.8, 1, 1);
+		if (Math.random() < dt * 4) {
+			const u = randUnit(), tan = norm(cross(u, randUnit()));
+			const v = norm([-u[0] + tan[0] * 0.5, -u[1] + tan[1] * 0.5, -u[2] + tan[2] * 0.5]);
+			METEORS.push({ p: [u[0] * 1.9, u[1] * 1.9, u[2] * 1.9], v, burn: 0 });
+		}
+		for (let i = METEORS.length - 1; i >= 0; i--) {
+			const m = METEORS[i];
+			if (m.burn > 0) {
+				m.burn -= dt;
+				const p = rot(m.p);
+				ctx.fillStyle = `rgba(${tint},${A * m.burn * 3})`;
+				ctx.beginPath(); ctx.arc(C[0] + p[0] * R, C[1] + p[1] * R, 2.5, 0, 2 * PI); ctx.fill();
+				if (m.burn <= 0) METEORS.splice(i, 1);
+				continue;
+			}
+			for (let k = 0; k < 3; k++) m.p[k] += m.v[k] * dt * 1.1;
+			const r = Math.hypot(m.p[0], m.p[1], m.p[2]);
+			if (r < 1.03) { m.burn = 0.3; continue; }
+			if (r > 2.4) { METEORS.splice(i, 1); continue; }
+			const tail = [m.p[0] - m.v[0] * 0.28, m.p[1] - m.v[1] * 0.28, m.p[2] - m.v[2] * 0.28];
+			line3([tail, m.p], C, R, tint, A * 0.85);
+		}
+	} else if (objKind === "delft") {
+		const f = (x, y, z) => [0.55 + 0.3 * Math.sin(1.7 * z + t * 0.15) + 0.35 * y, 0, 0.22 * Math.cos(1.4 * x + t * 0.25)];
+		line3([[-1.3, 0.45, -1.3], [1.3, 0.45, -1.3], [1.3, 0.45, 1.3], [-1.3, 0.45, 1.3], [-1.3, 0.45, -1.3]], C, R, tint, A * 0.25);
+		for (const p of WIND) {
+			const v = f(p[0], p[1], p[2]);
+			p[0] += v[0] * dt * 0.6; p[2] += v[2] * dt * 0.6;
+			if (p[0] > 1.3) p[0] = -1.3;
+			if (p[2] > 1.3) p[2] = -1.3; else if (p[2] < -1.3) p[2] = 1.3;
+			const tail = [p[0] - v[0] * 0.16, p[1], p[2] - v[2] * 0.16];
+			line3([tail, p], C, R, tint, A * (0.35 + 0.25 * (p[1] + 0.36) / 0.72));
+		}
+	} else if (objKind === "submm") {
+		for (const h of HAZE) {
+			const p = rot(h.p);
+			const sz = h.s * R * (1 + 0.25 * p[2]);
+			ctx.globalAlpha = (LIGHT ? zoomT * 1.15 : A) * (0.10 + 0.07 * Math.sin(t * 0.7 + h.ph));
+			ctx.drawImage(hazeSprite, C[0] + p[0] * R - sz, C[1] + p[1] * R - sz, sz * 2, sz * 2);
+		}
+		ctx.globalAlpha = 1;
+		dots(SPHERE.filter((_, i) => i % 5 === 0), C, R, tint, A * 0.35, 0.85, 0.9);
+	} else if (objKind === "pha") {
+		dots(SPHERE.filter((_, i) => i % 2 === 0), C, R, tint, A * 0.85, 0.32, 1);
+		for (const fb of FLYBYS) {
+			const at = s => { const bend = fb.b * (1 - 0.3 / (1 + s * s)); return [fb.n[0] * bend + fb.d[0] * s, fb.n[1] * bend + fb.d[1] * s, fb.n[2] * bend + fb.d[2] * s]; };
+			const pts = [];
+			for (let s = -2.4; s <= 2.4; s += 0.12) pts.push(at(s));
+			ctx.setLineDash([2, 4]);
+			line3(pts, C, R, tint, A * 0.35);
+			ctx.setLineDash([]);
+			fb.s += fb.sp * dt;
+			if (fb.s > 2.4) fb.s = -2.4;
+			const p = rot(at(fb.s));
+			ctx.fillStyle = `rgba(${tint},${A})`;
+			ctx.beginPath(); ctx.arc(C[0] + p[0] * R, C[1] + p[1] * R, 2.6, 0, 2 * PI); ctx.fill();
+		}
+	} else if (objKind === "skylark") {
+		dots(SPHERE, C, R, tint, A * 0.8, 1, 1);
+		for (const s of SATS) {
+			const pts = [];
+			for (let k = 0; k <= 72; k++) {
+				const a = k / 72 * 2 * PI;
+				pts.push([s.r * (Math.cos(a) * s.e1[0] + Math.sin(a) * s.e2[0]), s.r * (Math.cos(a) * s.e1[1] + Math.sin(a) * s.e2[1]), s.r * (Math.cos(a) * s.e1[2] + Math.sin(a) * s.e2[2])]);
+			}
+			line3(pts, C, R, tint, A * 0.3);
+			s.th += s.w * dt;
+			const p = rot([s.r * (Math.cos(s.th) * s.e1[0] + Math.sin(s.th) * s.e2[0]), s.r * (Math.cos(s.th) * s.e1[1] + Math.sin(s.th) * s.e2[1]), s.r * (Math.cos(s.th) * s.e1[2] + Math.sin(s.th) * s.e2[2])]);
+			ctx.fillStyle = `rgba(${tint},${A})`;
+			ctx.fillRect(C[0] + p[0] * R - 2.5, C[1] + p[1] * R - 2.5, 5, 5);
+		}
+	} else {
+		dots(SPHERE, C, R, tint, A * 0.85, 1, 1);
+	}
+}
+
+function hitTest(px, py) {
+	let best = null, bd = Infinity;
+	for (const b of BODIES) {
+		const s = bodyScreen(b);
+		const d = Math.hypot(px - s.x, py - s.y);
+		if (d < s.r + 14 && d < bd) { bd = d; best = b; }
+	}
+	return best;
+}
+
+let last = performance.now();
+function frame(now) {
+	const raw = Math.min((now - last) / 1000, 1 / 30);
+	last = now;
+	const target = mode === "zoom" ? 0.25 : hovered ? 0.35 : 1;
+	timeScale = ease(timeScale, target, raw, 4);
+	t += raw;
+	const sub = 3, dt = raw * timeScale / sub;
+	for (let i = 0; i < sub; i++) step(dt);
+	if (cursor.active) {
+		const w = unproj(cursor.sx, cursor.sy);
+		cursor.wx = w[0]; cursor.wy = w[1];
+	}
+	updateCamera(raw);
+	if (!dragging) rotY += raw * 0.22;
+	ctx.clearRect(0, 0, W, H);
+	drawGrid();
+	drawComets(raw);
+	drawBodies();
+	drawAim();
+	drawObject(raw);
+	hintEl.style.opacity = !hasMoved && t > 6 && mode === "land" ? 1 : 0;
+	requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+setTimeout(() => document.body.classList.add("ready"), 50);
+
+// ---------- Pointer handling ----------
+// hover acts as a mass; dragging across empty space aims a comet; in a section, drag rotates and a click off the object returns
+addEventListener("pointermove", e => {
+	cursor.sx = e.clientX; cursor.sy = e.clientY;
+	cursor.touch = e.pointerType !== "mouse";
+	if (down) {
+		const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
+		if (mode === "zoom" && dragging) {
+			rotY += (e.clientX - down.lx) * 0.008;
+			rotX += (e.clientY - down.ly) * 0.008;
+		} else if (mode === "land" && !down.body && moved > 12 && (down.mouse || !coarse || touchMode === "throw")) {
+			down.aiming = true;
+			cursor.active = false;
+		}
+		down.lx = e.clientX; down.ly = e.clientY;
+	}
+	if (e.target === cvs) {
+		hasMoved = true;
+		if (!(down && down.aiming)) cursor.active = mode === "land" && (e.pointerType === "mouse" || (!!down && (!coarse || touchMode === "pull")));
+		hovered = mode === "land" && !(down && down.aiming) ? hitTest(e.clientX, e.clientY) : null;
+		cvs.style.cursor = hovered ? "pointer" : (down && down.aiming) || dragging ? "grabbing" : mode === "zoom" ? "grab" : "crosshair";
+	} else if (!down) {
+		cursor.active = false; hovered = null;
+	}
+});
+cvs.addEventListener("pointerdown", e => {
+	down = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, body: mode === "land" ? hitTest(e.clientX, e.clientY) : null, aiming: false, mouse: e.pointerType === "mouse" };
+	if (mode === "zoom") dragging = true;
+	try { cvs.setPointerCapture(e.pointerId); } catch (err) {}
+	if (e.pointerType !== "mouse" && mode === "land") { cursor.sx = e.clientX; cursor.sy = e.clientY; cursor.touch = true; cursor.active = !coarse || touchMode === "pull"; hasMoved = true; }
+});
+// a cancelled touch (taken by the browser or app) still throws the comet from its last position
+function endPointer(e) {
+	if (down) {
+		const cancel = e.type === "pointercancel";
+		const ex = cancel ? down.lx : e.clientX, ey = cancel ? down.ly : e.clientY;
+		const moved = Math.hypot(ex - down.x, ey - down.y);
+		if (mode === "land") {
+			if (down.aiming && moved > 20) spawnComet(down.x, down.y, ex, ey);
+			else if (moved < 8 && down.body && !cancel) go(down.body.id);
+		} else if (mode === "zoom" && moved < 8 && !cancel && sel) {
+			const C = proj(sel.x, sel.y, zAt(sel.x, sel.y));
+			if (Math.hypot(ex - C[0], ey - C[1]) > objRadius() * (EXTENT[objKind] || 1.2)) go("sky");
+		}
+	}
+	dragging = false; down = null;
+	if (e.pointerType !== "mouse") { cursor.active = false; hovered = null; }
+}
+addEventListener("pointerup", endPointer);
+addEventListener("pointercancel", endPointer);
+document.addEventListener("pointerleave", () => { cursor.active = false; hovered = null; });
+
+// ---------- Routing: every view has a plain #name so it can be linked directly ----------
+function go(id) { location.hash = id; }
+function route() {
+	const id = location.hash.slice(1);
+	const logIds = LOG.map(l => l.id);
+	if (!id || id === "sky") return closeView();
+	const body = BODIES.find(b => b.id === id) || (logIds.includes(id) ? BODIES.find(b => b.type === "log") : null);
+	if (!body) return closeView();
+	openView(body, id);
+}
+addEventListener("hashchange", route);
+
+function openView(body, id) {
+	sel = body; viewId = id; mode = "zoom"; hovered = null; cursor.active = false;
+	objKind = body.type === "log" ? (id === "skylark" ? "skylark" : "sphere") : body.id;
+	METEORS.length = 0;
+	comets.length = 0;
+	document.body.classList.add("zoomed");
+	closeMenu();
+	panel.style.setProperty("--tint", `var(--${body.ink})`);
+	panel.innerHTML = body.type === "log" ? logHTML(id) : sectionHTML(body);
+	panel.classList.add("open");
+	panel.scrollTop = 0;
+	if (body.type === "log" && id !== LOG[0].id) {
+		const el = document.getElementById("log-" + id);
+		if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "nearest" }), 450);
+	}
+	panel.querySelector(".back").addEventListener("click", () => go("sky"));
+}
+function closeView() {
+	mode = "land";
+	document.body.classList.remove("zoomed");
+	panel.classList.remove("open");
+}
+
+function sectionHTML(b) {
+	const d = DATA[b.id];
+	const obs = d.obs ? `<dt>Observers</dt><dd>${d.obs}</dd>` : "";
+	const paras = (d.paras || []).map(([h, x]) => `<p><span class="run">${h}.</span> ${x}</p>`).join("");
+	const readings = d.readings ? `<dl class="elements readings">${d.readings.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>` : "";
+	const outs = d.outputs ? `<p class="small"><span class="run">Outputs.</span> ${d.outputs.join("; ")}.</p>` : "";
+	const tools = d.tools ? `<p class="small"><span class="run">Tools.</span> ${d.tools}.</p>` : "";
+	const extra = b.type === "cv" ? `<p>The full CV is <a href="#cv">available as a PDF</a>.</p>` : "";
+	return `<button class="back">Back</button>
+		<h2>${d.title}</h2>
+		<div class="cols">
+			<div class="main"><p class="lede">${d.lede}</p>${paras}${extra}
+				<figure class="plate"><div class="print"></div><figcaption>Fig. 1. Photo caption goes here.</figcaption></figure></div>
+			<div class="side">
+				<dl class="elements"><dt>Designation</dt><dd class="des">${b.desig}</dd><dt>Discovered</dt><dd>${d.dates}</dd><dt>Class</dt><dd>${d.cls}</dd>${d.sub ? `<dt>Subclass</dt><dd>${d.sub}</dd>` : ""}${obs}</dl>
+				${readings}${outs}${tools}
+			</div>
+		</div>`;
+}
+function logHTML(id) {
+	const items = LOG.map(l => `<div class="entry${l.id === id ? " hit" : ""}" id="log-${l.id}"><div class="row"><span class="run">${l.title}</span><span class="when">${l.dates}</span></div><div class="role">${l.role}</div><p>${l.text}</p></div>`).join("");
+	return `<button class="back">Back</button><h2>Logbook</h2>${items}`;
+}
+
+// ---------- Navigation ----------
+const resBtn = document.getElementById("resBtn");
+const resMenu = document.getElementById("resMenu");
+function closeMenu() { resMenu.classList.remove("open"); resBtn.setAttribute("aria-expanded", "false"); }
+document.querySelectorAll("[data-go]").forEach(el => el.addEventListener("click", () => go(el.dataset.go)));
+resBtn.addEventListener("click", e => {
+	e.stopPropagation();
+	const open = resMenu.classList.toggle("open");
+	resBtn.setAttribute("aria-expanded", open);
+});
+document.addEventListener("click", e => { if (!e.target.closest(".drop")) closeMenu(); });
+addEventListener("keydown", e => {
+	if (e.key === "Escape") { closeMenu(); if (mode === "zoom") go("sky"); }
+});
+
+// Touch mode: on phones a drag either pulls the system or throws a comet
+let touchMode = "pull";
+const coarse = matchMedia("(pointer: coarse) and (max-width: 760px)").matches;
+function setTouchMode(m) {
+	touchMode = m;
+	document.querySelectorAll("#touchMode button").forEach(btn => btn.setAttribute("aria-pressed", btn.dataset.mode === m));
+	if (coarse) hintEl.textContent = m === "pull" ? "Touch and drag to pull the system" : "Drag to throw a comet";
+}
+document.querySelectorAll("#touchMode button").forEach(btn => btn.addEventListener("click", () => setTouchMode(btn.dataset.mode)));
+setTouchMode("pull");
+
+// Deep links open after the entry glide finishes
+if (location.hash && location.hash !== "#sky") setTimeout(route, reduceMotion ? 0 : 2600);
+</script>
+</body>
+</html>

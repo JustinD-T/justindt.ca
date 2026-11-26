@@ -1,0 +1,125 @@
+# 04. Plan
+
+Work top to bottom. Tick each box when the task is done and verified. A milestone is finished only when every item under "Done when" is true. If something blocks you, stop and ask (see `CLAUDE.md` rule 7); do not skip ahead.
+
+---
+
+## M0. Project setup
+
+- [ ] M0.1 Create the Astro project (TypeScript strict, static output) in the repo root, keeping `CLAUDE.md`, `docs/`, `content/`, `design/`, and `reference/` in place.
+- [ ] M0.2 Configure ESLint and Prettier for tabs; add `npm run check` (types, lint, unit tests) and `npm run test:e2e` (Playwright).
+- [ ] M0.3 Install Playwright and Vitest; add one passing smoke test each.
+- [ ] M0.4 Self-host Old Standard TT (400, 700, 400 italic) and Libre Franklin (400, 500, 600) as woff2 with `font-display: swap`.
+- [ ] M0.5 Write the repo `README.md` with setup commands and the owner workflow from `03-CONTENT.md`.
+
+**Done when:** `npm run dev`, `npm run build`, `npm run check`, and `npm run test:e2e` all succeed on a clean clone.
+
+---
+
+## M1. Faithful port (single page, behaviour first)
+
+Goal: the landing page and section zooms behave exactly like the prototype, split into modules. Text and colours may still be temporary constants in this milestone only, but isolate them in one file (`src/sky/temp-text.ts`, `src/styles/temp-colors.css`) so M2 and M3 can delete them.
+
+- [ ] M1.1 Port `projection.ts`, `sim.ts`, `camera.ts` with all constants moved to `src/config/physics.ts`, `layout.ts`, and `bodies.ts`, matching `02-SPEC.md` sections 1 to 4 and 8.
+- [ ] M1.2 Port `grid.ts` including the cell-sizing algorithm, slip snapping, and knockouts (spec section 2).
+- [ ] M1.3 Port `bodies-draw.ts` (shading, ink ellipses, hover annotation) and `comets.ts` (spec sections 5 to 7).
+- [ ] M1.4 Port every section animation into `src/sky/objects/`, one file each, with constants in `src/config/objects.ts`.
+- [ ] M1.5 Port `input.ts` (mouse, touch, phone switch, pointer capture, cancel handling, keyboard) and `theme.ts`.
+- [ ] M1.6 Port the header, name slip, nav with dropdown, footer, hint, phone switch, and panel markup and CSS.
+- [ ] M1.7 Visual parity test: Playwright screenshots of the prototype and the port at 1440×900, 1280×800, and 390×844, in both themes, for the landing view (after the entry animation, with a fixed random seed and frozen time) and for each section. Add a test-only hook to freeze time and seed randomness in both builds. Diffs must be visually negligible; attach the screenshots to the commit.
+- [ ] M1.8 Interaction tests: hover shows the annotation; clicking a body opens its section; drag throws a comet; a comet touching the centre burns up; a comet resting on a body for 2 s burns up; clicking off the object exits; Escape exits; the phone switch only appears on phone viewports.
+
+**Done when:** every M1 test passes and side-by-side manual use of the prototype and the port feels identical.
+
+---
+
+## M2. Design tokens and theming
+
+- [ ] M2.1 `scripts/build-tokens.ts` reads `design/tokens.json` and writes `src/styles/tokens.css`: light values on `:root` and `html.mode-light`, dark values on `html.mode-dark`, each colour as an `r, g, b` triplet variable (`--ink: 44, 19, 32`). Also emit the shading and `lightObjectInkMix` numbers as variables. Run it automatically before `dev` and `build`.
+- [ ] M2.2 Replace every temporary colour with token variables; delete `temp-colors.css`.
+- [ ] M2.3 Add a check (in `npm run check`) that fails if any hex, `rgb(`, `hsl(`, or named colour appears in `src/` outside `tokens.css`.
+- [ ] M2.4 Dark default with no flash (spec section 9); toggle stored under `orbit-theme`.
+- [ ] M2.5 Prove maintainability: switch `activePalette` to `baltic`, rebuild, screenshot, switch back. Document the steps in the README.
+
+**Done when:** changing a value in `tokens.json` is the only way colours change, and the colour check passes.
+
+---
+
+## M3. Content pipeline
+
+- [ ] M3.1 Content collections and strict Zod schemas for every file in `content/` (see `03-CONTENT.md`).
+- [ ] M3.2 `lib/content.ts`: typed loader, body-to-content cross-check, and the `#sky-text` JSON for the canvas.
+- [ ] M3.3 Run-in paragraph rendering for markdown bodies; outputs sentence; figure prefix.
+- [ ] M3.4 Replace every temporary string; delete `temp-text.ts`.
+- [ ] M3.5 Text-coverage Playwright test and the component literal-text lint (see `03-CONTENT.md`), both in CI.
+- [ ] M3.6 TBA handling from `03-CONTENT.md`: TBA-aware schemas, plain-text rendering with the Coming-soon label, missing-file detection, `npm run tba` report, `TBA_STRICT` launch gate, and the internal link-check test.
+- [ ] M3.7 Prove maintainability: add a temporary fifth research file and body entry, confirm it appears in the dropdown, on the landing page, and as a page, then remove it.
+
+**Done when:** the text-coverage test passes for every route, editing any word in `content/` changes it on the site after a rebuild, and the link check finds no dead internal links while TBA items show as "Coming soon".
+
+---
+
+## M4. Routing and pages
+
+- [ ] M4.1 Pages for `/`, `/about`, `/cv`, `/logbook`, and `/research/[slug]` (slug = file name), each server-rendering its full panel content.
+- [ ] M4.2 `router.ts`: intercept internal navigation, update the URL with the History API, and run the zoom and panel transitions in place; handle Back and Forward with the reverse transitions; direct visits to a section URL boot already zoomed in.
+- [ ] M4.3 `/logbook#<id>` highlights and scrolls to the entry; log bodies link there.
+- [ ] M4.4 Per-page `<title>` (title + `meta_title_suffix`), meta description, canonical URL, Open Graph and Twitter tags, a generated 1200×630 link-preview image of the landing view, favicons, `sitemap.xml`, and `robots.txt`.
+- [ ] M4.5 No-JavaScript check: every page is readable and navigable with JavaScript disabled.
+
+**Done when:** every URL works on direct load, through in-page navigation, and with Back and Forward; the no-JS check passes.
+
+---
+
+## M5. Polish and robustness
+
+- [ ] M5.1 Reduced motion and hidden-tab pause (spec section 11).
+- [ ] M5.2 Recompute layout, knockouts, and grid on resize, orientation change, font load, and theme change.
+- [ ] M5.3 Keyboard and focus: Tab order, visible focus, Escape behaviour, the dropdown operable by keyboard.
+- [ ] M5.4 Figure images: lazy-loaded, sized, with alt text from the caption.
+- [ ] M5.5 Performance: frame time under 8 ms on a mid-range laptop at 1440×900; no layout reads inside the frame loop.
+
+**Done when:** every item in the QA checklist below passes.
+
+---
+
+## M6. QA checklist
+
+Run on Chrome, Firefox, and Safari desktop, and on iOS Safari and Android Chrome.
+
+- [ ] Landing: bodies glide in from the edges and settle; no overlap at any time; cursor bends the grid and tugs bodies; hover slows time and shows the annotation.
+- [ ] Grid: square cells; whole columns with no partial cells at the left and right edges; lines never cross the nav or footer text; the name slip edges sit on grid lines.
+- [ ] Comets: throw, glance off bodies, burn on the centre, burn after about 2 s stuck, fixed 14 s life, no jump when the mouse moves after release, cleared on opening a section.
+- [ ] Phones: Gravity/Comet switch visible only on phones; both modes work; footer hidden while a section is open; nothing overlaps the nav.
+- [ ] Sections: 60/40 split on desktop; two columns at ≥ 1100 px; correct animation per section; drag rotates; clicking off the object exits; content matches `content/` exactly.
+- [ ] Dropdown: opens on hover and tap; sits above the panel; swatch colours match each project.
+- [ ] Theme: dark by default; toggle works and persists; light-mode animations clearly visible; no flash on load.
+- [ ] Every URL loads directly; Back and Forward animate; no-JS pages readable.
+- [ ] Lighthouse targets from spec section 11 met on `/` and one research page.
+- [ ] No dead links: the link check passes, and every pending item shows as "Coming soon" rather than a broken link.
+- [ ] `npm run check` and `npm run test:e2e` pass.
+
+---
+
+## M7. Deploy
+
+- [ ] M7.1 Add the host configuration (owner picks Netlify, Cloudflare Pages, or GitHub Pages) with build on push to `main`.
+- [ ] M7.2 Custom domain and HTTPS (owner supplies the domain).
+- [ ] M7.3 Launch gate: run `npm run tba` and review the report with the owner. Either everything is filled in and `TBA_STRICT=1 npm run build` passes, or the owner explicitly approves launching with the listed items still marked "Coming soon".
+- [ ] M7.4 Final README section: how to edit content, switch palettes, add a research project, and add a figure image.
+
+**Done when:** the site is live on the owner's domain and the README covers all routine edits.
+
+---
+
+## Open items the owner must supply (do not invent these)
+
+The full list lives in `content/to-be-added.md`. Never invent a URL, file, caption, or fact to fill a gap: leave the value as `TBA` (or empty for optional fields), let it render as "Coming soon", and mention it in your session summary. If you discover a new gap while building, add it to `to-be-added.md` under the right heading.
+
+---
+
+## Progress log
+
+Add one dated line per session: what was finished, what is next, and any questions for the owner.
+
+- YYYY-MM-DD:
