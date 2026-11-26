@@ -16,9 +16,12 @@
 		"format": "prettier --write .",
 		"format:check": "prettier --check .",
 		"test": "node scripts/vitest.mjs run",
-		"check": "npm run typecheck && npm run lint && npm run format:check && npm run test",
+		"check": "npm run tokens && npm run typecheck && npm run lint && npm run format:check && npm run test",
 		"test:e2e": "playwright test",
-		"test:e2e:install": "playwright install chromium"
+		"test:e2e:install": "playwright install chromium",
+		"tokens": "node scripts/build-tokens.ts",
+		"predev": "npm run tokens",
+		"prebuild": "npm run tokens"
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",

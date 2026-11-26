@@ -44,6 +44,8 @@ Owner rulings and agent reasoning that are not obvious from the code. Newest las
 
 ### M1.9 (2026-11-26): what changed, where, and why
 
+**Owner review (2026-11-26): approved.** The owner reviewed the phone header band (L1) and asked to keep it.
+
 Found by surveying the port at 320×568, 360×640, 375×667, 390×844, 430×932, 844×390 (landscape phone), 768×1024, 1024×768, 1024×1366, 800×600, 1280×720, 1366×768, 1920×1080, and 2560×1440. Every fix applies only where the layout actually breaks, so 1280×800 and 1440×900 stay pixel-identical to the prototype (the parity test still enforces this).
 
 **Verification.** `tests/e2e/layout.spec.ts` checks 20 sizes from 320×568 to 2560×1440, including touch tablets and landscape phones, in the landing view and two sections. Run against the code from before M1.9, the same suite fails 30 of its 61 tests (every phone, tablet, and landscape section, the 320, 360, and 768 landings, and the menu), so it really does catch these problems. The phone parity cases were retired, as planned (see docs/parity/M1/README.md).

@@ -37,7 +37,7 @@ Goal: the landing page and section zooms behave exactly like the prototype, spli
 
 ## M2. Design tokens and theming
 
-- [ ] M2.1 `scripts/build-tokens.ts` reads `design/tokens.json` and writes `src/styles/tokens.css`: light values on `:root` and `html.mode-light`, dark values on `html.mode-dark`, each colour as an `r, g, b` triplet variable (`--ink: 44, 19, 32`). Also emit the shading and `lightObjectInkMix` numbers as variables. Run it automatically before `dev` and `build`.
+- [x] M2.1 `scripts/build-tokens.ts` reads `design/tokens.json` and writes `src/styles/tokens.css`: light values on `:root` and `html.mode-light`, dark values on `html.mode-dark`, each colour as an `r, g, b` triplet variable (`--ink: 44, 19, 32`). Also emit the shading and `lightObjectInkMix` numbers as variables. Run it automatically before `dev` and `build`.
 - [ ] M2.2 Replace every temporary colour with token variables; delete `temp-colors.css`.
 - [ ] M2.3 Add a check (in `npm run check`) that fails if any hex, `rgb(`, `hsl(`, or named colour appears in `src/` outside `tokens.css`.
 - [ ] M2.4 Dark default with no flash (spec section 9); toggle stored under `orbit-theme`.

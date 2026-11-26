@@ -9,3 +9,6 @@ playwright/.cache/
 .DS_Store
 .env
 .env.*
+
+# Generated from design/tokens.json by npm run tokens
+src/styles/tokens.css
