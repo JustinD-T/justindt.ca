@@ -6,9 +6,9 @@ Work top to bottom. Tick each box when the task is done and verified. A mileston
 
 ## M0. Project setup
 
-- [ ] M0.1 Create the Astro project (TypeScript strict, static output) in the repo root, keeping `CLAUDE.md`, `docs/`, `content/`, `design/`, and `reference/` in place.
-- [ ] M0.2 Configure ESLint and Prettier for tabs; add `npm run check` (types, lint, unit tests) and `npm run test:e2e` (Playwright).
-- [ ] M0.3 Install Playwright and Vitest; add one passing smoke test each.
+- [x] M0.1 Create the Astro project (TypeScript strict, static output) in the repo root, keeping `CLAUDE.md`, `docs/`, `content/`, `design/`, and `reference/` in place.
+- [x] M0.2 Configure ESLint and Prettier for tabs; add `npm run check` (types, lint, unit tests) and `npm run test:e2e` (Playwright).
+- [x] M0.3 Install Playwright and Vitest; add one passing smoke test each.
 - [ ] M0.4 Self-host Old Standard TT (400, 700, 400 italic) and Libre Franklin (400, 500, 600) as woff2 with `font-display: swap`.
 - [ ] M0.5 Write the repo `README.md` with setup commands and the owner workflow from `03-CONTENT.md`.
 
