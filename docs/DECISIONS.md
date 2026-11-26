@@ -118,6 +118,12 @@ These are not in the original spec. The owner asked for them, so they are in sco
 
   The panel fades in place without its 16 px slide. The section zoom itself still eases, since the spec does not ask for it to snap. The preference is read once at boot.
 - **Hidden tab (M5.1).** The frame loop stops scheduling frames while `document.hidden`, and on `visibilitychange` it restarts with the clock reset to "now". So nothing runs in a background tab, and nothing jumps when the tab comes back.
+- **Relayout triggers (M5.2).** Layout (grid, slip, knockouts, landing band, panel and object fits) already re-ran on resize, on the first font load, and on theme change. Added:
+  - `orientationchange`, because some browsers report the new size late;
+  - `document.fonts` `loadingdone`, for fonts that arrive after the first set.
+
+  Resize handling stays synchronous rather than batched per frame, because batching would move layout inside the frozen-clock frame order the parity test depends on.
+- **Phone mode is tracked, not read once (M5.2).** `sky.coarse` (pointer coarse and ≤ 760 px) followed the viewport only at boot. A phone turned sideways past 760 px wide kept phone touch rules (a held finger pulls, a drag aims only in Comet mode) while the switch was hidden by CSS. A `matchMedia` listener now updates it, along with the hint text (the touch hint for the switch's mode, or the desktop hint).
 
 ## Layout deviations from the prototype
 
