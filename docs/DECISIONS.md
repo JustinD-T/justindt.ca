@@ -26,6 +26,7 @@ Owner rulings and agent reasoning that are not obvious from the code. Newest las
 - **E2E runs against `astro build` + `astro preview` on port 4322**, never the dev server, so tests see what ships, and a dev server left on 4321 doesn't interfere.
 - **Font smoke test checks exact weight and style.** A first version passed even with the 700 weight removed, because browsers fall back to the nearest weight. The test now requires a loaded `@font-face` with the exact weight and style, and I confirmed it fails when a weight is missing.
 - **Libre Franklin italic is not loaded.** The prototype loaded only the upright weights, so the logbook role line used synthesized italic. Kept that way for parity.
+- **Glyph coverage.** Neither font has U+2083 (₃, in "CH₃CN") or U+2192 (→, in the contrail readings). Google Fonts, which the prototype used, has the same subsets, so those glyphs fall back to Georgia or Arial in both. Parity is unchanged; listed here in case a mixed-font glyph is ever noticed.
 - **Pages build as files** (`build.format: "file"`, `trailingSlash: "never"`), so `/about` resolves to `about.html` on Netlify, Cloudflare Pages, and GitHub Pages without redirects.
 
 ## Layout deviations from the prototype
