@@ -21,7 +21,7 @@
 
 ## Dead links (currently rendered as "Coming soon")
 
-- [ ] Photography website. Where: `site.md` → `footer_photography_url` (replace `TBA` with the full URL)
+- [x] Photography website. Where: `site.md` → `footer_photography_url` (replace `TBA` with the full URL)
 
 ## Files
 

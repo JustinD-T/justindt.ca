@@ -17,6 +17,7 @@ meta_title_suffix: " | Justin Domagala-Tang"                        # appended t
 meta_description: Physics and scientific computing undergraduate at Western University working on meteors, contrails, and planetary defence.   # search results and link previews
 
 # --- Top-right navigation ---
+nav_label: Sections                                                  # read by screen readers as the name of this navigation (not shown)
 nav_about: About                                                     # link to the About page
 nav_research: Research                                               # opens the dropdown (project names come from content/research/*.md)
 nav_cv: CV                                                           # link to the CV page
@@ -35,7 +36,7 @@ figure_prefix: Fig. 1.                                               # printed b
 
 # --- Footer (bottom of every page) ---
 footer_photography_label: See my photography                         # bottom-left link
-footer_photography_url: TBA                                          # TBA = shows as plain text + tba_label; replace with the full URL (see to-be-added.md)
+footer_photography_url: https://www.justindtphoto.com/                 # full URL of the photography site (TBA shows "Coming soon" instead)
 footer_links:                                                        # bottom-right links, in this order
   - label: Email
     url: mailto:jdomaga2@uwo.ca

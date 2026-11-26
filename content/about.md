@@ -9,7 +9,7 @@ title: About me                     # large heading on the page
 hover_name: About me                # label shown when hovering the central body on the landing page
 designation: (1) Domagala-Tang      # MPC-style name, shown in ink in the record table and hover label
 discovered: "2006"                  # "Discovered" row
-class: Central body                 # "Class" row
+class: Central Body                 # "Class" row
 subclass:                           # optional "Subclass" row; leave empty to hide
 observers:                          # leave empty to hide the Observers row
 
@@ -25,7 +25,7 @@ readings:                           # small table under the record table (label:
   - label: Expected
     value: Spring 2028
   - label: Standing
-    value: Dean’s Honour List, both years
+    value: "CGPA: 3.73, Dean’s Honour List"
 
 outputs: []                         # optional list; leave [] to hide
 tools:                              # optional sentence; leave empty to hide
