@@ -22,7 +22,7 @@ Goal: the landing page and section zooms behave exactly like the prototype, spli
 
 - [x] M1.1 Port `projection.ts`, `sim.ts`, `camera.ts` with all constants moved to `src/config/physics.ts`, `layout.ts`, and `bodies.ts`, matching `02-SPEC.md` sections 1 to 4 and 8.
 - [x] M1.2 Port `grid.ts` including the cell-sizing algorithm, slip snapping, and knockouts (spec section 2).
-- [ ] M1.3 Port `bodies-draw.ts` (shading, ink ellipses, hover annotation) and `comets.ts` (spec sections 5 to 7).
+- [x] M1.3 Port `bodies-draw.ts` (shading, ink ellipses, hover annotation) and `comets.ts` (spec sections 5 to 7).
 - [ ] M1.4 Port every section animation into `src/sky/objects/`, one file each, with constants in `src/config/objects.ts`.
 - [ ] M1.5 Port `input.ts` (mouse, touch, phone switch, pointer capture, cancel handling, keyboard) and `theme.ts`.
 - [ ] M1.6 Port the header, name slip, nav with dropdown, footer, hint, phone switch, and panel markup and CSS.
