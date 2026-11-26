@@ -58,6 +58,23 @@ Owner rulings and agent reasoning that are not obvious from the code. Newest las
 - **M3.7 proof.** Added `content/research/zz-temporary.md` (body `tmp`, order 5) and one `bodies.ts` line (reusing the `pha` ink, orbit 300). With no other change, the project appeared fifth in the dropdown, as an eleventh body with its own hover label, and as its own section; all 86 desktop e2e tests and the unit tests passed. Then both were removed and the tree matched HEAD again.
 - **A new body with a new colour** also needs its ink in `design/tokens.json` (both modes) and the ink name added to `InkRole` in `bodies.ts`. The token build names anything missing.
 
+## 2026-11-26: owner-approved scope additions (requested by the owner during M3)
+
+These are not in the original spec. The owner asked for them, so they are in scope; keep them working.
+
+1. **Full-report PDF per research project.** Each `content/research/*.md` has `pdf:` (empty hides the line; `TBA` or a missing file shows "Coming soon"; a real file in `public/files/research/` becomes a link) and `pdf_link_text:` ("Full report (PDF)"). It renders after the Outputs sentence. Answers given: research projects only (not About, CV, or logbook); hidden until set; link text "Full report (PDF)". The four files are listed in `content/to-be-added.md`.
+2. **CV lede jump link.** `content/cv.md` has `lede_link_text: my CV`. Those words in the lede link to the CV's PDF sentence (`<p id="pdf">`), and the schema checks they appear in the lede. Until M4 the link is intercepted in `src/sky/sections.ts` (`a[data-jump]`) and scrolls the panel, because changing the `#hash` would close the section. **M4:** on the real `/cv` page this should be a plain `#pdf` fragment link that also works without JavaScript; keep the smooth panel scroll when JavaScript is on.
+3. **Photography URL** set to https://www.justindtphoto.com/ by the owner.
+4. **`GUIDE.md`**: a one-page owner guide (edit text, add objects, change colours). Keep it accurate when behaviour changes, for example the research page URL in M4.
+
+## Notes for M4 (from the agent who did M0–M3)
+
+- **Current navigation is `#hash` based** (`src/sky/sections.ts`, `href("…")` in `src/layouts/Base.astro`, `backHref` in `src/pages/index.astro`). M4 replaces it with `router.ts` and real URLs. Research slugs are the content file names (`Section.slug` in `src/lib/content.ts`, for example `planetary-defence`), but bodies use ids (`pha`); map between them in one place.
+- **Owner rulings that apply to M4** (above, "before M0", item 3): `/logbook` with no hash zooms the Skylark body with the satellites animation and underlines no entry; logbook entries without a body (`#soph`, `#hack`) zoom the same body with the sphere; a direct load of a section URL starts zoomed in, with no entry glide and the slip and nav shown without a fade (`createBodies(defs, false)` and `snapCamera()` already exist). Logbook entry elements currently have `id="log-<id>"`; M4 needs `/logbook#<id>` to work, so revisit that prefix.
+- **No-JS (M4.5):** the slip and nav fade (`opacity: 0` until `body.ready`), the panel's `opacity: 0` until `.open`, and `body { overflow: hidden }` all hide or trap content without JavaScript. Gate them under a class the boot script sets (planned in "before M0", item 4).
+- **Tests that will need updating:** `parity.spec.ts` and `interaction.spec.ts` open sections with `location.hash = id`; `text-coverage.spec.ts` and `layout.spec.ts` do too. Keep desktop parity pixel-identical (36 cases).
+- **Process lessons:** never `git checkout <file>` to undo an experiment while there are uncommitted changes (back up and restore instead). Check `npm run check`'s own exit code before committing (not a grep's). Only one `astro preview` may run per project (`npx astro preview stop`). On this Windows machine shells start in lowercase `c:\`; `npm test` handles it via `scripts/vitest.mjs`.
+
 ## Layout deviations from the prototype
 
 ### M1.9 (2026-11-26): what changed, where, and why
