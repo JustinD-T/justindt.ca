@@ -20,9 +20,6 @@ export const GRID_LINE_WIDTH = 1;
 export const BODY_HIGHLIGHT_OFFSET = 0.35;
 // Inner radius of the shading gradient, as a fraction of the radius (fraction)
 export const BODY_HIGHLIGHT_INNER = 0.1;
-// Mixing endpoints for the shading highlight and rim (r, g, b). Pure white and black are maths, not palette colours.
-export const SHADE_TOWARD_LIGHT = "255,255,255";
-export const SHADE_TOWARD_DARK = "0,0,0";
 
 // ---- Plate-style ink ring around research bodies and the hovered body (spec 5) ----
 
@@ -58,9 +55,9 @@ export const ANNOTATION_TEXT_GAP = 12;
 // Designation baseline offset from the leader end, and the name's offset below it (px)
 export const ANNOTATION_DESIGNATION_DY = -1;
 export const ANNOTATION_NAME_DY = 16;
-// Canvas fonts for the designation and name (CSS font shorthand; the families are the self-hosted fonts)
-export const ANNOTATION_DESIGNATION_FONT = '16px "Old Standard TT", Georgia, serif';
-export const ANNOTATION_NAME_FONT = '13px "Libre Franklin", Arial, sans-serif';
+// Canvas font sizes for the designation (display font) and the name (text font); families come from the tokens (px)
+export const ANNOTATION_DESIGNATION_SIZE = 16;
+export const ANNOTATION_NAME_SIZE = 13;
 // Name alpha (alpha)
 export const ANNOTATION_NAME_ALPHA = 0.75;
 

@@ -117,6 +117,8 @@ export type TouchMode = "pull" | "throw";
 
 // Colours read from CSS custom properties, each an "r, g, b" triplet string
 export type InkColors = Record<InkRole | "ink" | "grid" | "panel", string>;
+// Every colour role the canvas reads: the base roles plus each body's ink
+export type ColorRole = keyof InkColors;
 
 export interface Paint {
 	col: InkColors;
@@ -127,6 +129,12 @@ export interface Paint {
 	rimMix: number;
 	// Light-mode mix of section-object inks toward ink (design/tokens.json lightObjectInkMix)
 	lightObjectInkMix: number;
+	// Shading endpoints (r, g, b) the highlight and rim mix toward
+	shadeLight: string;
+	shadeDark: string;
+	// Font stacks for canvas text (display: designations; text: names)
+	fontDisplay: string;
+	fontText: string;
 	// Pre-rendered radial sprite for the haze animation
 	hazeSprite: HTMLCanvasElement | null;
 }

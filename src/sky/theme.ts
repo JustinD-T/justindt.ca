@@ -2,25 +2,16 @@
 // and reading the palette from CSS custom properties whenever the mode changes.
 import type { SkyDom } from "./dom.ts";
 import type { SkyText } from "./text.ts";
-import type { InkColors, Sky } from "./types.ts";
+import { BODIES } from "../config/bodies.ts";
+import type { ColorRole, Sky } from "./types.ts";
 
 // localStorage key for the visitor's choice (spec 9)
 export const THEME_STORAGE_KEY = "orbit-theme";
 
 type ThemeMode = "dark" | "light";
 
-const ROLES: readonly (keyof InkColors)[] = [
-	"ink",
-	"grid",
-	"about",
-	"wmg",
-	"submm",
-	"delft",
-	"pha",
-	"cv",
-	"log",
-	"panel",
-];
+// The base roles plus every body's ink from src/config/bodies.ts, so adding a body needs no edit here
+const ROLES: readonly ColorRole[] = ["ink", "grid", "panel", ...new Set(BODIES.map((b) => b.ink))];
 
 function readStored(): ThemeMode | null {
 	try {
@@ -50,6 +41,10 @@ export function readPaint(sky: Sky): void {
 	p.inkStop = num("--body-ink-stop");
 	p.rimMix = num("--body-rim-mix");
 	p.lightObjectInkMix = num("--light-object-ink-mix");
+	p.shadeLight = cs.getPropertyValue("--shade-toward-light").trim();
+	p.shadeDark = cs.getPropertyValue("--shade-toward-dark").trim();
+	p.fontDisplay = cs.getPropertyValue("--font-display").trim();
+	p.fontText = cs.getPropertyValue("--font-text").trim();
 }
 
 // Apply the stored choice (dark when none), wire the toggle, and keep the canvas palette in sync

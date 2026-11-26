@@ -32,7 +32,7 @@
 }
 .name {
 	display: inline-block;
-	font-family: "Old Standard TT", "Bodoni 72", Didot, Georgia, serif;
+	font-family: var(--font-display);
 	font-size: 34px;
 	line-height: 1;
 	text-align: left;
@@ -160,7 +160,7 @@ body.ready #nav {
 	background: rgba(var(--c), 0.14);
 }
 .menu small {
-	font-family: "Old Standard TT", Georgia, serif;
+	font-family: var(--font-display);
 	font-size: 13px;
 	color: rgba(var(--ink), 0.55);
 }

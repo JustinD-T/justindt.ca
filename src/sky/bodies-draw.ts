@@ -3,11 +3,11 @@
 import { HOVER_PAD_PX } from "../config/interaction.ts";
 import {
 	ANNOTATION_DESIGNATION_DY,
-	ANNOTATION_DESIGNATION_FONT,
+	ANNOTATION_DESIGNATION_SIZE,
 	ANNOTATION_FLIP_MARGIN,
 	ANNOTATION_NAME_ALPHA,
 	ANNOTATION_NAME_DY,
-	ANNOTATION_NAME_FONT,
+	ANNOTATION_NAME_SIZE,
 	ANNOTATION_TEXT_GAP,
 	BODY_HIGHLIGHT_INNER,
 	BODY_HIGHLIGHT_OFFSET,
@@ -26,8 +26,6 @@ import {
 	RING_START,
 	RING_WIDTH_HOVER,
 	RING_WIDTH_IDLE,
-	SHADE_TOWARD_DARK,
-	SHADE_TOWARD_LIGHT,
 } from "../config/render.ts";
 import { mix } from "./color.ts";
 import { bodyScreen } from "./projection.ts";
@@ -43,7 +41,7 @@ export interface BodyLabel {
 export type BodyLabels = Readonly<Record<string, BodyLabel>>;
 
 export function drawBodies(ctx: CanvasRenderingContext2D, sky: Sky, labels: BodyLabels): void {
-	const { col, highlightMix, inkStop, rimMix } = sky.paint;
+	const { col, highlightMix, inkStop, rimMix, shadeLight, shadeDark } = sky.paint;
 	for (const b of sky.bodies) {
 		const s = bodyScreen(sky, b);
 		// bodies fade out as a section opens
@@ -59,9 +57,9 @@ export function drawBodies(ctx: CanvasRenderingContext2D, sky: Sky, labels: Body
 			s.y,
 			s.r,
 		);
-		g.addColorStop(0, `rgba(${mix(tint, SHADE_TOWARD_LIGHT, highlightMix)},${alpha})`);
+		g.addColorStop(0, `rgba(${mix(tint, shadeLight, highlightMix)},${alpha})`);
 		g.addColorStop(inkStop, `rgba(${tint},${alpha})`);
-		g.addColorStop(1, `rgba(${mix(tint, SHADE_TOWARD_DARK, rimMix)},${alpha})`);
+		g.addColorStop(1, `rgba(${mix(tint, shadeDark, rimMix)},${alpha})`);
 		ctx.fillStyle = g;
 		ctx.beginPath();
 		ctx.arc(s.x, s.y, s.r, 0, TAU);
@@ -116,10 +114,10 @@ function annotate(
 	ctx.textBaseline = "middle";
 	const tx = bx + dir * ANNOTATION_TEXT_GAP;
 	ctx.fillStyle = `rgba(${tint},1)`;
-	ctx.font = ANNOTATION_DESIGNATION_FONT;
+	ctx.font = `${ANNOTATION_DESIGNATION_SIZE}px ${sky.paint.fontDisplay}`;
 	ctx.fillText(label.designation, tx, by + ANNOTATION_DESIGNATION_DY);
 	ctx.fillStyle = `rgba(${sky.paint.col.ink},${ANNOTATION_NAME_ALPHA})`;
-	ctx.font = ANNOTATION_NAME_FONT;
+	ctx.font = `${ANNOTATION_NAME_SIZE}px ${sky.paint.fontText}`;
 	ctx.fillText(label.name, tx, by + ANNOTATION_NAME_DY);
 }
 

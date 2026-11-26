@@ -23,7 +23,7 @@ body {
 body {
 	background: rgb(var(--bg));
 	color: rgb(var(--ink));
-	font-family: "Libre Franklin", "Franklin Gothic", "Helvetica Neue", Arial, sans-serif;
+	font-family: var(--font-text);
 	font-size: 15px;
 	line-height: 1.55;
 	overflow: hidden;
