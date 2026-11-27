@@ -17,7 +17,7 @@ export default defineConfig({
 	projects: [
 		{
 			name: "desktop",
-			testIgnore: "**/parity.spec.ts",
+			testIgnore: ["**/parity.spec.ts", "**/perf.spec.ts"],
 			use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } },
 		},
 		{
@@ -25,6 +25,13 @@ export default defineConfig({
 			name: "parity",
 			testMatch: "**/parity.spec.ts",
 			use: { ...devices["Desktop Chrome"] },
+		},
+		{
+			// Frame-time budget (M5.5): runs after the other projects, so no other test competes for the CPU
+			name: "perf",
+			testMatch: "**/perf.spec.ts",
+			dependencies: ["desktop", "parity"],
+			use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } },
 		},
 	],
 	webServer: {
