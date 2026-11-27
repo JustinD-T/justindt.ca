@@ -1,5 +1,5 @@
 ---
-// One section's panel content: back link, title, then the record table, readings, prose, figure, and notes.
+// One section's panel content: back link, title, then the record table, readings, figure and prose, and notes.
 // The prose goes in the default slot (run-in paragraphs). See panel.css for the one- and two-column order.
 import Figure from "./Figure.astro";
 import LinkOrPending from "./LinkOrPending.astro";
@@ -62,6 +62,13 @@ const showOutputs = p.outputs.length > 0 || p.report !== undefined;
 		/>
 		<Readings readings={p.readings} />
 		<div class="main">
+			{/* the photo leads the text column (owner request, 2026-11-26) */}
+			<Figure
+				prefix={p.labels.figurePrefix}
+				caption={p.figureCaption}
+				image={p.figureImage}
+				size={p.figureSize}
+			/>
 			{lede ? (
 				<p class="lede">
 					{lede.before}
@@ -74,12 +81,6 @@ const showOutputs = p.outputs.length > 0 || p.report !== undefined;
 				<p class="lede">{p.lede}</p>
 			)}
 			<slot />
-			<Figure
-				prefix={p.labels.figurePrefix}
-				caption={p.figureCaption}
-				image={p.figureImage}
-				size={p.figureSize}
-			/>
 		</div>
 		<div class="notes">
 			{showOutputs && (
