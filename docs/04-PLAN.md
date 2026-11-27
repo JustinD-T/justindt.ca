@@ -105,7 +105,7 @@ Run on Chrome, Firefox, and Safari desktop, and on iOS Safari and Android Chrome
 
 ## M7. Deploy
 
-- [ ] M7.1 Add the host configuration (owner picks Netlify, Cloudflare Pages, or GitHub Pages) with build on push to `main`.
+- [x] M7.1 Add the host configuration (owner picks Netlify, Cloudflare Pages, or GitHub Pages) with build on push to `main`.
 - [ ] M7.2 Custom domain and HTTPS (owner supplies the domain).
 - [ ] M7.3 Launch gate: run `npm run tba` and review the report with the owner. Either everything is filled in and `TBA_STRICT=1 npm run build` passes, or the owner explicitly approves launching with the listed items still marked "Coming soon".
 - [ ] M7.4 Final README section: how to edit content, switch palettes, add a research project, and add a figure image.
