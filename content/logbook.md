@@ -15,7 +15,7 @@ entries:
     title: Western Skylark CubeSat  # bold line, left
     dates: Nov 2024 – Sep 2025      # right-aligned on the same line
     role: Orbital Dynamics Team Lead   # italic line beneath
-    text: Ran CSA-mandated orbital tests for a 3U CubeSat using Ansys STK and NASA DAS.
+    text: Youngest team lead on a 60-member team building a $350K satellite funded by the Canadian Space Agency. Completed all 7 CSA-mandated orbital tests, from collision risk to safe re-entry, and designed an orbit to connect around 1,000 remote Arctic wildlife-tracking stations.
 
   - id: cfs
     body: cfs
@@ -24,7 +24,7 @@ entries:
     title: CAISA Fashion Show
     dates: Sep 2025 – present
     role: Director of Photography
-    text: Leads a five-person photo team for one of Canada’s largest student-run charity fashion shows.
+    text: Leads a five-person photo team for one of Canada's largest student-run charity fashion shows, a 28-year tradition with over 1,000 attendees each year and more than $440K raised for children's health research.
 
   - id: quantum
     body: quantum
@@ -33,27 +33,27 @@ entries:
     title: Western Quantum Computing Club
     dates: Sep 2024 – Apr 2025
     role: Quantum Developer
-    text: Formulated QUBO portfolio optimisation problems with D-Wave Ocean and Qiskit.
+    text: Used quantum computers from D-Wave and IBM to build investment portfolios, and benchmarked them head-to-head against classical methods on historical market data.
 
   - id: vsa
     body: vsa
     hover_name: VSA External Affairs
     designation: 2025 RV
-    title: Vietnamese Students’ Association
+    title: Vietnamese Students' Association
     dates: Sep 2025 – present
     role: VP External Affairs
-    text: Finds and manages the association’s sponsorships.
+    text: Leads corporate outreach for the association, securing and managing the sponsorships that fund its events and community programming.
 
   - id: soph
     title: Science Soph
     dates: May 2026 – present
     role: Orientation Leader
-    text: Guides first-year science students through O-Week and into campus life.
+    text: Selected to guide incoming science students through Orientation Week and their transition into university life, as a mentor they can turn to throughout first year.
 
   - id: hack
     title: Hackathons
     dates: 2025 – 2026
     role: HackWestern, NASA Space Apps, QAI GenQ Calgary
-    text: Placed 5th at QAI GenQ Calgary.
+    text: Competed in three hackathons spanning software, space, and quantum computing, placing 5th nationally at the QAI Ventures GenQ Quantum Hackathon in Calgary.
 ---
 <!-- No body text is used from this file. -->

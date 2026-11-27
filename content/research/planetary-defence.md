@@ -12,17 +12,18 @@ subclass: Scholars Electives Researcher # your role ("Subclass" row)
 observers: Prof. Paul Wiegert
 
 lede: >-
-  When a new near-Earth asteroid is found, how long do we have before it passes Earth,
-  and does the direction it approaches from decide that? Some are only spotted after
-  closest approach.
+  In 2013, an asteroid nobody had seen coming exploded over Chelyabinsk, Russia, injuring
+  more than 1,500 people. It arrived from the direction of the Sun, where telescopes cannot
+  look. Some asteroids are still only discovered after they have already passed Earth.
+  I am measuring how much warning time we really have, and how much of it the Sun takes away.
 
 readings:
-  - label: Data
-    value: MPC catalogue, JPL CAD
-  - label: Key variable
-    value: Solar elongation
+  - label: Built on
+    value: Real discoveries, not simulations
+  - label: Core question
+    value: Does the Sun hide threats?
   - label: Status
-    value: Early phase
+    value: Active, early phase
 
 outputs: []
 tools: Python, orbit propagation, MPC and JPL data
@@ -30,13 +31,16 @@ pdf:                                # optional full report (PDF) shown after the
 pdf_link_text: Full report (PDF)    # the words shown as the link
 
 figure:
-  image:
-  caption: Photo caption goes here.
+  image: /images/HERA-DART.jpg
+  caption: Didymos and Dimorphos imaged by ESA's Hera mission, following NASA's DART impact, humanity's first test of asteroid deflection.
 ---
 <!-- Each "## Heading" becomes an italic run-in heading. -->
 
 ## The approach
-Earlier studies mostly used simulated asteroid populations. I’m working from the real Minor Planet Center catalogue and JPL’s close-approach records, comparing warning time against solar elongation, size, miss distance, speed, and orbit class.
+Most previous studies of warning time relied on simulated asteroid populations. I am working directly from the real record: the Minor Planet Center's catalogue of known asteroids and NASA JPL's history of close approaches to Earth. For each object, I ask how much warning we had, and whether its direction relative to the Sun, its size, its speed, or its orbit made the difference.
 
 ## Analyses
-Which objects were found before versus after closest approach; maps of where they sat relative to the Sun, coloured by days of warning; and back-propagated orbits to find when each first became plausibly visible, compared with when it was actually discovered.
+I am separating the asteroids caught before their closest approach from those found only afterward, and mapping where each one sat in the sky relative to the Sun, coloured by how many days of warning it gave. By running each orbit backward in time, I can find the moment it first became visible to telescopes and compare that with when it was actually discovered, revealing exactly where and why our detection gaps exist.
+
+## Why it matters
+Missions like DART have shown we can deflect an asteroid, but only with enough warning. Knowing where our blind spots are tells future surveys, such as NASA's NEO Surveyor, where to look, and turns planetary defence from hoping we see it in time into knowing whether we will.

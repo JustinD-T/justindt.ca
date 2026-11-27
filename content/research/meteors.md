@@ -13,34 +13,37 @@ subclass: Summer Research Intern        # your role ("Subclass" row)
 observers: Dr. Peter Brown, Dr. Denis Vida
 
 lede: >-
-  Sensitive EMCCD cameras catch meteors far too faint for the eye, but reducing each
-  one by hand was slow and limited how precisely their paths could be measured.
+  Every day, Earth is struck by countless meteors too faint for the human eye, and these
+  tiny particles are the ones most likely to hit and damage satellites. Ultra-sensitive
+  cameras can see them, but every meteor had to be measured by hand, leaving most of the
+  data untouched. I built the system that automated it.
 
 readings:
-  - label: Spatial accuracy
-    value: 4× better than manual
+  - label: Measurement accuracy
+    value: 4× better than by hand
   - label: Uncertainty
     value: 3× lower
-  - label: Unlocked
-    value: ~200,000 trajectories
+  - label: Meteors made usable
+    value: ~200,000
 
 outputs:                            # joined with semicolons into one sentence after "Outputs."
   - first-author paper in preparation for Experimental Astronomy
-  - talk at Asteroids, Comets, Meteors 2026 in Poznań, CSA-funded
-  - results presented to NASA’s Meteoroid Environment Office
-  - co-author on a new iron-meteoroid entry model (JGR Planets, in review)
+  - talk at Asteroids, Comets, Meteors 2026 in Poznań, the field's flagship international conference, funded by the Canadian Space Agency
+  - results presented to NASA's Meteoroid Environment Office
+  - co-author on two papers on meteoroids and satellite impact risk, one in review with JGR Planets and another in preparation
+  - 3+ presentations at student research conferences and meetings
 tools: Python, OpenCV, PySwarms, NumPy, SciPy, Astropy
 pdf:                                # optional full report (PDF) shown after the Outputs line, e.g. /files/research/meteors.pdf (put the file in public/files/research/); empty hides it
 pdf_link_text: Full report (PDF)    # the words shown as the link
 
 figure:
-  image:                            # e.g. /images/research/meteors.jpg
-  caption: Photo caption goes here.
+  image: /images/ACM2026.jpg                            # e.g. /images/research/meteors.jpg
+  caption: With the Western Meteor Group at Asteroids, Comets, Meteors 2026 in Poznań, Poland, where I presented my work.
 ---
 <!-- Each "## Heading" becomes an italic run-in heading: "Heading." followed by its paragraph. -->
 
 ## The work
-I built an automated reduction pipeline that finds each meteor in the frames with computer vision, then fits its position and shape frame by frame using particle-swarm optimisation and numerical function fitting.
+I designed and built an automated pipeline that does what previously took a person hours of careful work. It spots each meteor in the camera footage using computer vision, then traces its exact position and brightness frame by frame using an optimisation method inspired by how flocks of birds search for food. The result is both far faster and far more precise than measuring by hand.
 
 ## Why it matters
-Faint meteoroids are the population most likely to strike satellites. Automating the reduction made a backlog of observations usable for physical-property and trajectory studies, and helped establish the cameras as scientifically viable for that work.
+Faint meteoroids are the population most likely to strike spacecraft, yet they were the least studied because the data was too slow to process. My pipeline turned a backlog of roughly 200,000 observations into usable science, and the results helped convince NASA's Meteoroid Environment Office that these cameras can be trusted for measuring meteor paths and physical properties. That work now underpins ongoing research into satellite impact risk.

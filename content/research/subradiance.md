@@ -12,32 +12,36 @@ subclass: Undergraduate Researcher      # your role ("Subclass" row)
 observers: Dr. Martin Houde
 
 lede: >-
-  Under the right conditions a group of molecules can radiate collectively and partly
-  cancel its own emission. We set out to observe that steady-state subradiance in a
-  room-temperature molecular gas, testing the mechanism proposed by Houde and Rajabi (2025).
+  Normally, every molecule in a gas gives off light on its own. Quantum mechanics predicts
+  something stranger: under the right conditions, molecules can act together and partly
+  cancel out their own glow. This effect, called subradiance, has been studied in carefully
+  engineered laboratory systems. We set out to catch it in an ordinary room-temperature gas,
+  putting a new theory by Houde and Rajabi (2025) to its first experimental test.
 
 readings:
-  - label: Target
-    value: CH₃CN, ~331.07 GHz
-  - label: Status
-    value: Thermal emission detected
+  - label: Signal
+    value: Faint microwave glow of CH₃CN gas
+  - label: Milestone
+    value: First emission detected
+  - label: Recognition
+    value: 2 conference podium finishes
 
 outputs:
   - 2nd place, Physics Undergraduate Research Conference 2026
   - 3rd place, Western Student Research Conference 2026
   - Scholars Electives research report
 tools: Python, PyVISA, PySerial, optical alignment, high-vacuum systems
-pdf:                                # optional full report (PDF) shown after the Outputs line, e.g. /files/research/subradiance.pdf (put the file in public/files/research/); empty hides it
+pdf: /files/research/subradiance.pdf                                # optional full report (PDF) shown after the Outputs line, e.g. /files/research/subradiance.pdf (put the file in public/files/research/); empty hides it
 pdf_link_text: Full report (PDF)    # the words shown as the link
 
 figure:
-  image:
-  caption: Photo caption goes here.
+  image: /images/WSRC2025.jpg
+  caption: Presenting my work at the Western Student Research Conference, where it placed 3rd.
 ---
 <!-- Each "## Heading" becomes an italic run-in heading. -->
 
 ## The work
-I designed and assembled the precision optics for the experiment, revising components as the setup evolved, and wrote the data processing tools used to analyse each run. Partway through, we moved the target gas from CO to CH₃CN near 331 GHz.
+I designed and built the precision optics that steer and focus the faint signal, refining each component as the experiment evolved, and wrote the software used to control the instruments and analyse every run. I was trusted to run the lab independently in the lead researcher's absence. Partway through, we switched the target molecule from carbon monoxide to methyl cyanide (CH₃CN), whose stronger signal near 331 GHz gave the experiment a better chance of success.
 
 ## Where it stands
-Gas-phase thermal emission has been detected; beam-on measurements are the next step, with publication the aim if the signal holds.
+We have detected the gas's natural glow, the essential first step that confirms the instrument can see the molecules at all. The next stage is to drive the gas with an external beam and look for the telltale dimming that subradiance predicts, with publication the goal if the signal holds.
