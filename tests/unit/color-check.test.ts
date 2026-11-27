@@ -1,4 +1,4 @@
-import { execSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { findColorProblems } from "../../scripts/lib/color-check.ts";
 
@@ -59,7 +59,9 @@ describe("colour literal check", () => {
 	});
 
 	it("would have caught the M1 temporary palette", () => {
-		const old = execSync("git show 852cca7:src/styles/temp-colors.css", { encoding: "utf8" });
+		// src/styles/temp-colors.css as it was in commit 852cca7, kept as a fixture so the test needs no git history
+		// (CI checks out only the latest commit)
+		const old = readFileSync("tests/fixtures/m1-temp-colors.css", "utf8");
 		expect(findColorProblems(old, "css").length).toBeGreaterThanOrEqual(22);
 	});
 });
