@@ -62,35 +62,46 @@
 }
 
 /*
- * Columns. DOM order is record, readings, prose, notes, which is the one-column order below 1100px
- * (record table first, owner ruling). At 1100px and up a grid puts the prose on the left and the record,
- * readings and notes stacked on the right, as in the prototype. The last row is flexible, so the tall prose
- * column never stretches the gaps between the right-hand items.
+ * Section layout. DOM order is the side box (record table, readings, notes), then the photo and prose.
+ * Below 1100px: one column with the record table first (owner ruling), then the photo and prose, notes last.
+ * The side box steps aside (display: contents) so its notes can follow the prose.
+ * At 1100px and up the side box floats right at the prototype's column width (2/5 of the space after a 30px
+ * gap), and the text wraps beside it and then runs the full width beneath it, like text around an image in a
+ * word processor (owner request, 2026-11-26).
  */
+.cols {
+	display: flex;
+	flex-direction: column;
+}
+.cols > .side {
+	display: contents;
+}
+.side > .notes {
+	order: 1;
+}
+/* in block flow this 4px top margin merged into the heading's 16px; the flex column keeps it apart, so drop it */
+@media (max-width: 1099px) {
+	.side > .record {
+		margin-top: 0;
+	}
+}
 @media (min-width: 1100px) {
 	.cols {
-		display: grid;
-		grid-template-columns: 1.5fr 1fr;
-		grid-template-rows: auto auto auto 1fr;
-		grid-template-areas:
-			"main record"
-			"main readings"
-			"main notes"
-			"main .";
-		column-gap: 30px;
-		align-items: start;
+		display: flow-root;
 	}
-	.cols > .main {
-		grid-area: main;
+	.cols > .side {
+		display: block;
+		float: right;
+		width: calc((100% - 30px) * 0.4);
+		margin: 0 0 12px 30px;
 	}
-	.cols > .record {
-		grid-area: record;
+	/* the photo stays one box beside the side box instead of sliding under it */
+	.cols .plate {
+		display: flow-root;
 	}
-	.cols > .readings {
-		grid-area: readings;
-	}
-	.cols > .notes {
-		grid-area: notes;
+	/* lines use the full width once they pass the side box */
+	#panel .cols > .main p {
+		max-width: none;
 	}
 }
 
