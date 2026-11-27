@@ -33,7 +33,10 @@ export function createSections(sky: Sky, dom: SkyDom, objs: Objects): Sections {
 		for (const el of entries) el.classList.toggle("hit", !!route.entry && el.id === route.entry);
 		dom.panel.classList.add("open");
 		dom.panel.inert = false;
+		// on phones the article scrolls inside the panel (the scroll buffer in panel.css), elsewhere the panel does
 		dom.panel.scrollTop = 0;
+		const article = dom.panel.querySelector(":scope > article");
+		if (article) article.scrollTop = 0;
 		if (!instant) dom.panel.querySelector<HTMLElement>("article > h2")?.focus({ preventScroll: true });
 		// on phones the bottom sheet height depends on this section, and the object sits above it
 		measureObjectBand(sky, dom);
