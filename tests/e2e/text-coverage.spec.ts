@@ -2,6 +2,8 @@
 // from content/. Collects the page's innerText, the document title, aria-label/alt/title attributes, and the
 // canvas text in #sky-text, and fails with each string that is not built from content strings.
 import { expect, test, type BrowserContextOptions } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { parse } from "yaml";
 import { contentStrings, covered } from "./support/content-corpus.ts";
 import { openView } from "./support/routes.ts";
 
@@ -62,7 +64,12 @@ for (const [device, opts] of DEVICES) {
 }
 
 test("the coverage check catches text that is not in content/", () => {
-	expect(covered("Fig. 1. Photo caption goes here.", CORPUS)).toBe(true);
+	// a caption line as the page prints it (prefix + caption), with the renderer's curly quotes
+	const fm = (file: string) =>
+		parse(/^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(file, "utf8"))![1]!) as Record<string, unknown>;
+	const prefix = String(fm("content/site.md").figure_prefix);
+	const caption = String((fm("content/about.md").figure as { caption: string }).caption);
+	expect(covered(`${prefix} ${caption}`.replace(/'/g, "’"), CORPUS)).toBe(true);
 	expect(covered("Hand-written label", CORPUS)).toBe(false);
 	expect(covered("Close", CORPUS)).toBe(false);
 });

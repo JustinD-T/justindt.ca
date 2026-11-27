@@ -32,12 +32,31 @@ export function contentStrings(): string[] {
 		leaves(parse(m[1]!), out);
 		const body = m[2]!.replace(/<!--[\s\S]*?-->/g, "");
 		for (const line of body.split(/\r?\n/)) {
-			const t = line.replace(/^#+\s*/, "").trim();
+			const t = markdownText(line.replace(/^#+\s*/, "")).trim();
 			if (t) out.push(t);
 		}
 	}
 	// longest first, so a long string is matched before any shorter string inside it
-	return [...new Set(out.filter(Boolean))].sort((a, b) => b.length - a.length);
+	return [...new Set(out.filter(Boolean).map(typography))].sort((a, b) => b.length - a.length);
+}
+
+// The visible text of one markdown line: links keep their words, emphasis markers (**bold**, *italic*, _italic_)
+// disappear, and "--"/"---" become the dashes the renderer prints
+function markdownText(line: string): string {
+	return line
+		.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+		.replace(/\*\*(.+?)\*\*/g, "$1")
+		.replace(/__(.+?)__/g, "$1")
+		.replace(/\*(.+?)\*/g, "$1")
+		.replace(/(^|[^\w])_(.+?)_(?=[^\w]|$)/g, "$1$2")
+		.replace(/---/g, "—")
+		.replace(/--/g, "–");
+}
+
+// The markdown renderer curls quotes in page text (I'm → I’m) and frontmatter values stay as typed, so quotes
+// and the ellipsis are compared in one plain form on both sides
+function typography(s: string): string {
+	return s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, "...");
 }
 
 // Stands in for a matched content string while the rest of a line is checked (a visible symbol, never in content)
@@ -47,7 +66,7 @@ const GLUE = new RegExp(`^[\\s.,;:·|()–—${MATCHED}]*$`);
 
 // True if the line is made only of content strings plus layout punctuation
 export function covered(line: string, corpus: readonly string[]): boolean {
-	let rest = line.replace(/\s+/g, " ").trim();
+	let rest = typography(line).replace(/\s+/g, " ").trim();
 	if (GLUE.test(rest)) return true;
 	for (const s of corpus) {
 		const norm = s.replace(/\s+/g, " ");
