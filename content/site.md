@@ -14,7 +14,7 @@ tagline_secondary: Data Analysis, Machine Learning, Optimization & Simulation   
 # --- Browser tab and link previews ---
 meta_title: Justin Domagala-Tang                                    # browser tab title on the landing page
 meta_title_suffix: " | Justin Domagala-Tang"                        # appended to section page titles, e.g. "Faint meteors | Justin Domagala-Tang"
-meta_description: Physics and scientific computing undergraduate at Western University working on meteors, contrails, and planetary defence.   # search results and link previews
+meta_description: Justin Domagala-Tang, physics and scientific computing undergraduate at Western University working on meteors, contrails, and planetary defence.   # search results and link previews
 site_url: https://justindt.ca                                                        # the site's address once it has a domain, e.g. https://example.com (used for link previews, the canonical address, and sitemap.xml)
 
 # --- Top-right navigation ---

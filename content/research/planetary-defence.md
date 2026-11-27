@@ -31,7 +31,7 @@ pdf:                                # optional full report (PDF) shown after the
 pdf_link_text: Full report (PDF)    # the words shown as the link
 
 figure:
-  image: /images/HERA-DART.jpg
+  image: /images/HERA_DART.png
   caption: Didymos and Dimorphos imaged by ESA's Hera mission, following NASA's DART impact, humanity's first test of asteroid deflection.
 ---
 <!-- Each "## Heading" becomes an italic run-in heading. -->

@@ -13,7 +13,7 @@ observers: P. Wiegert, V. Meijer, D. Vida, P. Brown, M. Houde
 lede: >-
   From defending Earth against asteroids to catching quantum effects in a gas, I have spent nearly two years doing research across four labs on two continents, with results presented to NASA and at international conferences. See everything in my CV, or the highlights below.
 
-pdf: TBA                                    # TBA until the file exists; then /files/Justin-Domagala-Tang-CV.pdf (place the PDF in public/files/)
+pdf: /files/Justin-Domagala-Tang-CV.pdf                                    # TBA until the file exists; then /files/Justin-Domagala-Tang-CV.pdf (place the PDF in public/files/)
 pdf_sentence_before: The full CV is         # rendered as: "The full CV is [available as a PDF]."
 pdf_link_text: available as a PDF
 pdf_sentence_after: .
