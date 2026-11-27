@@ -7,6 +7,8 @@ export interface SkyDom {
 	nav: HTMLElement;
 	footer: HTMLElement;
 	hint: HTMLElement;
+	// Shown on returning to the landing view if no comet has been thrown yet (not on phones)
+	cometHint: HTMLElement;
 	panel: HTMLElement;
 	themeButton: HTMLButtonElement;
 	researchButton: HTMLButtonElement;
@@ -29,6 +31,7 @@ export function getDom(): SkyDom {
 		nav: need("nav"),
 		footer: need("site-footer"),
 		hint: need("hint"),
+		cometHint: need("comet-hint"),
 		panel: need("panel"),
 		themeButton: need<HTMLButtonElement>("theme-button"),
 		researchButton: need<HTMLButtonElement>("research-button"),

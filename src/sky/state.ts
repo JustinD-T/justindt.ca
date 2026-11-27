@@ -73,6 +73,8 @@ export function createSky(opts: SkyOptions = {}): Sky {
 		animation: "sphere",
 		zoomT: 0,
 		hasMoved: false,
+		thrown: false,
+		returned: false,
 		rotX: INITIAL_TILT,
 		rotY: 0,
 		dragging: false,

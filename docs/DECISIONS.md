@@ -104,6 +104,18 @@ These are not in the original spec. The owner asked for them, so they are in sco
 - **Domain and host.** The owner gave the domain, `justindt.ca`, and will set up GitHub Pages and the custom domain themselves (M7). `site_url` is set to `https://justindt.ca`, so canonical links, `og:url`, the preview image tags and the sitemap are now live in the build. The site is served from the domain root, so Astro's `base` stays `/`. No `CNAME` file or Pages workflow was added: that is M7 host configuration, which the owner is handling.
 - **Continue to M5.** The owner said to continue after M4.
 
+## 2026-11-26: after M5 (owner requests)
+
+The owner tested the dev build in Firefox ("works great") and asked for two changes.
+
+1. **Comet hint.** "Click and drag to throw a comet" (new content key `hint_comet` in `content/site.md`) shows when a visitor comes back to the landing view from a section, if they have not thrown a comet by 20 s after first arriving (`COMET_HINT_DELAY` in `src/config/interaction.ts`). The owner chose these answers:
+   - **When:** counted from first arrival. A return after 20 s shows it at once.
+   - **Dismissal:** it stays until the first throw, then never shows again. It hides while a section is open.
+   - **Phones:** none.
+
+   It also never shows under reduced motion, where comets are off. It is its own element (`#comet-hint`) in the idle hint's place and style, and it replaces the idle hint while shown. The 20 s count uses the simulation clock, which pauses in hidden tabs.
+2. **Fly-in on every entry.** The owner wants the entry glide every time the landing page is entered (load, reload, re-entry), but not on returning from a section in place. Loads and reloads of `/` already played it; I measured this on a real clock in Chromium and Firefox, including a reload after visiting a section. The one entry that skipped it was a page restored from the browser's back-forward cache (Back from another site), which resumes frozen mid-orbit. That case now replays the glide (`restartEntry` in `src/sky/sim.ts`): bodies go back beyond the edge with their entry delays counted from the current time, and the camera returns to its boot position. The name slip and nav stay shown. Unchanged: a direct load of a section URL still starts zoomed with no glide (the earlier owner ruling), returning from it does not glide, and reduced motion never glides.
+
 ## 2026-11-26: M5 notes (agent)
 
 - **Reduced motion (M5.1).** As the spec says:

@@ -40,6 +40,22 @@ import type { Body, Sky } from "./types.ts";
 // point, and the prototype uses the literal 1.6; the rounding keeps both builds bit-identical.
 const ENTRY_DAMPING_DROP = Math.round((ENTRY_SPRING_C - SPRING_C) * 1e9) / 1e9;
 
+// Play the entry glide again from now: every orbiting body back beyond the edge with its entry delay, counted
+// from the current time (sky.t keeps running, so time-based hints are unaffected). Used when a visitor
+// re-enters the landing page from the browser's back-forward cache (owner request, 2026-11-26).
+export function restartEntry(sky: Sky): void {
+	const fresh = createBodies(
+		sky.bodies.map((b) => b.def),
+		true,
+	);
+	for (const b of fresh) if (b.def.orbitRadius) b.delay += sky.t;
+	sky.bodies = fresh;
+	sky.comets.length = 0;
+	sky.hovered = null;
+	sky.down = null;
+	sky.dragging = false;
+}
+
 // Build the bodies. With entry = true each orbiting body starts beyond the screen edge, offset along
 // its tangent so it glides in at an angle; with entry = false they start on their orbits, no delay.
 export function createBodies(defs: readonly BodyDef[], entry: boolean): Body[] {

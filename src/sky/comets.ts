@@ -47,6 +47,7 @@ export function spawnComet(sky: Sky, x0: number, y0: number, x1: number, y1: num
 	if (sky.reduceMotion) return;
 	const a = unproject(sky, x0, y0);
 	const b = unproject(sky, x1, y1);
+	sky.thrown = true;
 	if (sky.comets.length >= MAX_COMETS) sky.comets.shift();
 	sky.comets.push({
 		x: a[0],

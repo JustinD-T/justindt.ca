@@ -1,8 +1,8 @@
 // Boots the canvas app and runs the frame loop. Order of setup and of each frame matches the prototype.
-import { AUTO_ROTATE_SPEED, HINT_DELAY, READY_DELAY_MS } from "../config/interaction.ts";
+import { AUTO_ROTATE_SPEED, COMET_HINT_DELAY, HINT_DELAY, READY_DELAY_MS } from "../config/interaction.ts";
 import { PHONE_TOUCH_QUERY } from "../config/layout.ts";
 import { drawBodies } from "./bodies-draw.ts";
-import { sectionPlacement, snapCamera, updateCamera } from "./camera.ts";
+import { initialCamera, sectionPlacement, snapCamera, updateCamera } from "./camera.ts";
 import { drawAim, drawComets } from "./comets.ts";
 import { getDom } from "./dom.ts";
 import { drawGrid } from "./grid.ts";
@@ -14,7 +14,7 @@ import { bodyScreen } from "./projection.ts";
 import { createRouter } from "./router.ts";
 import { normalizePath, readSkyRoutes, resolveRoute } from "./routes.ts";
 import { createSections } from "./sections.ts";
-import { advance } from "./sim.ts";
+import { advance, restartEntry } from "./sim.ts";
 import { createSky } from "./state.ts";
 import { readSkyText } from "./text.ts";
 import { initTheme } from "./theme.ts";
@@ -55,6 +55,7 @@ export function boot(): void {
 	const objs = createObjects();
 
 	let hintShown: boolean | null = null;
+	let cometHintShown = false;
 	let last = performance.now();
 	// The loop stops while the tab is hidden and restarts from "now" when it shows again (spec section 11)
 	let running = false;
@@ -77,10 +78,24 @@ export function boot(): void {
 		drawObject(ctx, sky, objs, raw);
 		// idle hint: after a few seconds on the landing view with no pointer movement. Not under reduced motion,
 		// where comets are off and the hint (which offers one) would be wrong.
-		const show = !sky.reduceMotion && !sky.hasMoved && sky.t > HINT_DELAY && sky.mode === "land";
+		// The comet hint takes its place once the visitor has come back from a section, at least 20 s after
+		// arriving, without throwing a comet. Never on phones, and not under reduced motion (comets are off).
+		const comet =
+			!sky.reduceMotion &&
+			!sky.coarse &&
+			!sky.thrown &&
+			sky.returned &&
+			sky.t > COMET_HINT_DELAY &&
+			sky.mode === "land";
+		const show =
+			!comet && !sky.reduceMotion && !sky.hasMoved && sky.t > HINT_DELAY && sky.mode === "land";
 		if (show !== hintShown) {
 			hintShown = show;
 			dom.hint.style.opacity = show ? "1" : "0";
+		}
+		if (comet !== cometHintShown) {
+			cometHintShown = comet;
+			dom.cometHint.style.opacity = comet ? "1" : "0";
 		}
 		requestAnimationFrame(frame);
 	};
@@ -103,6 +118,14 @@ export function boot(): void {
 		snapCamera(sky);
 	}
 	initMenu(dom);
+	// The fly-in plays every time the landing page is entered: a load or reload already starts with it, and a
+	// page the browser restores from its back-forward cache (Back from another site) replays it. Not when
+	// returning from a section in place, and not under reduced motion.
+	addEventListener("pageshow", (e) => {
+		if (!e.persisted || sky.mode !== "land" || sky.reduceMotion) return;
+		restartEntry(sky);
+		Object.assign(sky.cam, initialCamera());
+	});
 	exposeForTests(sky);
 }
 

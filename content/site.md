@@ -54,6 +54,7 @@ theme_to_dark: Dark mode                                             # footer to
 hint_desktop: Move to perturb. Drag across empty space to throw a comet.   # faint hint after ~6 s without movement (mouse devices)
 hint_touch_pull: Touch and drag to pull the system                   # phone hint while the switch is on Gravity
 hint_touch_throw: Drag to throw a comet                              # phone hint while the switch is on Comet
+hint_comet: Click and drag to throw a comet                          # shown on returning to the landing page if no comet has been thrown 20 s after arriving (not on phones)
 touch_gravity: Gravity                                               # phone-only switch, left option
 touch_comet: Comet                                                   # phone-only switch, right option
 

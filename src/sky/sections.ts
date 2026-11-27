@@ -74,6 +74,7 @@ export function createSections(sky: Sky, dom: SkyDom, objs: Objects): Sections {
 	};
 
 	const close = () => {
+		if (sky.mode === "zoom") sky.returned = true;
 		sky.mode = "land";
 		clearTimeout(scrollTimer);
 		document.body.classList.remove("zoomed");

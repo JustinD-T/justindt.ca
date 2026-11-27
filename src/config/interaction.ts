@@ -10,6 +10,9 @@ export const THROW_MIN_PX = 20;
 export const TAP_MAX_PX = 8;
 // Seconds on the landing view without pointer movement before the hint fades in (s)
 export const HINT_DELAY = 6;
+// Seconds after first arriving before the comet hint may show; it shows on returning to the landing view from a
+// section if no comet has been thrown yet (owner request, 2026-11-26) (s)
+export const COMET_HINT_DELAY = 20;
 // Object rotation per pixel of drag in a section (rad/px)
 export const ROTATE_PER_PX = 0.008;
 // Automatic rotation of the section object about its vertical axis (rad/s)

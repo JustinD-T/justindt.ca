@@ -102,6 +102,7 @@ const site = defineCollection({
 		hint_desktop: text,
 		hint_touch_pull: text,
 		hint_touch_throw: text,
+		hint_comet: text,
 		touch_gravity: text,
 		touch_comet: text,
 		canvas_label: text,

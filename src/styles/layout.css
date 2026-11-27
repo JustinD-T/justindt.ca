@@ -223,7 +223,8 @@ html.mode-light #site-footer .when-dark {
 }
 
 /* ---- Idle hint ---- */
-#hint {
+#hint,
+#comet-hint {
 	position: fixed;
 	left: 50%;
 	bottom: calc(env(safe-area-inset-bottom, 0px) + 56px);
@@ -295,7 +296,8 @@ body.zoomed #touch-switch {
 	#touch-switch {
 		display: flex;
 	}
-	#hint {
+	#hint,
+	#comet-hint {
 		bottom: calc(env(safe-area-inset-bottom, 0px) + 128px);
 	}
 }
@@ -361,7 +363,8 @@ body.zoomed #touch-switch {
 		gap: 14px;
 	}
 	/* L6: the hint wraps, centred, within the side margins */
-	#hint {
+	#hint,
+	#comet-hint {
 		width: max-content;
 		max-width: calc(100vw - 36px);
 		white-space: normal;

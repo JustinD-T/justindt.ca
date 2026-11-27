@@ -157,6 +157,10 @@ export interface Sky {
 	// Zoom progress: 0 on the landing view, 1 with a section fully open
 	zoomT: number;
 	hasMoved: boolean;
+	// A comet has been thrown this visit (the comet hint never shows after that)
+	thrown: boolean;
+	// The visitor has come back to the landing view from a section at least once
+	returned: boolean;
 	// Section object rotation (rad)
 	rotX: number;
 	rotY: number;

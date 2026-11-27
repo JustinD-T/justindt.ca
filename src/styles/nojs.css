@@ -12,6 +12,7 @@ html:not(.js) body {
 }
 html:not(.js) #sky,
 html:not(.js) #hint,
+html:not(.js) #comet-hint,
 html:not(.js) #touch-switch,
 html:not(.js) #site-footer button.theme {
 	display: none;
